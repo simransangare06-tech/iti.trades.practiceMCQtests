@@ -9,30 +9,43 @@
         header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
         .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         h2 { color: #1e293b; margin-top: 0; }
-        .trade-btn {
-            display: block;
-            padding: 15px;
-            margin: 12px 0;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-        }
+        .trade-btn { display: block; padding: 15px; margin: 12px 0; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; }
         .trade-btn:hover { background: #1d4ed8; }
+        .input-box { width: 100%; padding: 12px; margin: 8px 0 14px 0; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        .action-btn { display: block; width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .verify-btn { background: #16a34a; }
+        .otp-msg { background: #fef3c7; border: 1px dashed #d97706; color: #b45309; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin: 12px 0; }
+        .user-bar { display: flex; justify-content: space-between; align-items: center; background: #e0e7ff; padding: 10px 14px; border-radius: 8px; margin-bottom: 15px; color: #1e3a8a; font-weight: bold; font-size: 14px; }
+        .logout-btn { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
-
     <header>
         <h1>ITI All Trades MCQ</h1>
         <p>Chapter-wise Online Practice Sets with Timer</p>
     </header>
-
-    <div class="container">
+    <div class="container" id="login-screen">
+        <h2>📱 Student Login (OTP Verification)</h2>
+        <p style="color: #64748b; font-size: 14px;">सराव सुरू करण्यासाठी तुमचे नाव आणि १०-अंकी मोबाईल नंबर टाका.</p>
+        <label><b>Student Name (विद्यार्थ्याचे नाव):</b></label>
+        <input type="text" id="student-name" class="input-box" placeholder="उदा. Rahul Patil">
+        <label><b>Mobile Number (मोबाईल नंबर):</b></label>
+        <input type="tel" id="mobile-no" maxlength="10" class="input-box" placeholder="१०-अंकी मोबाईल नंबर टाका">
+        <button class="action-btn" onclick="sendOTP()">Send OTP ➔</button>
+        <div id="otp-area" class="hidden">
+            <div class="otp-msg" id="otp-display"></div>
+            <label><b>Enter 6-Digit OTP (OTP टाका):</b></label>
+            <input type="number" id="otp-input" class="input-box" placeholder="६-अंकी OTP टाका">
+            <button class="action-btn verify-btn" onclick="verifyOTP()">Verify & Open Trades ✔</button>
+        </div>
+    </div>
+        <div class="container hidden" id="trades-screen">
+        <div class="user-bar">
+            <span id="welcome-text">Welcome!</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
         <h2>Select Your Trade:</h2>
-        
         <a href="COPA.html" class="trade-btn">Computer Operator and Programming Assistant (COPA)</a>
         <a href="Electrician.html" class="trade-btn">Electrician</a>
         <a href="Cosmetology.html" class="trade-btn">Cosmetology</a>
@@ -42,5 +55,42 @@
         <a href="Sewing.html" class="trade-btn">Sewing Technology (ST)</a>
     </div>
 
+    <script>
+        let generatedOTP = "";
+        window.onload = function() {
+            const name = localStorage.getItem("iti_student_name");
+            const mobile = localStorage.getItem("iti_student_mobile");
+            if (name && mobile) openTrades(name, mobile);
+        };
+        function sendOTP() {
+            const name = document.getElementById("student-name").value.trim();
+            const mobile = document.getElementById("mobile-no").value.trim();
+            if (name === "") { alert("कृपया तुमचे नाव टाका!"); return; }
+            if (!/^[6-9]\d{9}$/.test(mobile)) { alert("कृपया वैध १०-अंकी मोबाईल नंबर टाका!"); return; }
+            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById("otp-display").innerText = "तुमचा OTP कोड: " + generatedOTP;
+            document.getElementById("otp-area").classList.remove("hidden");
+        }
+        function verifyOTP() {
+            const enteredOTP = document.getElementById("otp-input").value.trim();
+            const name = document.getElementById("student-name").value.trim();
+            const mobile = document.getElementById("mobile-no").value.trim();
+            if (enteredOTP === generatedOTP && generatedOTP !== "") {
+                localStorage.setItem("iti_student_name", name);
+                localStorage.setItem("iti_student_mobile", mobile);
+                openTrades(name, mobile);
+            } else { alert("चुकीचा OTP! कृपया वर दाखवलेला अचूक ६-अंकी OTP टाका."); }
+        }
+        function openTrades(name, mobile) {
+            document.getElementById("login-screen").classList.add("hidden");
+            document.getElementById("trades-screen").classList.remove("hidden");
+            document.getElementById("welcome-text").innerText = "👤 " + name + " (" + mobile + ")";
+        }
+        function logout() {
+            localStorage.removeItem("iti_student_name");
+            localStorage.removeItem("iti_student_mobile");
+            location.reload();
+        }
+    </script>
 </body>
 </html>
