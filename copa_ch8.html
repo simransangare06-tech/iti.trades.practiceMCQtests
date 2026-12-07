@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 8 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COPA - Chapter 8</h1>
+        <p>Web Design Concepts (HTML & CSS)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const ch8Sets = {
+            "Set 1: Web Design & Basic HTML Structure (1-10)": [
+                { q: "HTML चा पूर्ण विस्तार (Full Form) काय आहे? / What is the full form of HTML?", options: ["HyperText Markup Language", "HighText Machine Language", "Hyperlink and Text Management Language", "Home Tool Markup Language"], ans: 0 },
+                { q: "ज्या वेबपेजमधील माहिती सर्व वापरकर्त्यांसाठी सारखीच असते व ती सहज बदलत नाही, अशा वेबपेजला काय म्हणतात? / Which type of webpage displays fixed content that remains the same for every visitor?", options: ["स्टॅटिक वेबपेज / Static Web Page", "डायनॅमिक वेबपेज / Dynamic Web Page", "सर्व्हर स्क्रिप्ट / Server Script", "डेटाबेस पेज / Database Page"], ans: 0 },
+                { q: "वापरकर्त्याच्या गरजेनुसार व डेटाबेसनुसार वेळोवेळी बदलणारी माहिती दाखवणाऱ्या वेबपेजला काय म्हणतात? / Which type of webpage generates customized content in real-time based on user interaction?", options: ["डायनॅमिक वेबपेज / Dynamic Web Page", "स्टॅटिक वेबपेज / Static Web Page", "प्लेन टेक्स्ट फाईल / Plain Text File", "ऑफलाईन पेज / Offline Page"], ans: 0 },
+                { q: "HTML दस्तऐवजाची (Document) सुरुवात आणि शेवट दर्शवणारा मुख्य रूट टॅग कोणता? / Which tag is the root element that encloses the entire HTML document?", options: ["<html> ... </html>", "<head> ... </head>", "<body> ... </body>", "<title> ... </title>"], ans: 0 },
+                { q: "ब्राउझरच्या टॅबवर (Title Bar) वेबपेजचे शीर्षक दाखवण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines the title of the webpage shown in the browser's title bar?", options: ["<title>", "<h1>", "<header>", "<caption>"], ans: 0 },
+                { q: "वेबपेजवर प्रत्यक्ष दिसणारा सर्व मजकूर, चित्रे, तक्ते आणि लिंक्स कोणत्या मुख्य टॅगच्या आत लिहिले जातात? / Which HTML tag contains all the visible contents of a webpage?", options: ["<body>", "<head>", "<meta>", "<link>"], ans: 0 },
+                { q: "HTML मध्ये सर्वात मोठे शीर्षक आणि सर्वात लहान शीर्षक दर्शवणारे टॅग अनुक्रमे कोणते? / Which HTML tags represent the largest and smallest headings respectively?", options: ["<h1> आणि <h6>", "<h6> आणि <h1>", "<head1> आणि <head6>", "<big> आणि <small>"], ans: 0 },
+                { q: "HTML फाईल सेव्ह करताना कोणते फाईल एक्स्टेंशन वापरले जाते? / Which file extension is used to save an HTML webpage?", options: [".html किंवा .htm", ".css", ".docx", ".xlsx"], ans: 0 },
+                { q: "वेबपेजवर नवीन परिच्छेद (Paragraph) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines a paragraph of text?", options: ["<p>", "<br>", "<hr>", "<pre>"], ans: 0 },
+                { q: "ज्या HTML टॅगला क्लोजिंग टॅग नसतो (उदा. <br>, <hr>, <img>), त्यांना काय म्हणतात? / What are HTML tags that do not require a closing tag called?", options: ["एम्प्टी टॅग / व्हॉइड टॅग (Empty / Void Tag)", "कंटेनर टॅग / Container Tag", "पेअर टॅग / Paired Tag", "रूट टॅग / Root Tag"], ans: 0 }
+            ],
+              "Set 2: Text Formatting, Images & Marquee in HTML (11-20)": [
+                { q: "ओळीच्या मध्येच नवीन ओळ सुरू करण्यासाठी (Line Break) कोणता एम्प्टी टॅग वापरतात? / Which HTML tag inserts a single line break without starting a new paragraph?", options: ["<br>", "<hr>", "<lb>", "<break>"], ans: 0 },
+                { q: "वेबपेजवर आडवी रेषा (Horizontal Line) काढण्यासाठी कोणता टॅग वापरतात? / Which HTML tag creates a thematic break or horizontal line across the webpage?", options: ["<hr>", "<br>", "<line>", "<border>"], ans: 0 },
+                { q: "मजकूर ठळक (Bold) आणि तिरका (Italic) करण्यासाठी अनुक्रमे कोणते HTML टॅग वापरतात? / Which HTML tags are used to display text in Bold and Italic styles respectively?", options: ["<b> (किंवा <strong>) आणि <i> (किंवा <em>)", "<u> आणि <s>", "<p> आणि <div>", "<sup> आणि <sub>"], ans: 0 },
+                { q: "रासायनिक सूत्रामध्ये (उदा. H2O) अक्षर खाली नेण्यासाठी आणि घातांकामध्ये (उदा. X2) अक्षर वर नेण्यासाठी कोणते टॅग वापरतात? / Which HTML tags are used for Subscript and Superscript text respectively?", options: ["<sub> आणि <sup>", "<sup> आणि <sub>", "<down> आणि <up>", "<small> आणि <big>"], ans: 0 },
+                { q: "वेबपेजवर चित्र (Image) दाखवण्यासाठी कोणता टॅग वापरतात? / Which HTML tag is used to embed an image in a webpage?", options: ["<img>", "<pic>", "<image>", "<src>"], ans: 0 },
+                { q: "<img> टॅगमध्ये चित्राचा पत्ता (Path/URL) देण्यासाठी कोणता ॲट्रिब्यूट वापरतात? / Which attribute of the <img> tag specifies the path or URL of the image?", options: ["src", "href", "alt", "link"], ans: 0 },
+                { q: "जर इंटरनेट संथ असल्यामुळे चित्र लोड झाले नाही, तर चित्राच्या जागी पर्यायी मजकूर दाखवण्यासाठी <img> मध्ये कोणता ॲट्रिब्यूट वापरतात? / Which attribute provides alternative descriptive text if an image fails to load?", options: ["alt", "title", "name", "src"], ans: 0 },
+                { q: "वेबपेजवर मजकूर किंवा चित्र पडद्यावर एका बाजूने दुसऱ्या बाजूला सरकत (Scrolling) दाखवण्यासाठी कोणता HTML टॅग वापरतात? / Which HTML tag is used to create scrolling text or images across a webpage?", options: ["<marquee>", "<scroll>", "<move>", "<slide>"], ans: 0 },
+                { q: "HTML कोडमध्ये ब्राउझरने दुर्लक्षित करावयाची टीप (Comment) लिहिण्यासाठी कोणती चिन्हे वापरतात? / Which syntax is used to write a comment in an HTML file?", options: ["<!-- Comment here -->", "// Comment here", "/* Comment here */", "# Comment here"], ans: 0 },
+                { q: "टॅगच्या आत अतिरिक्त माहिती देणाऱ्या घटकाला (उदा. width='200', bgcolor='yellow') काय म्हणतात? / What are extra properties written inside an opening HTML tag called?", options: ["ॲट्रिब्यूट्स / Attributes", "सिलेक्टर्स / Selectors", "व्हॅल्यूज / Values", "स्क्रिप्ट्स / Scripts"], ans: 0 }
+            ],
+              "Set 3: HTML Lists & Tables (21-30)": [
+                { q: "HTML मध्ये क्रमांकित यादी (Numbered / Ordered List — १, २, ३...) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag creates an ordered (numbered) list?", options: ["<ol>", "<ul>", "<dl>", "<li>"], ans: 0 },
+                { q: "HTML मध्ये बुलेट्स असलेली अक्रमांकित यादी (Bulleted / Unordered List) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag creates an unordered (bulleted) list?", options: ["<ul>", "<ol>", "<dl>", "<dt>"], ans: 0 },
+                { q: "<ol> किंवा <ul> यादीतील प्रत्येक घटक (List Item) लिहिण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines each individual item inside an ordered or unordered list?", options: ["<li>", "<item>", "<list>", "<dd>"], ans: 0 },
+                { q: "संज्ञा आणि त्यांची व्याख्या (Definition List) दाखवण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines a description/definition list?", options: ["<dl> (सोबत <dt> आणि <dd>)", "<ul>", "<ol>", "<def>"], ans: 0 },
+                { q: "HTML मध्ये तक्ता (Table) तयार करण्यासाठी कोणता मुख्य टॅग वापरतात? / Which HTML tag is used to create a table?", options: ["<table>", "<tab>", "<grid>", "<tbl>"], ans: 0 },
+                { q: "HTML टेबलमध्ये नवीन आडवी ओळ (Table Row) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines a row in a table?", options: ["<tr>", "<td>", "<th>", "<row>"], ans: 0 },
+                { q: "HTML टेबलमध्ये सामान्य डेटा सेल (Table Data Cell) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines a standard data cell in a table?", options: ["<td>", "<tr>", "<th>", "<cell>"], ans: 0 },
+                { q: "टेबलमधील स्तंभाचे ठळक शीर्षक (Table Header Cell) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag defines a bold, centered header cell in a table?", options: ["<th>", "<td>", "<tr>", "<thead>"], ans: 0 },
+                { q: "टेबलमधील दोन किंवा अधिक उभे स्तंभ (Columns) एकत्र जोडण्यासाठी <td> किंवा <th> मध्ये कोणता ॲट्रिब्यूट वापरतात? / Which attribute merges two or more adjacent columns into a single table cell?", options: ["colspan", "rowspan", "merge", "span"], ans: 0 },
+                { q: "टेबलमधील दोन किंवा अधिक आडव्या ओळी (Rows) एकत्र जोडण्यासाठी कोणता ॲट्रिब्यूट वापरतात? / Which attribute merges two or more adjacent rows vertically in a table?", options: ["rowspan", "colspan", "cellpadding", "cellspacing"], ans: 0 }
+            ],
+              "Set 4: Hyperlinks, Mailto, Frames & Iframes (31-40)": [
+                { q: "एका वेबपेजला दुसऱ्या वेबपेजशी जोडण्यासाठी (Hyperlink तयार करण्यासाठी) कोणता टॅग वापरतात? / Which HTML tag creates a hyperlink to another webpage or resource?", options: ["<a> (Anchor Tag)", "<link>", "<href>", "<url>"], ans: 0 },
+                { q: "<a> टॅगमध्ये लिंकचा गंतव्य पत्ता (Destination URL) देण्यासाठी कोणता ॲट्रिब्यूट वापरतात? / Which attribute in an <a> tag specifies the destination URL of the link?", options: ["href", "src", "alt", "rel"], ans: 0 },
+                { q: "लिंकवर क्लिक केल्यावर नवीन वेबपेज वेगळ्या नवीन टॅबमध्ये (New Tab) उघडावे म्हणून <a> टॅगमध्ये कोणता ॲट्रिब्यूट वापरतात? / Which attribute value opens a linked document in a new browser tab or window?", options: ["target='_blank'", "target='_self'", "open='new'", "window='tab'"], ans: 0 },
+                { q: "वेबपेजवरून थेट ईमेल प्रोग्राम उघडून ईमेल पाठवण्याची लिंक तयार करण्यासाठी href मध्ये काय लिहितात? / Which prefix is used inside the href attribute to create an email link?", options: ["mailto: (उदा. href='mailto:info@example.com')", "email:", "send:", "http:"], ans: 0 },
+                { q: "एका वेबपेजच्या आत चौकोनी खिडकी तयार करून दुसरे वेबपेज दाखवण्यासाठी कोणता आधुनिक टॅग वापरतात? / Which HTML tag embeds another HTML webpage inside the current webpage (Inline Frame)?", options: ["<iframe>", "<frame>", "<frameset>", "<embedpage>"], ans: 0 },
+                { q: "जुन्या HTML मध्ये ब्राउझर स्क्रीनचे अनेक भागांत विभाजन करण्यासाठी <body> ऐवजी कोणता टॅग वापरला जात असे? / Which legacy HTML tag was used instead of <body> to divide a browser window into multiple frames?", options: ["<frameset>", "<iframe>", "<div>", "<section>"], ans: 0 },
+                { q: "वेबपेजवर ऑडिओ फाईल (उदा. .mp3) वाजवण्यासाठी HTML5 मध्ये कोणता टॅग वापरतात? / Which HTML5 tag embeds sound or audio content into a webpage?", options: ["<audio>", "<sound>", "<mp3>", "<music>"], ans: 0 },
+                { q: "वेबपेजवर व्हिडिओ फाईल (उदा. .mp4) दाखवण्यासाठी HTML5 मध्ये कोणता टॅग वापरतात? / Which HTML5 tag embeds a video player onto a webpage?", options: ["<video>", "<movie>", "<media>", "<play>"], ans: 0 },
+                { q: "ऑडिओ किंवा व्हिडिओ प्लेअरवर Play, Pause आणि Volume बटणे दिसण्यासाठी कोणता ॲट्रिब्यूट जोडतात? / Which attribute adds Play, Pause, and Volume buttons to <audio> or <video> elements?", options: ["controls", "autoplay", "loop", "muted"], ans: 0 },
+                { q: "वेबपेजवर Flash (.swf) किंवा बाह्य मल्टिमीडिया ऑब्जेक्ट जोडण्यासाठी कोणता HTML टॅग वापरतात? / Which HTML tags are used to embed external multimedia or Flash plugins into a webpage?", options: ["<embed> किंवा <object>", "<flash>", "<plugin>", "<media>"], ans: 0 }
+            ],
+               "Set 5: HTML Forms & Form Controls (41-50)": [
+                { q: "वापरकर्त्याकडून नाव, पत्ता, पासवर्ड यांसारखी माहिती भरून घेण्यासाठी कोणता मुख्य HTML टॅग वापरतात? / Which HTML element is used to collect user input on a webpage?", options: ["<form>", "<input>", "<table>", "<fieldset>"], ans: 0 },
+                { q: "फॉर्ममधील माहिती सबमिट केल्यावर ती कोणत्या सर्व्हर पेजवर पाठवायची आहे हे ठरवणारा <form> चा ॲट्रिब्यूट कोणता? / Which <form> attribute specifies the URL where the form data will be sent upon submission?", options: ["action", "method", "target", "name"], ans: 0 },
+                { q: "संवेदनशील माहिती (जसे की पासवर्ड) सुरक्षितरीत्या सर्व्हरकडे पाठवण्यासाठी <form> च्या method ॲट्रिब्यूटची कोणती किंमत वापरतात? / Which HTTP form method sends sensitive form data securely in the request body rather than the URL?", options: ["POST", "GET", "SEND", "PUT"], ans: 0 },
+                { q: "पासवर्ड टाईप करताना अक्षरे न दिसता ठिपके (Dots) किंवा तारे दिसावेत म्हणून कोणता <input> टाईप वापरतात? / Which <input> type masks typed characters for entering passwords?", options: ["<input type='password'>", "<input type='text'>", "<input type='hidden'>", "<input type='secret'>"], ans: 0 },
+                { q: "दिलेल्या अनेक पर्यायांपैकी फक्त एकच पर्याय निवडण्यासाठी (उदा. Gender: Male / Female) कोणता फॉर्म कंट्रोल वापरतात? / Which form control allows the user to select only ONE option from a group of choices?", options: ["रेडिओ बटण / Radio Button (type='radio')", "चेकबॉक्स / Checkbox (type='checkbox')", "सबमिट बटण / Submit Button (type='submit')", "टेक्स्ट बॉक्स / Text Box (type='text')"], ans: 0 },
+                { q: "दिलेल्या पर्यायांपैकी एकापेक्षा जास्त पर्याय निवडण्यासाठी (उदा. छंद / आवडते विषय) कोणता कंट्रोल वापरतात? / Which form control allows the user to select ZERO, ONE, or MULTIPLE options independently?", options: ["चेकबॉक्स / Checkbox (type='checkbox')", "रेडिओ बटण / Radio Button (type='radio')", "पासवर्ड फील्ड / Password Field (type='password')", "रिसेट बटण / Reset Button (type='reset')"], ans: 0 },
+                { q: "वेबपेजवर ड्रॉप-डाऊन लिस्ट किंवा कॉम्बो बॉक्स (Dropdown / Combo Box) तयार करण्यासाठी कोणता टॅग वापरतात? / Which HTML tag creates a drop-down selection list (combo box) in a form?", options: ["<select> (सोबत <option>)", "<dropdown>", "<combo>", "<list>"], ans: 0 },
+                { q: "फॉर्ममध्ये भरलेली सर्व माहिती एका क्लिकवर पुसून टाकून फॉर्म पुन्हा रिकामा करण्यासाठी कोणते बटण वापरतात? / Which <input> button clears all entered values in a form back to their default state?", options: ["<input type='reset'>", "<input type='submit'>", "<input type='clear'>", "<input type='delete'>"], ans: 0 },
+                { q: "फॉर्ममधील सर्व माहिती सर्व्हरकडे पाठवण्यासाठी कोणते बटण वापरतात? / Which <input> button sends all form data to the form-handler specified in the action attribute?", options: ["<input type='submit'>", "<input type='reset'>", "<input type='button'>", "<input type='file'>"], ans: 0 },
+                { q: "पत्ता किंवा अभिप्राय यांसारखा अनेक ओळींचा मोठा मजकूर (Multi-line Text) लिहिण्यासाठी कोणता टॅग वापरतात? / Which HTML form element defines a multi-line text input area?", options: ["<textarea>", "<input type='text'>", "<textbox>", "<multiline>"], ans: 0 }
+            ],
+               "Set 6: CSS Basics, Syntax & Types of CSS (51-60)": [
+                { q: "CSS चा पूर्ण विस्तार (Full Form) काय आहे? / What is the full form of CSS?", options: ["Cascading Style Sheets", "Computer Style Sheets", "Creative Style System", "Colorful Style Syntax"], ans: 0 },
+                { q: "वेबपेजला आकर्षक रंग, फॉन्ट, मांडणी (Layout) आणि डिझाईन देण्यासाठी कोणती भाषा वापरतात? / Which language describes how HTML elements are to be displayed and styled on a screen?", options: ["सीएसएस / CSS", "एसक्यूएल / SQL", "सी++ / C++", "एक्सएमएल / XML"], ans: 0 },
+                { q: "CSS नियमामध्ये (Rule) ज्या HTML टॅगला स्टाईल द्यायची आहे त्याला काय म्हणतात? / In CSS syntax h1 { color: blue; }, what is h1 called?", options: ["सिलेक्टर / Selector", "प्रॉपर्टी / Property", "व्हॅल्यू / Value", "डिक्लरेशन / Declaration"], ans: 0 },
+                { q: "CSS च्या तिन्ही प्रकारांपैकी कोणते तीन मुख्य प्रकार आहेत? / What are the three ways of inserting CSS into an HTML document?", options: ["इनलाईन, इंटरनल आणि एक्स्टर्नल CSS / Inline, Internal, and External CSS", "लोकल, ग्लोबल आणि पब्लिक CSS / Local, Global, and Public CSS", "स्टॅटिक, डायनॅमिक आणि ॲक्टिव्ह CSS / Static, Dynamic, and Active CSS", "सिंगल, डबल आणि ट्रिपल CSS / Single, Double, and Triple CSS"], ans: 0 },
+                { q: "एका स्वतंत्र .css फाईलला HTML पेजशी जोडण्यासाठी <head> विभागात कोणता टॅग वापरतात? / Which HTML tag is used inside <head> to link an external CSS stylesheet file?", options: ["<link rel='stylesheet' href='style.css'>", "<style src='style.css'>", "<css href='style.css'>", "<script src='style.css'>"], ans: 0 },
+                { q: "एकाच HTML पेजमध्ये इंटरनल CSS (Internal CSS) लिहिण्यासाठी कोणता टॅग वापरतात? / Which HTML tag is used to define an internal stylesheet inside an HTML document?", options: ["<style>", "<css>", "<link>", "<design>"], ans: 0 },
+                { q: "एखाद्या विशिष्ट HTML टॅगच्या आत style ॲट्रिब्यूट वापरून थेट स्टाईल देण्याच्या पद्धतीला काय म्हणतात? / Which type of CSS applies a unique style directly to a single HTML element using the style attribute?", options: ["इनलाईन सीएसएस / Inline CSS", "एक्स्टर्नल सीएसएस / External CSS", "इंटरनल सीएसएस / Internal CSS", "इम्पोर्टेड सीएसएस / Imported CSS"], ans: 0 },
+                { q: "विशिष्ट id असलेल्या HTML घटकाला CSS मध्ये निवडण्यासाठी नावापूर्वी कोणते चिन्ह वापरतात? / Which symbol is used before an ID name in a CSS selector (e.g., #header)?", options: ["# (हॅश / Hash)", ". (डॉट / Dot)", "* (स्टार / Asterisk)", "@ (ॲट / At)"], ans: 0 },
+                { q: "समान class असलेल्या अनेक घटकांना CSS मध्ये निवडण्यासाठी क्लासच्या नावापूर्वी कोणते चिन्ह वापरतात? / Which symbol is used before a class name in a CSS selector (e.g., .menu)?", options: [". (डॉट / Period)", "# (हॅश / Hash)", "$ (डॉलर / Dollar)", "& (अँपरसँड / Ampersand)"], ans: 0 },
+                { q: "External CSS फाईल सेव्ह करण्यासाठी कोणते फाईल एक्स्टेंशन वापरले जाते? / Which file extension is used to save an external CSS file?", options: [".css", ".html", ".js", ".xml"], ans: 0 }
+            ],
+              "Set 7: CSS Colors, Fonts, Backgrounds & Borders (61-70)": [
+                { q: "मजकुराचा रंग (Text Color) बदलण्यासाठी CSS मध्ये कोणती प्रॉपर्टी वापरतात? / Which CSS property is used to change the text color of an element?", options: ["color", "text-color", "font-color", "fgcolor"], ans: 0 },
+                { q: "वेबपेज किंवा घटकाचा पार्श्वभूमी रंग (Background Color) बदलण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property sets the background color of an element?", options: ["background-color", "bgcolor", "color", "back-color"], ans: 0 },
+                { q: "पार्श्वभूमीवर चित्र (Background Image) लावण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property sets an image as the background of an element?", options: ["background-image: url('image.jpg');", "bg-image: 'image.jpg';", "image-source: 'image.jpg';", "background-pic: 'image.jpg';"], ans: 0 },
+                { q: "मजकुराचा फॉन्ट प्रकार (उदा. Arial, Verdana) बदलण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property specifies the font family for text?", options: ["font-family", "font-type", "text-font", "font-style"], ans: 0 },
+                { q: "मजकुराचा आकार (Font Size) लहान किंवा मोठा करण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property sets the size of the font?", options: ["font-size", "text-size", "font-weight", "size"], ans: 0 },
+                { q: "मजकूर डावीकडे, उजवीकडे किंवा मध्यभागी (Left, Right, Center, Justify) संरेखित करण्यासाठी कोणती प्रॉपर्टी वापरतात? / Which CSS property sets the horizontal alignment of text?", options: ["text-align", "align-text", "vertical-align", "text-position"], ans: 0 },
+                { q: "सर्व अक्षरांचे रूपांतर CAPITAL (Uppercase) किंवा लहान अक्षरांत (Lowercase) करण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property controls the capitalization of text (uppercase, lowercase, capitalize)?", options: ["text-transform", "text-decoration", "font-variant", "text-style"], ans: 0 },
+                { q: "हायपरलिंक खाली येणारी अधोरेखा (Underline) काढून टाकण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property removes the default underline from hyperlinks (text-decoration: none;)?", options: ["text-decoration", "text-line", "border-bottom", "text-style"], ans: 0 },
+                { q: "घटकाभोवती चौकोनी किनार (Border) देण्यासाठी कोणती शॉर्टहँड CSS प्रॉपर्टी वापरतात? / Which shorthand CSS property sets the width, style, and color of an element's border?", options: ["border", "outline", "margin", "padding"], ans: 0 },
+                { q: "यादीतील बुलेट्स किंवा क्रमांकांचा प्रकार बदलण्यासाठी (उदा. circle, square, none) कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property specifies the type of list-item marker in HTML lists?", options: ["list-style-type", "list-marker", "bullet-style", "list-align"], ans: 0 }
+            ],
+              "Set 8: CSS Navigation Bars, Dropdowns & Form Styling (71-80)": [
+                { q: "वेबसाईटवर मुख्य मेनू (Navigation Bar) तयार करण्यासाठी सामान्यतः कोणत्या HTML टॅगचा वापर केला जातो? / Which semantic HTML5 element is commonly used to define a section of navigation links?", options: ["<nav> (सोबत <ul> आणि <li>)", "<menu-bar>", "<navigate>", "<links>"], ans: 0 },
+                { q: "उभ्या यादीचे (Vertical List) रूपांतर आडव्या नेव्हिगेशन बारमध्ये (Horizontal Navigation Bar) करण्यासाठी <li> ला कोणती CSS प्रॉपर्टी देतात? / Which CSS property converts vertical list items (<li>) into a horizontal navigation bar?", options: ["display: inline; (किंवा float: left; / display: flex;)", "display: block;", "display: none;", "visibility: hidden;"], ans: 0 },
+                { q: "माऊसचा पॉइंटर बटणावर किंवा मेनू लिंकवर नेल्यावर रंग बदलण्यासाठी कोणता CSS स्यूडो-क्लास (Pseudo-class) वापरतात? / Which CSS pseudo-class applies styles when the user moves the mouse pointer over an element?", options: [":hover", ":active", ":visited", ":focus"], ans: 0 },
+                { q: "नेव्हिगेशन बारवर माऊस नेल्यावर खाली उघडणारा सब-मेनू (CSS Dropdown Menu) लपवण्यासाठी सुरुवातीला कोणती प्रॉपर्टी वापरतात? / Which CSS property hides the dropdown menu content until the user hovers over the parent item?", options: ["display: none; (आणि :hover वर display: block;)", "opacity: 1;", "position: static;", "float: right;"], ans: 0 },
+                { q: "स्क्रोल केल्यानंतरही नेव्हिगेशन बार स्क्रीनच्या वरच्या बाजूला स्थिर राहावा म्हणून कोणती CSS position प्रॉपर्टी वापरतात? / Which CSS position value keeps a navigation bar fixed at the top of the viewport even when the page is scrolled?", options: ["position: fixed; (किंवा position: sticky;)", "position: static;", "position: relative;", "position: absolute;"], ans: 0 },
+                { q: "HTML फॉर्ममधील टेक्स्ट बॉक्सवर वापरकर्त्याने क्लिक केल्यावर (टाईप करताना) त्याची बॉर्डर हायलाईट करण्यासाठी कोणता स्यूडो-क्लास वापरतात? / Which CSS pseudo-class styles an <input> field when the user clicks or tabs into it?", options: [":focus", ":hover", ":checked", ":empty"], ans: 0 },
+                { q: "CSS Box Model मध्ये घटकाच्या बॉर्डरच्या आतील रिकाम्या जागेला (मजकूर आणि बॉर्डरमधील अंतर) काय म्हणतात? / In the CSS Box Model, what is the space between the content and the border inside an element called?", options: ["पॅडिंग / Padding", "मार्जिन / Margin", "बॉर्डर / Border", "आऊटलाईन / Outline"], ans: 0 },
+                { q: "CSS Box Model मध्ये घटकाच्या बॉर्डरच्या बाहेरील रिकाम्या जागेला (दोन घटकांमधील अंतर) काय म्हणतात? / In the CSS Box Model, what is the transparent space outside an element's border called?", options: ["मार्जिन / Margin", "पॅडिंग / Padding", "कंटेन्ट / Content", "गॅप / Gap"], ans: 0 },
+                { q: "वेबपेजच्या सर्व बाजूंना पूर्ण रुंदी घेणारा इनपुट बॉक्स तयार करण्यासाठी कोणती CSS प्रॉपर्टी देतात? / Which CSS declaration makes a form input box span the entire width of its container?", options: ["width: 100%;", "height: 100%;", "margin: auto;", "display: inline;"], ans: 0 },
+                { q: "एकच स्टाईल एकाच प्रकारच्या दोन किंवा अधिक सिलेक्टर्सना एकत्र देण्यासाठी त्यांच्यामध्ये कोणते चिन्ह वापरतात? / Which symbol groups multiple CSS selectors together so they share the same style rules (e.g., h1, h2, p)?", options: [", (स्वल्पविराम / Comma)", "; (सेमीकोलन / Semicolon)", ": (कोलन / Colon)", "+ (प्लस / Plus)"], ans: 0 }
+            ],
+               "Set 9: CSS Counters, Website Layout, Multiple Backgrounds & Animations (81-90)": [
+                { q: "CSS मध्ये मजकूर न लिहिता आपोआप क्रमांक (१, २, ३...) देण्यासाठी कोणत्या प्रॉपर्टीज वापरल्या जातात? / Which CSS properties are used together to create automatic numbering (CSS Counters)?", options: ["counter-reset आणि counter-increment", "number-start आणि number-add", "auto-count आणि step-count", "list-reset आणि list-add"], ans: 0 },
+                { q: "CSS Counter चा तयार झालेला क्रमांक वेबपेजवर दाखवण्यासाठी ::before स्यूडो-एलिमेंटसोबत कोणती प्रॉपर्टी वापरतात? / Which CSS property inserts the generated counter value onto the webpage?", options: ["content: counter(section);", "text: counter(section);", "display: counter(section);", "value: counter(section);"], ans: 0 },
+                { q: "एकाच घटकावर एकापेक्षा जास्त पार्श्वभूमी चित्रे (Multiple Backgrounds) लावण्यासाठी background-image मध्ये चित्रांचे URLs कशाने वेगळे करतात? / How are multiple background image URLs separated in the CSS background-image property?", options: ["स्वल्पविरामाने / Separated by commas ,", "सेमीकोलनने / Separated by semicolons ;", "कोलनने / Separated by colons :", "स्लॅशने / Separated by slashes /"], ans: 0 },
+                { q: "CSS बटणाला (Button) गोलाकार कोपरे (Rounded Corners) देण्यासाठी कोणती प्रॉपर्टी वापरतात? / Which CSS property gives rounded corners to buttons, boxes, or images?", options: ["border-radius", "corner-round", "border-curve", "box-radius"], ans: 0 },
+                { q: "बटणावर माऊस नेल्यावर बाणाऐवजी हाताचे चिन्ह (Pointer Hand) दिसावे म्हणून कोणती CSS प्रॉपर्टी वापरतात? / Which CSS declaration changes the mouse cursor into a pointing hand over a button?", options: ["cursor: pointer;", "cursor: text;", "cursor: wait;", "mouse: hand;"], ans: 0 },
+                { q: "CSS मध्ये मुख्य ॲनिमेशनचे टप्पे (Animation Keyframes) तयार करण्यासाठी कोणता नियम वापरतात? / Which CSS at-rule specifies the animation code and stages from from (0%) to to (100%)?", options: ["@keyframes", "@animation", "@motion", "@media"], ans: 0 },
+                { q: "एखादा गुणधर्म (उदा. रंग किंवा आकार) एका स्थितीतून दुसऱ्या स्थितीत हळुवारपणे बदलण्यासाठी कोणती CSS प्रॉपर्टी वापरतात? / Which CSS property allows property values to change smoothly over a given duration?", options: ["transition", "transform", "position", "overflow"], ans: 0 },
+                { q: "मोबाईल, टॅब्लेट आणि कॉम्प्युटरच्या स्क्रीन आकारानुसार वेबपेजची रचना आपोआप बदलण्यासाठी (Responsive Web Design) कोणता CSS नियम वापरतात? / Which CSS rule is used in Responsive Web Design to apply different styles for different screen sizes?", options: ["@media (Media Queries)", "@screen", "@responsive", "@import"], ans: 0 },
+                { q: "आधुनिक वेबसाईट लेआऊट तयार करण्यासाठी वापरल्या जाणाऱ्या दोन प्रमुख CSS प्रणाली कोणत्या? / Which two modern CSS layout systems are used to design flexible and grid-based webpage layouts?", options: ["Flexbox आणि CSS Grid / Flexbox and CSS Grid", "Tables आणि Frames / Tables and Frames", "Marquee आणि Blink / Marquee and Blink", "Bold आणि Italic / Bold and Italic"], ans: 0 },
+                { q: "घटकाभोवती किंवा मजकुराभोवती सावली (Shadow) दाखवण्यासाठी अनुक्रमे कोणत्या दोन CSS प्रॉपर्टीज वापरतात? / Which two CSS properties add shadow effects to boxes and text respectively?", options: ["box-shadow आणि text-shadow", "shadow-box आणि shadow-text", "drop-shadow आणि font-shadow", "border-shadow आणि color-shadow"], ans: 0 }
+            ],
+              "Set 10: Open-Source CMS & Web Authoring Tools (91-100)": [
+                { q: "कोडिंगशिवाय सहज वेबसाईट तयार व व्यवस्थापित करण्यासाठी वापरल्या जाणाऱ्या CMS चा पूर्ण विस्तार काय आहे? / What does CMS stand for in web development?", options: ["Content Management System", "Computer Management Software", "Cascading Media System", "Central Marketing Server"], ans: 0 },
+                { q: "जगातील सर्वात लोकप्रिय ओपन-सोर्स (Open-Source) CMS सॉफ्टवेअर कोणते आहे, जे PHP आणि MySQL वर आधारित आहे? / Which is the most popular open-source Content Management System (CMS) built with PHP and MySQL?", options: ["वर्डप्रेस / WordPress", "एमएस वर्ड / MS Word", "फोटोशॉप / Photoshop", "टॅली / Tally"], ans: 0 },
+                { q: "WordPress व्यतिरिक्त खालीलपैकी कोणते दोन प्रसिद्ध ओपन-सोर्स CMS प्लॅटफॉर्म्स आहेत? / Which of the following are well-known open-source Content Management Systems besides WordPress?", options: ["जूमला आणि ड्रूपल / Joomla and Drupal", "एक्सेल आणि पॉवरपॉईंट / Excel and PowerPoint", "विंडोज आणि अँड्रॉईड / Windows and Android", "क्रोम आणि फायरफॉक्स / Chrome and Firefox"], ans: 0 },
+                { q: "वेब डिझाईन करताना कोड लिहिण्याऐवजी जसे दिसेल तसेच डिझाईन करता येणाऱ्या साधनांना काय म्हणतात? / What does WYSIWYG stand for in Web Authoring Tools?", options: ["What You See Is What You Get", "What You Save Is What You Generate", "Web You See Is Web You Get", "Where You Start Is Where You Go"], ans: 0 },
+                { q: "खालीलपैकी कोणते मोफत आणि ओपन-सोर्स WYSIWYG वेब ऑथरिंग टूल (Web Authoring Tool) आहे? / Which of the following is a free, open-source WYSIWYG web authoring tool for creating HTML web pages?", options: ["कॉम्पोझर / KompoZer (किंवा BlueGriffon)", "एमएस ॲक्सेस / MS Access", "विनझिप / WinZip", "व्हीएलसी / VLC"], ans: 0 },
+                { q: "मायक्रोसॉफ्ट कंपनीने पूर्वी विकसित केलेले प्रसिद्ध वेब ऑथरिंग टूल कोणते होते? / Which classic WYSIWYG HTML editor and web authoring tool was developed by Microsoft?", options: ["मायक्रोसॉफ्ट फ्रंटपेज / Microsoft FrontPage (Expression Web)", "मायक्रोसॉफ्ट पेंट / Microsoft Paint", "मायक्रोसॉफ्ट आऊटलूक / Microsoft Outlook", "मायक्रोसॉफ्ट प्रोजेक्ट / Microsoft Project"], ans: 0 },
+                { q: "तयार केलेली वेबसाईट इंटरनेटवर सर्वांना पाहण्यासाठी सर्व्हरवर ठेवण्याच्या सेवेला काय म्हणतात? / What is the service that stores website files on a server so they can be accessed on the Internet called?", options: ["वेब होस्टिंग / Web Hosting", "वेब ब्राउझिंग / Web Browsing", "वेब क्रॉलिंग / Web Crawling", "वेब स्क्रॅपिंग / Web Scraping"], ans: 0 },
+                { q: "वेबपेजचे HTML स्ट्रक्चर व CSS स्टाईल्स ब्राउझरमध्ये तपासून दुरुस्त करण्यासाठी कोणती फंक्शन की दाबून Developer Tools उघडतात? / Which function key opens Developer Tools (Inspect Element) in most web browsers?", options: ["F12 (किंवा Ctrl + Shift + I)", "F1", "F5", "F2"], ans: 0 },
+                { q: "वेबपेजचा मूळ HTML कोड (Source Code) ब्राउझरमध्ये पाहण्यासाठी कोणती शॉर्टकट की वापरतात? / Which keyboard shortcut displays the raw HTML source code of a webpage in a browser?", options: ["Ctrl + U", "Ctrl + S", "Ctrl + P", "Ctrl + N"], ans: 0 },
+                { q: "सर्च इंजिनमध्ये (उदा. Google) आपली वेबसाईट वरच्या क्रमांकावर दिसावी म्हणून केल्या जाणाऱ्या प्रक्रियेला काय म्हणतात? / What does SEO stand for in website design and digital marketing?", options: ["Search Engine Optimization", "System Error Operation", "Secure Electronic Output", "Server Extension Object"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch8Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch8Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                                                                       

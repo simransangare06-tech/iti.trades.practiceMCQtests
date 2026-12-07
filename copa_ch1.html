@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 1 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COPA - Chapter 1</h1>
+        <p>Install and setup OS & related software</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch1Sets = {
+            "Set 1: Safe Working & Fire Extinguishers (1-10)": [
+                { q: "विजेच्या आगीसाठी कोणता अग्निशामक वापरतात? / Which fire extinguisher is used for electrical fires?", options: ["पाण्याचा / Water", "फोमचा / Foam", "हॅलोन किंवा कार्बन डायऑक्साइड / Halon or Carbon Dioxide (CO2)", "सोडा ॲसिड / Soda Acid"], ans: 2 },
+                { q: "संगणक लॅबमध्ये काम करताना कोणती काळजी घ्यावी? / Which precaution should be taken while working in a computer lab?", options: ["ओल्या हातांनी केबलला स्पर्श करणे / Touching cables with wet hands", "सर्व वीज जोडण्या व्यवस्थित आणि घट्ट असल्याची खात्री करणे / Ensuring all electrical connections are proper and tight", "सीपीयूवर पाणी ठेवणे / Keeping water on CPU", "सैल वायर तशाच ठेवणे / Leaving loose wires open"], ans: 1 },
+                { q: "निळ्या रंगाच्या गोलाकार सुरक्षा चिन्हाचा अर्थ काय असतो? / What does a blue circular safety sign indicate?", options: ["धोका / Danger", "सावधानता / Warning", "बंधनकारक कृती / Mandatory action", "मनाई / Prohibition"], ans: 2 },
+                { q: "लाकूड, कागद आणि कापड यांमुळे लागलेली आग कोणत्या वर्गात येते? / Fire caused by wood, paper, and cloth falls under which class?", options: ["वर्ग अ / Class A", "वर्ग ब / Class B", "वर्ग क / Class C", "वर्ग ड / Class D"], ans: 0 },
+                { q: "विद्युत शॉक लागलेल्या व्यक्तीला सर्वात आधी काय करावे? / What is the first step for a person who got an electric shock?", options: ["लगेच पाणी पाजावे / Give water immediately", "मुख्य वीज पुरवठा बंद करावा / Switch off the main power supply", "हाताने ओढून बाजूला करावे / Pull the person with bare hands", "जोरात ओरडावे / Shout loudly"], ans: 1 },
+                { q: "ज्वलनशील द्रवपदार्थांच्या (पेट्रोल, डिझेल) आगीसाठी कोणता अग्निशामक वापरतात? / Which extinguisher is used for flammable liquid fires (petrol, diesel)?", options: ["पाण्याचा / Water", "फोम किंवा कोरडी पावडर / Foam or Dry Powder", "फक्त वाळू / Only sand", "सोडा ॲसिड / Soda acid"], ans: 1 },
+                { q: "संगणक प्रणालीला अर्थिंग (Earthing) का आवश्यक असते? / Why is earthing necessary for a computer system?", options: ["वेग वाढवण्यासाठी / To increase speed", "विद्युत शॉक आणि उपकरणांचे नुकसान टाळण्यासाठी / To prevent electric shock and equipment damage", "इंटरनेट चालवण्यासाठी / To run internet", "आवाज कमी करण्यासाठी / To reduce noise"], ans: 1 },
+                { q: "धोक्याचे चिन्ह (Warning Sign) कोणत्या आकारात व रंगात असते? / What is the shape and color of a Warning Sign?", options: ["निळे वर्तुळ / Blue circle", "पिवळा त्रिकोण आणि काळी कडा / Yellow triangle with black border", "हिरवा चौकोन / Green square", "लाल वर्तुळ / Red circle"], ans: 1 },
+                { q: "प्रथमोपचारातील 'ABC' चा फुल फॉर्म काय आहे? / What is the full form of 'ABC' in First Aid?", options: ["Airway, Breathing, Circulation", "Always Be Careful", "Accident, Burn, Cut", "Air, Blood, Care"], ans: 0 },
+                { q: "COPA ट्रेडचा मुख्य उद्देश काय आहे? / What is the main scope of the COPA trade?", options: ["केवळ मोटर दुरुस्ती / Only motor repair", "संगणक संचालन, ऑफिस सॉफ्टवेअर आणि प्रोग्रामिंग कौशल्य / Computer operation, office software, and programming skills", "केवळ शिवणकाम / Only tailoring", "बांधकाम करणे / Construction work"], ans: 1 }
+            ],
+            "Set 2: Computer Components & Hardware (11-20)": [
+                { q: "संगणकाचा मेंदू (Brain of Computer) कशाला म्हणतात? / What is called the brain of the computer?", options: ["मॉनिटर / Monitor", "कीबोर्ड / Keyboard", "सीपीयू / CPU (Central Processing Unit)", "माऊस / Mouse"], ans: 2 },
+                { q: "मदरबोर्डवरील सर्व भागांना एकत्र जोडणाऱ्या तारांच्या संचाला काय म्हणतात? / What is the set of wires connecting all components on a motherboard called?", options: ["बस / Bus", "केबल / Cable", "पोर्ट / Port", "स्लॉट / Slot"], ans: 0 },
+                { q: "खालीलपैकी कोणते इनपुट डिव्हाइस (Input Device) आहे? / Which of the following is an Input Device?", options: ["प्रिंटर / Printer", "मॉनिटर / Monitor", "स्कॅनर / Scanner", "स्पीकर / Speaker"], ans: 2 },
+                { q: "खालीलपैकी कोणते आउटपुट डिव्हाइस (Output Device) आहे? / Which of the following is an Output Device?", options: ["कीबोर्ड / Keyboard", "माऊस / Mouse", "प्लॉटर / Plotter", "मायक्रोफोन / Microphone"], ans: 2 },
+                { q: "SMPS चा फुल फॉर्म काय आहे? / What is the full form of SMPS?", options: ["Simple Mode Power Supply", "Switched Mode Power Supply", "System Main Power Supply", "Standard Mode Power System"], ans: 1 },
+                { q: "संगणकातील तारीख आणि वेळ अद्ययावत ठेवण्यासाठी मदरबोर्डवर कोणती बॅटरी असते? / Which battery on the motherboard keeps date and time updated?", options: ["लिथियम आयन / Li-ion", "सीएमओएस बॅटरी / CMOS Battery", "निकेल बॅटरी / Nickel Battery", "एए सेल / AA Cell"], ans: 1 },
+                { q: "प्रोसेसरचा वेग कशात मोजला जातो? / In what unit is processor speed measured?", options: ["बाईट्स / Bytes", "गिगाहर्ट्झ / Gigahertz (GHz)", "पिक्सेल / Pixels", "डीपीआय / DPI"], ans: 1 },
+                { q: "मॉनिटरच्या स्क्रीनवरील सर्वात लहान बिंदूला काय म्हणतात? / What is the smallest dot on a monitor screen called?", options: ["पिक्सेल / Pixel", "बाईट / Byte", "डॉट / Dot", "इंच / Inch"], ans: 0 },
+                { q: "हाय-डेफिनिशन ऑडिओ आणि व्हिडिओ एकाच केबलमधून पाठवण्यासाठी कोणता पोर्ट वापरतात? / Which port transmits high-definition audio and video through a single cable?", options: ["व्हीजीए / VGA", "एचडीएमआय / HDMI", "पीएस/२ / PS/2", "सीरियल / Serial"], ans: 1 },
+                { q: "खालीलपैकी कोणते सिस्टम सॉफ्टवेअरचे उदाहरण आहे? / Which of the following is an example of System Software?", options: ["एमएस वर्ड / MS Word", "विंडोज १० / Windows 10", "फोटोशॉप / Photoshop", "टॅली / Tally"], ans: 1 }
+            ],
+             "Set 3: Computer Memory & Booting Process (21-30)": [
+                { q: "खालीलपैकी कोणती अस्थायी (Volatile) मेमरी आहे? / Which of the following is a Volatile memory?", options: ["रॅम / RAM", "रॉम / ROM", "हार्ड डिस्क / Hard Disk", "पेन ड्राईव्ह / Pen Drive"], ans: 0 },
+                { q: "संगणक सुरू होताना सर्व हार्डवेअर तपासण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of checking all hardware when a computer starts called?", options: ["पोस्ट / POST (Power On Self Test)", "बायोस / BIOS", "फॉर्मॅट / Format", "रिस्टार्ट / Restart"], ans: 0 },
+                { q: "BIOS चा फुल फॉर्म काय आहे? / What is the full form of BIOS?", options: ["Basic Input Output System", "Binary Input Output System", "Basic Internal Output Setup", "Boot Input Output System"], ans: 0 },
+                { q: "सीपीयू आणि रॅम यांच्यामध्ये अत्यंत वेगाने काम करणारी मेमरी कोणती? / Which high-speed memory works between CPU and RAM?", options: ["कॅशे मेमरी / Cache Memory", "हार्ड डिस्क / Hard Disk", "सीडी रॉम / CD-ROM", "फ्लॉपी डिस्क / Floppy Disk"], ans: 0 },
+                { q: "संगणक बंद असतानाही ज्या मेमरीमधील डेटा सुरक्षित राहतो तिला काय म्हणतात? / Memory that retains data even when power is off is called?", options: ["अस्थायी मेमरी / Volatile Memory", "स्थायी मेमरी / Non-Volatile Memory", "कॅशे मेमरी / Cache Memory", "व्हर्च्युअल मेमरी / Virtual Memory"], ans: 1 },
+                { q: "१ किलोबाईट (1 KB) म्हणजे किती बाईट्स असतात? / 1 Kilobyte (1 KB) equals how many bytes?", options: ["१००० बाईट्स / 1000 Bytes", "१०२४ बाईट्स / 1024 Bytes", "१०२४ बिट्स / 1024 Bits", "५१२ बाईट्स / 512 Bytes"], ans: 1 },
+                { q: "चालू असलेला संगणक पुन्हा सुरू करण्याच्या प्रक्रियेला काय म्हणतात? / Restarting a computer that is already turned on is called?", options: ["कोल्ड बूटिंग / Cold Booting", "वॉर्म बूटिंग / Warm Booting", "हार्ड बूटिंग / Hard Booting", "स्लो बूटिंग / Slow Booting"], ans: 1 },
+                { q: "पूर्णपणे बंद असलेला संगणक पॉवर बटण दाबून सुरू करण्याला काय म्हणतात? / Starting a completely turned-off computer using the power button is called?", options: ["कोल्ड बूटिंग / Cold Booting", "वॉर्म बूटिंग / Warm Booting", "सॉफ्ट बूटिंग / Soft Booting", "क्विक बूटिंग / Quick Booting"], ans: 0 },
+                { q: "SSD चा फुल फॉर्म काय आहे? / What is the full form of SSD?", options: ["Solid State Drive", "Super Speed Disk", "System Storage Drive", "Single State Disk"], ans: 0 },
+                { q: "बायोस (BIOS) सेटिंग्ज कोणत्या मेमरीमध्ये साठवल्या जातात? / In which memory are BIOS settings stored?", options: ["रॅम / RAM", "रॉम / ROM", "हार्ड डिस्क / Hard Disk", "पेन ड्राईव्ह / Pen Drive"], ans: 1 }
+            ],
+            "Set 4: Windows Operating System & Shortcuts (31-40)": [
+                { q: "विंडोजमध्ये सर्व उघडलेल्या विंडो लपवून डेस्कटॉप पाहण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key minimizes all open windows to show the desktop?", options: ["Windows Key + D", "Windows Key + E", "Windows Key + R", "Windows Key + L"], ans: 0 },
+                { q: "विंडोजमध्ये कॉम्प्युटर लॉक करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key is used to lock the computer in Windows?", options: ["Windows Key + L", "Windows Key + K", "Alt + L", "Ctrl + L"], ans: 0 },
+                { q: "टास्क मॅनेजर (Task Manager) उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens Task Manager?", options: ["Ctrl + Shift + Esc", "Ctrl + Alt + C", "Alt + F4", "Shift + Delete"], ans: 0 },
+                { q: "रिसायकल बिनमध्ये न पाठवता फाईल कायमची डिलीट करण्यासाठी कोणती की वापरतात? / Which key permanently deletes a file without sending it to Recycle Bin?", options: ["Delete", "Shift + Delete", "Ctrl + Delete", "Alt + Delete"], ans: 1 },
+                { q: "विंडोज एक्सप्लोरर (File Explorer) उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens File Explorer?", options: ["Windows Key + E", "Windows Key + F", "Windows Key + X", "Windows Key + S"], ans: 0 },
+                { q: "निवडलेल्या फाईल किंवा फोल्डरचे नाव बदलण्यासाठी कोणती फंक्शन की वापरतात? / Which function key is used to rename a selected file or folder?", options: ["F1", "F2", "F5", "F12"], ans: 1 },
+                { q: "विंडोजमध्ये 'Run' डायलॉग बॉक्स उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the 'Run' dialog box in Windows?", options: ["Windows Key + R", "Windows Key + U", "Ctrl + R", "Alt + R"], ans: 0 },
+                { q: "स्निपिंग टूल (Snipping Tool) कशासाठी वापरले जाते? / What is Snipping Tool used for?", options: ["स्क्रीनचा फोटो काढण्यासाठी / To capture screenshots", "गाणी ऐकण्यासाठी / To play music", "व्हायरस काढण्यासाठी / To remove virus", "फाईल कॉम्प्रेस करण्यासाठी / To compress files"], ans: 0 },
+                { q: "चालू असलेला प्रोग्राम बंद करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key closes the currently active program?", options: ["Alt + F4", "Ctrl + F4", "Shift + F4", "Esc"], ans: 0 },
+                { q: "हार्ड डिस्कचे छोटे भाग पाडण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of dividing a hard disk into smaller sections called?", options: ["पार्टीशनिंग / Partitioning", "फॉर्मॅटिंग / Formatting", "डिफ्रॅगमेंटिंग / Defragmenting", "बॅकअप / Backup"], ans: 0 }
+            ],
+            "Set 5: OS Installation, Drivers & ISO (41-50)": [
+                { q: "नवीन हार्ड डिस्कवर डेटा साठवण्यायोग्य बनवण्यासाठी कोणती प्रक्रिया करावी लागते? / Which process prepares a new hard disk to store data?", options: ["फॉर्मॅटिंग / Formatting", "स्कॅनिंग / Scanning", "प्रिंटिंग / Printing", "कॉपिंग / Copying"], ans: 0 },
+                { q: "प्रिंटर किंवा स्कॅनर संगणकाशी जोडल्यानंतर ते व्यवस्थित चालण्यासाठी कोणते सॉफ्टवेअर लागते? / Which software is needed for a printer or scanner to work properly with a computer?", options: ["डिव्हाइस ड्रायव्हर / Device Driver", "अँटीव्हायरस / Antivirus", "ब्राऊझर / Browser", "मीडिया प्लेयर / Media Player"], ans: 0 },
+                { q: "सीडी किंवा डीव्हीडीची अचूक डिजिटल प्रत बनवणाऱ्या फाईलला काय म्हणतात? / What is a file containing an exact digital copy of a CD or DVD called?", options: ["आयएसओ इमेज / ISO Image", "जेपीईजी फाईल / JPEG File", "पीडीएफ फाईल / PDF File", "टेक्स्ट फाईल / Text File"], ans: 0 },
+                { q: "पेन ड्राईव्हला बूटेबल (Bootable) बनवण्यासाठी कोणते सॉफ्टवेअर वापरले जाते? / Which software is commonly used to make a pen drive bootable?", options: ["रुफस / Rufus", "नोटपॅड / Notepad", "पेंट / MS Paint", "कॅल्क्युलेटर / Calculator"], ans: 0 },
+                { q: "संगणकाचे व्हायरसपासून संरक्षण करण्यासाठी कोणते सॉफ्टवेअर वापरतात? / Which software is used to protect a computer from viruses?", options: ["अँटीव्हायरस / Antivirus", "स्प्रेडशीट / Spreadsheet", "डेटाबेस / Database", "कंपायलर / Compiler"], ans: 0 },
+                { q: "विंडोज १० मध्ये कोणती फाईल सिस्टीम प्रामुख्याने वापरली जाते? / Which file system is primarily used in Windows 10?", options: ["एनटीएफएस / NTFS", "ईएक्सटी४ / EXT4", "एचएफएस / HFS", "फॅट१६ / FAT16"], ans: 0 },
+                { q: "ब्लूटूथ आणि वाय-फाय सेटिंग्ज विंडोजमध्ये कुठे बदलता येतात? / Where can Bluetooth and Wi-Fi settings be changed in Windows?", options: ["सेटिंग्ज > डिव्हाइसेस आणि नेटवर्क / Settings > Devices & Network", "पेंट / MS Paint", "नोटपॅड / Notepad", "कॅल्क्युलेटर / Calculator"], ans: 0 },
+                { q: "पीडीएफ (PDF) फाईल उघडण्यासाठी कोणते ॲप्लिकेशन सॉफ्टवेअर वापरतात? / Which application software is used to open PDF files?", options: ["अडोब रीडर / Adobe Reader", "एमएस पेंट / MS Paint", "व्हीएलसी प्लेयर / VLC Media Player", "विन्रार / WinRAR"], ans: 0 },
+                { q: "ओएस इन्स्टॉलेशन करताना संगणक पेन ड्राईव्हवरून सुरू होण्यासाठी कुठे बदल करावा लागतो? / Where do we change settings so the computer boots from a pen drive during OS installation?", options: ["बायोस बूट ऑर्डर / BIOS Boot Order", "कंट्रोल पॅनल / Control Panel", "डेस्कटॉप प्रॉपर्टीज / Desktop Properties", "रिसायकल बिन / Recycle Bin"], ans: 0 },
+                { q: "हार्ड डिस्कवरील विखुरलेल्या फाईल्स एकत्र करून वेग वाढवण्याच्या साधनाला काय म्हणतात? / Which tool rearranges fragmented data on a hard disk to improve speed?", options: ["डिस्क डिफ्रॅगमेंटर / Disk Defragmenter", "डिस्क क्लीनअप / Disk Cleanup", "टास्क शेड्युलर / Task Scheduler", "सिस्टम रिस्टोर / System Restore"], ans: 0 }
+            ],
+              "Set 6: DOS Internal & External Commands (51-60)": [
+                { q: "DOS चा फुल फॉर्म काय आहे? / What is the full form of DOS?", options: ["Disk Operating System", "Digital Operating System", "Data Operating System", "Direct Operating System"], ans: 0 },
+                { q: "DOS मध्ये 'DIR' कमांडचा उपयोग कशासाठी होतो? / What is the use of 'DIR' command in DOS?", options: ["फाईल्स आणि फोल्डरची यादी पाहण्यासाठी / To list files and folders", "स्क्रीन साफ करण्यासाठी / To clear the screen", "नवीन फोल्डर बनवण्यासाठी / To create a new folder", "संगणक बंद करण्यासाठी / To shut down the computer"], ans: 0 },
+                { q: "DOS मध्ये नवीन डायरेक्टरी (फोल्डर) तयार करण्यासाठी कोणता कमांड वापरतात? / Which command is used to create a new directory in DOS?", options: ["MD किंवा MKDIR / MD or MKDIR", "CD / CD", "RD / RD", "DEL / DEL"], ans: 0 },
+                { q: "DOS मध्ये कमांड प्रॉम्प्टची स्क्रीन पूर्णपणे साफ करण्यासाठी कोणता कमांड वापरतात? / Which command clears the command prompt screen in DOS?", options: ["CLS", "CLEAR", "CLEAN", "ERASE"], ans: 0 },
+                { q: "खालीलपैकी कोणता DOS चा इंटरनल कमांड (Internal Command) आहे? / Which of the following is an Internal Command in DOS?", options: ["COPY", "FORMAT", "CHKDSK", "XCOPY"], ans: 0 },
+                { q: "खालीलपैकी कोणता DOS चा एक्सटर्नल कमांड (External Command) आहे? / Which of the following is an External Command in DOS?", options: ["FORMAT", "DIR", "TIME", "DATE"], ans: 0 },
+                { q: "DOS मध्ये एका फोल्डरमधून बाहेर पडून मुख्य (Root) डायरेक्टरीमध्ये जाण्यासाठी कोणता कमांड वापरतात? / Which command is used to return to the root directory in DOS?", options: ["CD\\", "CD..", "MD\\", "RD\\"], ans: 0 },
+                { q: "DOS मध्ये टेक्स्ट फाईलमधील मजकूर स्क्रीनवर वाचण्यासाठी कोणता कमांड वापरतात? / Which command displays the contents of a text file on screen in DOS?", options: ["TYPE", "READ", "SHOW", "VIEW"], ans: 0 },
+                { q: "DOS मध्ये रिकामी डायरेक्टरी (Empty Folder) डिलीट करण्यासाठी कोणता कमांड वापरतात? / Which command is used to delete an empty directory in DOS?", options: ["RD किंवा RMDIR / RD or RMDIR", "DEL / DEL", "MD / MD", "REN / REN"], ans: 0 },
+                { q: "DOS मध्ये फाईलचे नाव बदलण्यासाठी कोणता कमांड वापरतात? / Which command is used to rename a file in DOS?", options: ["REN किंवा RENAME / REN or RENAME", "MOVE / MOVE", "COPY / COPY", "EDIT / EDIT"], ans: 0 }
+            ],
+            "Set 7: Windows PowerShell & CLI Basics (61-70)": [
+                { q: "विंडोज पॉवरशेल (PowerShell) मध्ये कमांड्सना काय म्हणतात? / What are commands in Windows PowerShell called?", options: ["कमांडलेट्स / Cmdlets", "स्क्रिप्ट्स / Scripts", "बॅच / Batch", "टॅग्स / Tags"], ans: 0 },
+                { q: "PowerShell मधील कमांड्स कोणत्या रचनेत (Format) लिहिलेले असतात? / In what format are PowerShell commands written?", options: ["Verb-Noun (क्रियापद-नाम)", "Noun-Verb (नाम-क्रियापद)", "Only-Verb (फक्त क्रियापद)", "Number-Text (अंक-मजकूर)"], ans: 0 },
+                { q: "PowerShell मध्ये सध्याच्या डायरेक्टरीमधील फाईल्स पाहण्यासाठी कोणता कमांड वापरतात? / Which cmdlet lists files in the current directory in PowerShell?", options: ["Get-ChildItem", "Set-Location", "New-Item", "Remove-Item"], ans: 0 },
+                { q: "PowerShell मध्ये नवीन फाईल किंवा फोल्डर तयार करण्यासाठी कोणता कमांड वापरतात? / Which cmdlet creates a new file or folder in PowerShell?", options: ["New-Item", "Get-Item", "Copy-Item", "Move-Item"], ans: 0 },
+                { q: "PowerShell मध्ये फाईल किंवा फोल्डर डिलीट करण्यासाठी कोणता कमांड वापरतात? / Which cmdlet deletes a file or folder in PowerShell?", options: ["Remove-Item", "Delete-Item", "Clear-Item", "Cut-Item"], ans: 0 },
+                { q: "PowerShell मध्ये दुसऱ्या फोल्डरमध्ये जाण्यासाठी कोणता कमांड वापरतात? / Which cmdlet changes the current directory in PowerShell?", options: ["Set-Location", "Get-Location", "Find-Location", "Show-Location"], ans: 0 },
+                { q: "PowerShell मध्ये कोणत्याही कमांडची मदत (Help) माहिती मिळवण्यासाठी कोणता कमांड वापरतात? / Which cmdlet is used to get help information about any command in PowerShell?", options: ["Get-Help", "Find-Help", "Show-Help", "Ask-Help"], ans: 0 },
+                { q: "विंडोज कमांड प्रॉम्प्ट (CMD) आणि पॉवरशेलमध्ये काय मुख्य फरक आहे? / What is the main difference between CMD and PowerShell?", options: ["पॉवरशेल ऑब्जेक्ट-आधारित असून प्रगत ऑटोमेशनसाठी वापरतात / PowerShell is object-based and used for advanced automation", "पॉवरशेल फक्त गेमसाठी आहे / PowerShell is only for games", "पॉवरशेलमध्ये कीबोर्ड चालत नाही / Keyboard does not work in PowerShell", "काहीच फरक नाही / No difference"], ans: 0 },
+                { q: "PowerShell मध्ये चालू असलेले सर्व प्रोसेस (Processes) पाहण्यासाठी कोणता कमांड वापरतात? / Which cmdlet lists all running processes in PowerShell?", options: ["Get-Process", "Start-Process", "Stop-Process", "View-Process"], ans: 0 },
+                { q: "विंडोज पॉवरशेल स्क्रिप्ट फाईलचे एक्स्टेंशन काय असते? / What is the file extension of a Windows PowerShell script?", options: [".ps1", ".bat", ".exe", ".txt"], ans: 0 }
+            ],
+            "Set 8: Ubuntu Linux Basics & Open Source (71-80)": [
+                { q: "उबंटू (Ubuntu) ही कोणत्या प्रकारची ऑपरेटिंग सिस्टीम आहे? / What type of operating system is Ubuntu?", options: ["ओपन-सोर्स लिनक्स / Open-Source Linux", "पेड विंडोज / Paid Windows", "केवळ मोबाईल ओएस / Only Mobile OS", "अँटीव्हायरस / Antivirus"], ans: 0 },
+                { q: "ओपन-सोर्स सॉफ्टवेअर (Open-Source Software) म्हणजे काय? / What is Open-Source Software?", options: ["ज्याचा सोर्स कोड सर्वांसाठी मोफत उपलब्ध असतो आणि बदलता येतो / Software whose source code is freely available to view and modify", "जे खूप महाग असते / Software that is very expensive", "जे फक्त इंटरनेटशिवाय चालते / Software that runs only without internet", "ज्याला पासवर्ड नसतो / Software without password"], ans: 0 },
+                { q: "लिनक्स (Linux) ऑपरेटिंग सिस्टीमचा शोध कोणी लावला? / Who developed the Linux kernel/operating system?", options: ["लिनस तोरवाल्ड्स / Linus Torvalds", "बिल गेट्स / Bill Gates", "स्टीव्ह जॉब्स / Steve Jobs", "चार्ल्स बॅबेज / Charles Babbage"], ans: 0 },
+                { q: "लिनक्समधील मुख्य प्रशासकीय वापरकर्त्याला (Superuser) काय म्हणतात? / What is the main administrative superuser in Linux called?", options: ["रूट / Root", "गेस्ट / Guest", "स्टुडंट / Student", "ओनर / Owner"], ans: 0 },
+                { q: "लिनक्समध्ये कमांड्स चालवण्यासाठी कोणते साधन वापरले जाते? / Which tool is used to run commands in Linux?", options: ["टर्मिनल / Terminal", "नोटपॅड / Notepad", "पेंट / Paint", "कॅल्क्युलेटर / Calculator"], ans: 0 },
+                { q: "लिनक्समध्ये सध्या आपण कोणत्या डायरेक्टरीमध्ये आहोत हे पाहण्यासाठी कोणता कमांड वापरतात? / Which command shows the present working directory in Linux?", options: ["pwd", "ls", "cd", "rm"], ans: 0 },
+                { q: "उबंटू लिनक्समध्ये ऑफिसच्या कामासाठी कोणते मोफत सॉफ्टवेअर पॅकेज वापरले जाते? / Which free office suite is commonly used in Ubuntu Linux?", options: ["लिब्रेऑफिस / LibreOffice", "एमएस ऑफिस / MS Office", "अडोब ऑफिस / Adobe Office", "टॅली / Tally"], ans: 0 },
+                { q: "लिनक्समध्ये फाईल सिस्टीमची सुरुवात कोणत्या चिन्हाने (Root Directory) होते? / Which symbol represents the root directory in Linux?", options: ["/ (फॉरवर्ड स्लॅश / Forward Slash)", "\\ (बॅकस्लॅश / Backslash)", "C: (सी ड्राईव्ह / C Drive)", "# (हॅश / Hash)"], ans: 0 },
+                { q: "लिनक्समध्ये प्रशासकीय परवानगीने (Admin Rights) कमांड चालवण्यासाठी कोणता शब्द वापरतात? / Which keyword is used to run a command with administrative privileges in Linux?", options: ["sudo", "admin", "root", "run"], ans: 0 },
+                { q: "खालीलपैकी कोणते लिनक्सचे वितरण (Distribution) आहे? / Which of the following is a Linux distribution?", options: ["उबंटू / Ubuntu", "विंडोज ११ / Windows 11", "मॅक ओएस / macOS", "आयओएस / iOS"], ans: 0 }
+            ],
+               "Set 9: Linux File & Directory Commands (81-90)": [
+                { q: "लिनक्समध्ये लपलेल्या फाईल्ससह (Hidden Files) सर्व फाईल्स पाहण्यासाठी कोणता कमांड वापरतात? / Which command lists all files including hidden files in Linux?", options: ["ls -a", "ls -l", "dir -a", "show -all"], ans: 0 },
+                { q: "लिनक्समध्ये नवीन रिकामी फाईल तयार करण्यासाठी कोणता कमांड वापरतात? / Which command creates a new empty file in Linux?", options: ["touch", "mkdir", "rmdir", "pwd"], ans: 0 },
+                { q: "लिनक्समध्ये फाईल किंवा फोल्डर कॉपी करण्यासाठी कोणता कमांड वापरतात? / Which command copies files or directories in Linux?", options: ["cp", "mv", "rm", "cd"], ans: 0 },
+                { q: "लिनक्समध्ये फाईल दुसरीकडे हलवण्यासाठी किंवा तिचे नाव बदलण्यासाठी कोणता कमांड वापरतात? / Which command moves or renames a file in Linux?", options: ["mv", "cp", "ren", "del"], ans: 0 },
+                { q: "लिनक्समध्ये फाईल डिलीट करण्यासाठी कोणता कमांड वापरतात? / Which command deletes a file in Linux?", options: ["rm", "del", "erase", "cut"], ans: 0 },
+                { q: "लिनक्समध्ये नवीन डायरेक्टरी (फोल्डर) तयार करण्यासाठी कोणता कमांड वापरतात? / Which command creates a new directory in Linux?", options: ["mkdir", "md", "touch", "newdir"], ans: 0 },
+                { q: "लिनक्समध्ये वापरकर्त्याचा पासवर्ड बदलण्यासाठी कोणता कमांड वापरतात? / Which command changes the user password in Linux?", options: ["passwd", "password", "pass", "chpass"], ans: 0 },
+                { q: "लिनक्समध्ये फाईलच्या परवानग्या (Permissions) बदलण्यासाठी कोणता कमांड वापरतात? / Which command changes file permissions in Linux?", options: ["chmod", "chown", "chgrp", "chperm"], ans: 0 },
+                { q: "लिनक्समध्ये फाईलमधील मजकूर वाचण्यासाठी किंवा दोन फाईल्स जोडण्यासाठी कोणता कमांड वापरतात? / Which command displays file content or concatenates files in Linux?", options: ["cat", "read", "open", "print"], ans: 0 },
+                { q: "लिनक्स टर्मिनलची स्क्रीन साफ करण्यासाठी कोणता कमांड वापरतात? / Which command clears the Linux terminal screen?", options: ["clear", "cls", "clean", "wipe"], ans: 0 }
+            ],
+            "Set 10: Linux GUI, System Settings & Troubleshooting (91-100)": [
+                { q: "लिनक्स टर्मिनलमध्ये कोणत्याही कमांडचे मॅन्युअल (माहिती पुस्तक) पाहण्यासाठी कोणता कमांड वापरतात? / Which command displays the manual page of any command in Linux?", options: ["man", "help", "info", "doc"], ans: 0 },
+                { q: "उबंटू लिनक्समध्ये नवीन सॉफ्टवेअर इन्स्टॉल करण्यासाठी कोणता कमांड वापरतात? / Which command installs new software packages in Ubuntu Linux?", options: ["sudo apt install", "sudo get software", "install app", "setup run"], ans: 0 },
+                { q: "लिनक्समध्ये सध्या चालू असलेले सर्व प्रोसेस पाहण्यासाठी कोणता कमांड वापरतात? / Which command displays currently running processes in Linux?", options: ["ps किंवा top / ps or top", "ls / ls", "pwd / pwd", "cd / cd"], ans: 0 },
+                { q: "लिनक्समध्ये एखादा अडकलेला प्रोसेस बंद करण्यासाठी कोणता कमांड वापरतात? / Which command terminates a stuck process in Linux?", options: ["kill", "stop", "end", "exit"], ans: 0 },
+                { q: "लिनक्समध्ये सध्या लॉगिन असलेल्या वापरकर्त्याचे नाव पाहण्यासाठी कोणता कमांड वापरतात? / Which command shows the current logged-in username in Linux?", options: ["whoami", "username", "myname", "idname"], ans: 0 },
+                { q: "उबंटू लिनक्सच्या ग्राफिकल इंटरफेसमध्ये (GUI) फाईल्स आणि फोल्डर्स पाहण्यासाठी कोणते ॲप असते? / Which default application is used to browse files and folders in Ubuntu GUI?", options: ["फाईल्स (नॉटिलस) / Files (Nautilus)", "इंटरनेट एक्सप्लोरर / Internet Explorer", "फाइंडर / Finder", "माय पीसी / My PC"], ans: 0 },
+                { q: "लिनक्समध्ये वापरकर्ता खाते (User Account) आणि डेस्कटॉप बॅकग्राऊंड कुठे बदलता येतात? / Where can user accounts and desktop background be changed in Ubuntu?", options: ["सिस्टम सेटिंग्ज / System Settings", "टर्मिनल फक्त / Terminal Only", "कॅल्क्युलेटर / Calculator", "लिब्रेऑफिस / LibreOffice"], ans: 0 },
+                { q: "जर संगणक सुरू होताना बीप (Beep) आवाज येत असेल आणि स्क्रीन रिकामी असेल, तर कशात बिघाड असू शकतो? / If a computer makes beep sounds at startup with a blank screen, what could be faulty?", options: ["रॅम किंवा ग्राफिक्स कार्ड सैल असणे / Loose RAM or Graphics Card", "माऊस खराब असणे / Faulty Mouse", "प्रिंटर बंद असणे / Printer is off", "इंटरनेट बंद असणे / No Internet"], ans: 0 },
+                { q: "संगणक खूप गरम होऊन अचानक बंद पडत असल्यास कशाची तपासणी करावी? / If a computer overheats and shuts down suddenly, what should be checked?", options: ["सीपीयू फॅन आणि कुलिंग सिस्टीम / CPU Fan and Cooling System", "कीबोर्डची बटणे / Keyboard Keys", "मॉनिटरचा रंग / Monitor Color", "स्पीकरचा आवाज / Speaker Volume"], ans: 0 },
+                { q: "लिनक्स टर्मिनल बंद करण्यासाठी कोणता कमांड वापरतात? / Which command closes the Linux terminal session?", options: ["exit", "out", "stop", "off"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch1Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch1Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                              

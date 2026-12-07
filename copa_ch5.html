@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 5 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COPA - Chapter 5</h1>
+        <p>Advanced Excel, Macros, Power Query & Power BI</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch5Sets = {
+            "Set 1: Macros & Form Controls (1-10)": [
+                { q: "Excel मध्ये वारंवार करावी लागणारी कामे रेकॉर्ड करून एका क्लिकवर पुन्हा चालवण्यासाठी कोणते फीचर वापरतात? / Which feature in Excel records repetitive actions and plays them back automatically?", options: ["मॅक्रो / Macro", "फिल्टर / Filter", "स्लायसर / Slicer", "गोल सीक / Goal Seek"], ans: 0 },
+                { q: "Excel मध्ये मॅक्रो (Macro) कोणत्या प्रोग्रामिंग भाषेत लिहिले किंवा रेकॉर्ड केले जातात? / In which programming language are Excel macros recorded and written?", options: ["व्हीबीए / VBA (Visual Basic for Applications)", "पायथन / Python", "जावा / Java", "सी++ / C++"], ans: 0 },
+                { q: "मॅक्रो रेकॉर्ड करण्यासाठी आणि Form Controls (उदा. Button, Check Box) वापरण्यासाठी रिबनवर कोणता टॅब चालू करावा लागतो? / Which tab must be enabled on the Ribbon to record macros and insert Form Controls?", options: ["डेव्हलपर टॅब / Developer Tab", "डेटा टॅब / Data Tab", "रिव्ह्यू टॅब / Review Tab", "डिझाईन टॅब / Design Tab"], ans: 0 },
+                { q: "Excel मध्ये Visual Basic Editor (VBA विंडो) उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the Visual Basic for Applications (VBA) Editor in Excel?", options: ["Alt + F11", "Ctrl + F11", "Shift + F11", "F11"], ans: 0 },
+                { q: "उपलब्ध असलेल्या मॅक्रोंची यादी पाहण्यासाठी व मॅक्रो चालवण्यासाठी (Run) कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the Macro dialog box to view, run, or delete macros?", options: ["Alt + F8", "Ctrl + F8", "Shift + F8", "F8"], ans: 0 },
+                { q: "मॅक्रो असलेली वर्कबुक सुरक्षितपणे सेव्ह करण्यासाठी कोणते फाईल एक्स्टेंशन वापरतात? / Which file extension is required to save an Excel workbook containing macros?", options: [".xlsm", ".xlsx", ".csv", ".xltx"], ans: 0 },
+                { q: "डेटा एंट्री फॉर्ममध्ये अनेक पर्यायांपैकी फक्त एकच पर्याय निवडण्यासाठी कोणते Form Control वापरतात? / Which Form Control allows a user to select only one option from a mutually exclusive group?", options: ["ऑप्शन बटण / Option Button (Radio Button)", "चेक बॉक्स / Check Box", "स्पिन बटण / Spin Button", "स्क्रोल बार / Scroll Bar"], ans: 0 },
+                { q: "डेटा एंट्री फॉर्ममध्ये एकापेक्षा जास्त पर्यायांवर बरोबरची खूण (Tick) करण्यासाठी कोणते Form Control वापरतात? / Which Form Control allows selecting multiple independent choices (TRUE/FALSE)?", options: ["चेक बॉक्स / Check Box", "ऑप्शन बटण / Option Button", "लेबल / Label", "ग्रुप बॉक्स / Group Box"], ans: 0 },
+                { q: "वरच्या व खालच्या बाणांवर क्लिक करून सेलमधील संख्या कमी किंवा जास्त करण्यासाठी कोणते Form Control वापरतात? / Which Form Control increases or decreases a numeric value in a linked cell using up/down arrows?", options: ["स्पिन बटण / Spin Button", "लिस्ट बॉक्स / List Box", "कॉम्बो बॉक्स / Combo Box", "बटण / Button"], ans: 0 },
+                { q: "मॅक्रो रेकॉर्ड करताना सेलचे स्थान बदलानुसार (Relative) मोजले जावे यासाठी कोणता पर्याय चालू ठेवतात? / Which option in the Developer tab records macros relative to the active cell's position?", options: ["यूज रिलेटिव्ह रेफरन्सेस / Use Relative References", "मॅक्रो सिक्युरिटी / Macro Security", "डिझाईन मोड / Design Mode", "इन्सर्ट कंट्रोल्स / Insert Controls"], ans: 0 }
+            ],
+            "Set 2: Advanced Lookup Functions (11-20)": [
+                { q: "टेबलच्या पहिल्या उभ्या कॉलममध्ये माहिती शोधून त्याच ओळीतील दुसऱ्या कॉलमचे उत्तर देण्यासाठी कोणता फंक्शन वापरतात? / Which function searches vertically down the first column of a table and returns a value in the same row?", options: ["=VLOOKUP()", "=HLOOKUP()", "=MID()", "=COUNTIF()"], ans: 0 },
+                { q: "VLOOKUP फॉर्म्युलामध्ये अचूक जुळणी (Exact Match) मिळवण्यासाठी शेवटचा (चौथा) पॅरामीटर काय देतात? / In =VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup]), what value is used for an Exact Match?", options: ["FALSE किंवा 0 / FALSE or 0", "TRUE किंवा 1 / TRUE or 1", "EXACT", "MATCH"], ans: 0 },
+                { q: "टेबलच्या पहिल्या आडव्या ओळीत (Top Row) माहिती शोधून खालच्या ओळीतील उत्तर देण्यासाठी कोणता फंक्शन वापरतात? / Which function searches horizontally across the top row of a table?", options: ["=HLOOKUP()", "=VLOOKUP()", "=TRANSPOSE()", "=ROW()"], ans: 0 },
+                { q: "दिलेल्या रेंजमध्ये एखाद्या घटकाचा नेमका क्रमांक (Position/Row Number) शोधण्यासाठी कोणता फंक्शन वापरतात? / Which function searches for a specified item in a range and returns its relative position?", options: ["=MATCH()", "=INDEX()", "=FIND()", "=SEARCH()"], ans: 0 },
+                { q: "दिलेल्या टेबलमधील विशिष्ट रो आणि कॉलम क्रमांकावर असलेली किंमत (Value) मिळवण्यासाठी कोणता फंक्शन वापरतात? / Which function returns the value at a given row and column intersection within a range?", options: ["=INDEX()", "=MATCH()", "=CHOOSE()", "=OFFSET()"], ans: 0 },
+                { q: "डाव्या बाजूच्या कॉलममधूनही माहिती शोधण्यासाठी (Reverse Lookup) कोणते दोन फंक्शन्स एकत्र वापरतात? / Which combination of functions overcomes VLOOKUP's limitation by looking up values to the left?", options: ["=INDEX() आणि =MATCH() / =INDEX() and =MATCH()", "=SUM() आणि =IF() / =SUM() and =IF()", "=LEFT() आणि =RIGHT() / =LEFT() and =RIGHT()", "=COUNT() आणि =MAX() / =COUNT() and =MAX()"], ans: 0 },
+                { q: "आधुनिक Excel मध्ये VLOOKUP आणि HLOOKUP या दोन्हींची जागा घेणारा नवीन व शक्तिशाली लुकअप फंक्शन कोणता? / Which modern lookup function in Excel replaces both VLOOKUP and HLOOKUP?", options: ["=XLOOKUP()", "=ZLOOKUP()", "=ALOOKUP()", "=GLOOKUP()"], ans: 0 },
+                { q: "फॉर्म्युलामध्ये एखादी किंमत सापडली नाही तर #N/A एरर ऐवजी 'Not Found' असा संदेश दाखवण्यासाठी कोणता फंक्शन वापरतात? / Which function catches errors like #N/A in a formula and returns a custom message instead?", options: ["=IFERROR()", "=ISERROR()", "=ERROR.TYPE()", "=IF()"], ans: 0 },
+                { q: "अनुक्रमांकानुसार (१, २, ३...) दिलेल्या यादीतील विशिष्ट पर्याय निवडण्यासाठी कोणता फंक्शन वापरतात? / Which function uses an index number to return a value from a list of up to 254 values?", options: ["=CHOOSE()", "=SELECT()", "=PICK()", "=OPTION()"], ans: 0 },
+                { q: "दिलेल्या सेलपासून ठराविक ओळी आणि कॉलम्स पुढे सरकून नवीन रेंजचा संदर्भ देण्यासाठी कोणता फंक्शन वापरतात? / Which function returns a reference to a range that is a specified number of rows and columns from a starting cell?", options: ["=OFFSET()", "=INDIRECT()", "=ADDRESS()", "=COLUMN()"], ans: 0 }
+            ],
+               "Set 3: Advanced Date & Time Functions (21-30)": [
+                { q: "दोन तारखांमधील नेमका फरक (वर्षे, महिने किंवा दिवसांत) काढण्यासाठी कोणता फंक्शन वापरतात? / Which function calculates the exact difference between two dates in years, months, or days?", options: ["=DATEDIF()", "=DATEVALUE()", "=DAYS360()", "=TODAY()"], ans: 0 },
+                { q: "दोन तारखांमधील फक्त कामाचे दिवस (शनिवार-रविवार सोडून) मोजण्यासाठी कोणता फंक्शन वापरतात? / Which function calculates the number of working days between two dates, excluding weekends?", options: ["=NETWORKDAYS()", "=WORKDAY()", "=WEEKDAY()", "=DAYS()"], ans: 0 },
+                { q: "दिलेल्या तारखेपासून ठराविक कामाचे दिवस (Working Days) पुढे किंवा मागे गेल्यास येणारी तारीख शोधण्यासाठी कोणता फंक्शन वापरतात? / Which function returns a date that is a specified number of working days before or after a start date?", options: ["=WORKDAY()", "=NETWORKDAYS()", "=EDATE()", "=EOMONTH()"], ans: 0 },
+                { q: "दिलेल्या तारखेच्या महिन्याचा अगदी शेवटचा दिवस (End of Month) मिळवण्यासाठी कोणता फंक्शन वापरतात? / Which function returns the last day of the month before or after a specified number of months?", options: ["=EOMONTH()", "=EDATE()", "=MONTH()", "=ENDMONTH()"], ans: 0 },
+                { q: "दिलेल्या तारखेपासून ठराविक महिने पुढे किंवा मागे तीच तारीख मिळवण्यासाठी कोणता फंक्शन वापरतात? / Which function returns the date that is the indicated number of months before or after the start date?", options: ["=EDATE()", "=EOMONTH()", "=DATE()", "=YEAR()"], ans: 0 },
+                { q: "दिलेल्या तारखेचा आठवड्यातील कोणता वार आहे (१ ते ७ अंकांत) हे ओळखण्यासाठी कोणता फंक्शन वापरतात? / Which function returns the day of the week corresponding to a date as a number from 1 to 7?", options: ["=WEEKDAY()", "=WEEKNUM()", "=DAY()", "=WORKDAY()"], ans: 0 },
+                { q: "दिलेली तारीख वर्षाच्या कितव्या आठवड्यात (१ ते ५२) येते हे शोधण्यासाठी कोणता फंक्शन वापरतात? / Which function returns the week number of a specific date in the year?", options: ["=WEEKNUM()", "=WEEKDAY()", "=YEARFRAC()", "=MONTH()"], ans: 0 },
+                { q: "वर्ष, महिना आणि दिवस हे तीन वेगवेगळे अंक एकत्र करून एक वैध तारीख तयार करण्यासाठी कोणता फंक्शन वापरतात? / Which function combines separate year, month, and day numbers into a valid Excel date?", options: ["=DATE(year, month, day)", "=TIME()", "=TODAY()", "=NOW()"], ans: 0 },
+                { q: "तारखेमधून फक्त वर्ष (Year) वेगळे काढण्यासाठी कोणता फंक्शन वापरतात? / Which function extracts the year from a given date?", options: ["=YEAR()", "=MONTH()", "=DAY()", "=DATE()"], ans: 0 },
+                { q: "मजकुराच्या स्वरूपात लिहिलेल्या तारखेचे Excel च्या संख्यात्मक तारखेत (Serial Number) रूपांतर करण्यासाठी कोणता फंक्शन वापरतात? / Which function converts a date stored as text into a valid serial number that Excel recognizes as a date?", options: ["=DATEVALUE()", "=TEXT()", "=VALUE()", "=TIMEVALUE()"], ans: 0 }
+            ],
+            "Set 4: Cell Naming, Custom Formatting & Protection (31-40)": [
+                { q: "सेल्सच्या एका गटाला (Range) अर्थपूर्ण नाव देऊन फॉर्म्युलामध्ये वापरण्याच्या सुविधेला काय म्हणतात? / What is the feature that lets you assign a meaningful name to a cell or range for easy use in formulas?", options: ["डिफाईन नेम / Define Name (Named Range)", "गोल सीक / Goal Seek", "फ्लॅश फिल / Flash Fill", "डेटा व्हॅलिडेशन / Data Validation"], ans: 0 },
+                { q: "वर्कबुकमधील सर्व Named Ranges पाहण्यासाठी, बदलण्यासाठी किंवा डिलीट करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the Name Manager dialog box in Excel?", options: ["Ctrl + F3", "Shift + F3", "Alt + F3", "F3"], ans: 0 },
+                { q: "फॉर्म्युला लिहिताना तयार केलेली Named Range यादीतून निवडण्यासाठी कोणती फंक्शन की वापरतात? / Which function key opens the 'Paste Name' dialog box while writing a formula?", options: ["F3", "F2", "F4", "F5"], ans: 0 },
+                { q: "कस्टम नंबर फॉरमॅटिंगमध्ये (Custom Number Format) सेमीकोलन (;) वापरून किती विभागांची रचना करता येते? / How many sections separated by semicolons (;) can a Custom Number Format contain in Excel?", options: ["४ (Positive; Negative; Zero; Text)", "२ (Positive; Negative)", "३ (Number; Text; Date)", "१ (General)"], ans: 0 },
+                { q: "कस्टम नंबर फॉरमॅटिंगमध्ये शून्य दाखवण्यासाठी आणि महत्त्वाचे अंक दाखवण्यासाठी कोणती दोन चिन्हे वापरतात? / Which two placeholders represent digits in Custom Number Formatting?", options: ["0 आणि # / 0 and #", "@ आणि & / @ and &", "* आणि ? / * and ?", "$ आणि % / $ and %"], ans: 0 },
+                { q: "Format Cells डायलॉग बॉक्स त्वरित उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the 'Format Cells' dialog box in Excel?", options: ["Ctrl + 1", "Ctrl + 2", "Ctrl + 5", "Alt + 1"], ans: 0 },
+                { q: "संपूर्ण वर्कबुकची रचना (Structure) सुरक्षित ठेवण्यासाठी म्हणजे कोणीही नवीन शीट जोडू किंवा डिलीट करू नये म्हणून कोणता पर्याय वापरतात? / Which option prevents users from adding, moving, deleting, or hiding worksheets in a workbook?", options: ["प्रोटेक्ट वर्कबुक / Protect Workbook", "प्रोटेक्ट शीट / Protect Sheet", "फ्रीझ पेन्स / Freeze Panes", "हाईड वर्कबुक / Hide Workbook"], ans: 0 },
+                { q: "वर्कशीट प्रोटेक्ट केल्यानंतरही वापरकर्त्याला ठराविक सेल्समध्ये माहिती भरता यावी म्हणून त्या सेल्सचा कोणता गुणधर्म बंद (Uncheck) करावा लागतो? / Which property in Format Cells > Protection must be unchecked so users can edit specific cells after Protect Sheet is enabled?", options: ["लॉक्ड / Locked", "हिडन / Hidden", "प्रोटेक्टेड / Protected", "रीड ओन्ली / Read Only"], ans: 0 },
+                { q: "वर्कशीट प्रोटेक्ट केल्यानंतर फॉर्म्युला बारमध्ये फॉर्म्युला दिसू नये म्हणून कोणता पर्याय निवडतात? / Which option in Format Cells > Protection hides formulas in the Formula Bar when the sheet is protected?", options: ["हिडन / Hidden", "लॉक्ड / Locked", "मास्क / Mask", "इन्व्हिसिबल / Invisible"], ans: 0 },
+                { q: "एकाच वर्कबुकमधील दोन वेगवेगळ्या शीट्समधील डेटा एकत्र जोडून सारांश काढण्यासाठी Data टॅबमधील कोणते टूल वापरतात? / Which tool in the Data tab combines values from multiple ranges/sheets into one summary table?", options: ["कन्सोलिडेट / Consolidate", "टेक्स्ट टू कॉलम्स / Text to Columns", "रिमूव्ह डुप्लिकेट्स / Remove Duplicates", "व्हॅलिडेशन / Validation"], ans: 0 }
+            ],
+                "Set 5: Advanced Charts & PivotTables (41-50)": [
+                { q: "दोन वेगवेगळ्या प्रकारचे चार्ट्स (उदा. Column आणि Line Chart) एकाच चार्टमध्ये एकत्र दाखवण्याला काय म्हणतात? / What is a chart that combines two different chart types (such as Column and Line) in a single visual called?", options: ["कॉम्बो चार्ट / Combo Chart", "पाय चार्ट / Pie Chart", "स्कॅटर चार्ट / Scatter Chart", "रडार चार्ट / Radar Chart"], ans: 0 },
+                { q: "दोन संख्यात्मक चलांमधील (Variables) परस्परसंबंध किंवा सहसंबंध तपासण्यासाठी कोणता चार्ट वापरतात? / Which chart type is best used to show relationships between two numeric variables using dots?", options: ["एक्स-वाय स्कॅटर चार्ट / XY (Scatter) Chart", "बार चार्ट / Bar Chart", "एरिया चार्ट / Area Chart", "डोनट चार्ट / Doughnut Chart"], ans: 0 },
+                { q: "एकमेकांच्या आत वर्तुळांच्या रिंग्जच्या स्वरूपात श्रेणीबद्ध (Hierarchical) डेटा दाखवण्यासाठी कोणता आधुनिक चार्ट वापरतात? / Which hierarchical chart displays data in concentric rings?", options: ["सनबर्स्ट चार्ट / Sunburst Chart", "वॉटरफॉल चार्ट / Waterfall Chart", "हिस्टोग्राम / Histogram", "फनेल चार्ट / Funnel Chart"], ans: 0 },
+                { q: "एखाद्या रकमेत जमा आणि खर्च होत गेल्याने शेवटी किती शिल्लक राहते हे चढ-उताराच्या स्तंभांनी दाखवणारा चार्ट कोणता? / Which chart shows a running total as positive and negative values are added or subtracted?", options: ["वॉटरफॉल चार्ट / Waterfall Chart", "पाय चार्ट / Pie Chart", "रडार चार्ट / Radar Chart", "स्टॉक चार्ट / Stock Chart"], ans: 0 },
+                { q: "विक्री प्रक्रियेतील टप्पे (उदा. चौकशी -> कोटेशन -> विक्री) नरसाळ्याच्या आकारात दाखवणारा चार्ट कोणता? / Which chart type shows values across multiple stages in a process in a funnel shape?", options: ["फनेल चार्ट / Funnel Chart", "ट्रीमॅप चार्ट / Treemap Chart", "बबल चार्ट / Bubble Chart", "लाईन चार्ट / Line Chart"], ans: 0 },
+                { q: "दोन वेगवेगळ्या मापनांच्या (उदा. विक्री आणि नफा टक्केवारी) डेटा मालिका एकाच चार्टवर व्यवस्थित दिसण्यासाठी कोणता अक्ष जोडतात? / What is added to a Combo Chart when two data series have vastly different value ranges?", options: ["सेकंडरी ॲक्सिस / Secondary Axis", "ट्रेंडलाईन / Trendline", "डेटा टेबल / Data Table", "ग्रिडलाईन / Gridline"], ans: 0 },
+                { q: "Pivot Table मध्ये विद्यमान फील्ड्सवर आधारित नवीन गणना (Formula) तयार करण्यासाठी कोणते फीचर वापरतात? / Which PivotTable feature allows you to create a new field using a custom formula based on existing fields?", options: ["कॅल्क्युलेटेड फिल्ड / Calculated Field", "स्लायसर / Slicer", "टाईमलाईन / Timeline", "ग्रुपिंग / Grouping"], ans: 0 },
+                { q: "एकाच Slicer ला एकापेक्षा जास्त Pivot Tables शी जोडण्यासाठी कोणता पर्याय वापरतात? / Which option connects a single Slicer to multiple PivotTables so one click filters all of them?", options: ["रिपोर्ट कनेक्शन्स / Report Connections", "स्लायसर स्टाईल्स / Slicer Styles", "फिल्ड सेटिंग्ज / Field Settings", "रिफ्रेश ऑल / Refresh All"], ans: 0 },
+                { q: "Pivot Table मधील प्रत्येक मुख्य गटाच्या निवडीसाठी स्वतंत्र वर्कशीट आपोआप तयार करण्यासाठी कोणता पर्याय वापरतात? / Which PivotTable option automatically creates a separate worksheet for each item in the Report Filter field?", options: ["शो रिपोर्ट फिल्टर पेजेस / Show Report Filter Pages", "ड्रिल डाऊन / Drill Down", "स्प्लिट शीट / Split Sheet", "शो डिटेल्स / Show Details"], ans: 0 },
+                { q: "Pivot Table मधील कोणत्याही संख्येवर डबल-क्लिक केल्यास त्या संख्येमागील सर्व मूळ नोंदी नवीन शीटवर उघडतात, या क्रियेला काय म्हणतात? / What happens when you double-click a value cell inside a PivotTable?", options: ["ड्रिल डाऊन (मूळ डेटा नवीन शीटवर दिसतो) / Drill Down (extracts underlying source records to a new sheet)", "डेटा डिलीट होतो / Data gets deleted", "चार्ट तयार होतो / A chart is created", "शीट लॉक होते / Sheet gets locked"], ans: 0 }
+            ],
+            "Set 6: Power Query Basics & Data Transformation (51-60)": [
+                { q: "विविध स्रोतांमधून डेटा आणून तो स्वच्छ (Clean) व रूपांतरित (Transform) करण्यासाठी Excel मधील कोणते आधुनिक टूल वापरतात? / Which modern ETL tool in Excel is used to connect, clean, and transform data from various sources?", options: ["पॉवर क्वेरी / Power Query (Get & Transform Data)", "गोल सीक / Goal Seek", "फॉर्म्युला बार / Formula Bar", "नेम मॅनेजर / Name Manager"], ans: 0 },
+                { q: "Excel मध्ये Power Query सुरू करण्यासाठी कोणत्या टॅबमधील 'Get Data' पर्यायावर क्लिक करतात? / Under which tab is the 'Get Data' (Power Query) option located in Excel?", options: ["डेटा टॅब / Data Tab", "होम टॅब / Home Tab", "व्ह्यू टॅब / View Tab", "रिव्ह्यू टॅब / Review Tab"], ans: 0 },
+                { q: "Power Query चा फुल फॉर्म किंवा मुख्य कार्यप्रणाली (ETL) काय आहे? / What does ETL stand for in the context of Power Query data processing?", options: ["Extract, Transform, Load", "Edit, Transfer, Link", "Enter, Type, List", "Export, Table, Layout"], ans: 0 },
+                { q: "Power Query Editor मध्ये आपण डेटावर केलेल्या प्रत्येक कृतीची (Step) नोंद उजव्या बाजूला कुठे साठवली जाते? / Where are all data transformation actions recorded sequentially in the Power Query Editor?", options: ["अप्लाईड स्टेप्स / Applied Steps", "नेम बॉक्स / Name Box", "फॉर्म्युला बार / Formula Bar", "प्रॉपर्टीज विंडो / Properties Window"], ans: 0 },
+                { q: "Power Query मध्ये डेटा रूपांतरित करण्यासाठी वापरल्या जाणाऱ्या प्रोग्रामिंग भाषेला काय म्हणतात? / What is the functional formula language behind Power Query transformations called?", options: ["एम लँग्वेज / M Language (Power Query M Formula Language)", "डॅक्स / DAX", "एसक्यूएल / SQL", "पायथन / Python"], ans: 0 },
+                { q: "Power Query मधील डेटा संपादित (Transform) केल्यानंतर तो Excel शीटमध्ये आणण्यासाठी कोणते बटण दाबतात? / Which button in Power Query Editor loads the transformed data back into an Excel worksheet?", options: ["क्लोज अँड लोड / Close & Load", "सेव्ह ॲज / Save As", "एक्स्पोर्ट / Export", "फिनिश / Finish"], ans: 0 },
+                { q: "आडव्या पसरलेल्या महिन्यांच्या कॉलम्सचे उभ्या ओळींमध्ये (Attribute आणि Value कॉलममध्ये) रूपांतर करण्यासाठी Power Query मधील कोणता पर्याय वापरतात? / Which Power Query feature turns multiple horizontal columns into two vertical Attribute-Value pairs?", options: ["अनपिव्होट कॉलम्स / Unpivot Columns", "ट्रान्सपोज / Transpose", "स्प्लिट कॉलम / Split Column", "ग्रुप बाय / Group By"], ans: 0 },
+                { q: "Excel मधील सद्यस्थितीतील टेबल थेट Power Query Editor मध्ये नेण्यासाठी Data टॅबमधील कोणता पर्याय वापरतात? / Which option loads an existing Excel table directly into Power Query Editor?", options: ["फ्रॉम टेबल/रेंज / From Table/Range", "फ्रॉम वेब / From Web", "फ्रॉम फोल्डर / From Folder", "फ्रॉम पीडीएफ / From PDF"], ans: 0 },
+                { q: "वर्कबुकमधील सर्व Power Queries ची यादी उजव्या बाजूला पाहण्यासाठी कोणते पॅनेल उघडतात? / Which pane displays all workbook queries and connections on the right side of the Excel window?", options: ["क्वेरीज अँड कनेक्शन्स / Queries & Connections", "सिलेक्शन पेन / Selection Pane", "नेव्हिगेशन पेन / Navigation Pane", "ॲनिमेशन पेन / Animation Pane"], ans: 0 },
+                { q: "एका फोल्डरमधील सर्व Excel किंवा CSV फाईल्स एकाच वेळी एकत्र जोडण्यासाठी Power Query मधील कोणता कनेक्टर वापरतात? / Which Power Query data source option imports and combines all files stored inside a single folder?", options: ["फ्रॉम फोल्डर / From Folder", "फ्रॉम टेक्स्ट / From Text", "फ्रॉम एक्सएमएल / From XML", "फ्रॉम ओडेटा / From OData"], ans: 0 }
+            ],
+              "Set 7: Combining & Organizing Queries (61-70)": [
+                { q: "समान कॉलम रचना (Columns) असलेल्या दोन किंवा अधिक टेबल्सना एकाखाली एक जोडून मोठा तक्ता तयार करण्याला Power Query मध्ये काय म्हणतात? / Which operation in Power Query stacks rows from two or more tables with matching columns vertically?", options: ["अपेंड क्वेरीज / Append Queries", "मर्ज क्वेरीज / Merge Queries", "स्प्लिट क्वेरीज / Split Queries", "फिल्टर क्वेरीज / Filter Queries"], ans: 0 },
+                { q: "समान आयडी किंवा की-कॉलमच्या (Key Column) आधारे दोन वेगवेगळ्या टेबल्सना शेजारी-शेजारी (VLOOKUP सारखे) जोडण्याला काय म्हणतात? / Which Power Query operation joins two tables side-by-side based on a matching column (similar to VLOOKUP)?", options: ["मर्ज क्वेरीज / Merge Queries", "अपेंड क्वेरीज / Append Queries", "ग्रुप बाय / Group By", "पिव्होट कॉलम / Pivot Column"], ans: 0 },
+                { q: "Power Query मध्ये दोन्ही टेबल्समधील फक्त जुळणाऱ्या (Common) नोंदीच घेण्यासाठी कोणता Join प्रकार निवडतात? / Which Join Kind in Merge Queries returns only the matching rows from both tables?", options: ["इनर जॉईन / Inner Join", "लेफ्ट आऊटर जॉईन / Left Outer Join", "राईट आऊटर जॉईन / Right Outer Join", "फुल आऊटर जॉईन / Full Outer Join"], ans: 0 },
+                { q: "पहिल्या टेबलमधील सर्व नोंदी आणि दुसऱ्या टेबलमधील फक्त जुळणाऱ्या नोंदी घेण्यासाठी कोणता Join प्रकार वापरतात? / Which Join Kind keeps all rows from the first (left) table and only matching rows from the second table?", options: ["लेफ्ट आऊटर जॉईन / Left Outer Join", "इनर जॉईन / Inner Join", "राईट अँटी जॉईन / Right Anti Join", "क्रॉस जॉईन / Cross Join"], ans: 0 },
+                { q: "एकाच क्वेरीची प्रतिकृती (Copy) तयार करून स्वतंत्रपणे बदल करण्यासाठी कोणता पर्याय वापरतात? / Which option creates an independent copy of an existing query along with all its applied steps?", options: ["डुप्लिकेट / Duplicate", "रेफरन्स / Reference", "डिलीट / Delete", "एक्सपोर्ट / Export"], ans: 0 },
+                { q: "मूळ क्वेरीच्या शेवटच्या आउटपुटवर अवलंबून असलेली नवीन क्वेरी तयार करण्यासाठी कोणता पर्याय वापरतात? / Which option creates a new query that uses the final output of another query as its starting source?", options: ["रेफरन्स / Reference", "डुप्लिकेट / Duplicate", "मर्ज / Merge", "मॅक्रो / Macro"], ans: 0 },
+                { q: "अनेक क्वेरीजना व्यवस्थित गटांत (Folders) मांडून ठेवण्यासाठी Queries पॅनेलमध्ये कोणता पर्याय वापरतात? / How can you organize multiple queries into folders inside the Power Query Editor?", options: ["न्यू ग्रुप / New Group", "न्यू टेबल / New Table", "न्यू कॉलम / New Column", "न्यू पॅरामीटर / New Parameter"], ans: 0 },
+                { q: "ज्या क्वेरीचा डेटा थेट Excel शीटवर लोड न करता फक्त इतर क्वेरीजमध्ये (Merge/Append साठी) वापरायचा असतो, तिथे कोणता पर्याय निवडतात? / Which Load option imports query metadata without creating a worksheet table, saving memory?", options: ["ओन्ली क्रिएट कनेक्शन / Only Create Connection", "टेबल / Table", "पिव्होट टेबल रिपोर्ट / PivotTable Report", "पिव्होट चार्ट / PivotChart"], ans: 0 },
+                { q: "बाहेरील स्रोतामधून डेटा अद्ययावत करण्यासाठी Queries & Connections पॅनेलमध्ये किंवा Data टॅबमध्ये कोणता शॉर्टकट वापरतात? / Which shortcut key refreshes all data connections and queries in a workbook?", options: ["Ctrl + Alt + F5", "F5", "Shift + F5", "Ctrl + F5"], ans: 0 },
+                { q: "Power Query मध्ये एखाद्या सानुकूल फंक्शनला (Custom Function) कॉल करून प्रत्येक ओळीसाठी चालवण्याला काय म्हणतात? / Which feature in Power Query executes a custom function for every row in a table?", options: ["इन्व्होक कस्टम फंक्शन / Invoke Custom Function", "इन्सर्ट इंडेक्स कॉलम / Insert Index Column", "कंडिशनल कॉलम / Conditional Column", "डुप्लिकेट कॉलम / Duplicate Column"], ans: 0 }
+            ],
+            "Set 8: Data Modelling, Power Pivot & DAX (71-80)": [
+                { q: "अनेक वेगवेगळ्या टेबल्समध्ये परस्परसंबंध (Relationships) जोडून मोठे विश्लेषण करण्यासाठी Excel मधील कोणते टूल वापरतात? / Which Excel feature lets you integrate data from multiple tables and build relationships between them?", options: ["डेटा मॉडेल / Data Model (Power Pivot)", "गोल सीक / Goal Seek", "डेटा व्हॅलिडेशन / Data Validation", "कन्सोलिडेट / Consolidate"], ans: 0 },
+                { q: "Power Pivot आणि Data Model मध्ये नवीन गणना (Measures आणि Calculated Columns) लिहिण्यासाठी कोणती फॉर्म्युला भाषा वापरतात? / Which formula language is used in Power Pivot and Power BI to create custom calculations and measures?", options: ["डॅक्स / DAX (Data Analysis Expressions)", "व्हीबीए / VBA", "एचटीएमएल / HTML", "एम लँग्वेज / M Language"], ans: 0 },
+                { q: "दोन टेबल्सना Data Model मध्ये जोडताना कोणत्या प्रकारचा संबंध (Relationship) सर्वात सामान्य आणि आदर्श मानला जातो? / Which type of table relationship is most commonly used in a Data Model?", options: ["वन-टू-मेनी / One-to-Many (1:*)", "मेनी-टू-मेनी / Many-to-Many (*:*)", "झिरो-टू-झिरो / Zero-to-Zero", "नन-टू-वन / None-to-One"], ans: 0 },
+                { q: "ज्या टेबलमध्ये वस्तू, ग्राहक किंवा तारखांची मूळ माहिती साठवलेली असते त्या टेबलला Data Modelling मध्ये काय म्हणतात? / What is a table containing descriptive attributes (like Products, Customers, or Dates) in a Data Model called?", options: ["डायमेन्शन टेबल / Dimension Table (Lookup Table)", "फॅक्ट टेबल / Fact Table", "पिव्होट टेबल / Pivot Table", "टेम्पररी टेबल / Temporary Table"], ans: 0 },
+                { q: "ज्या टेबलमध्ये विक्री, रक्कम किंवा व्यवहारांचे आकडे साठवलेले असतात त्या मुख्य टेबलला काय म्हणतात? / What is the central table storing quantitative transaction data (like Sales Amount or Quantity) called?", options: ["फॅक्ट टेबल / Fact Table", "डायमेन्शन टेबल / Dimension Table", "इंडेक्स टेबल / Index Table", "हॅश टेबल / Hash Table"], ans: 0 },
+                { q: "Data Model मधील सर्व टेबल्स आणि त्यांच्यातील जोडण्या (Relationships) आकृतीच्या स्वरूपात पाहण्यासाठी Power Pivot मधील कोणता व्ह्यू वापरतात? / Which view in Power Pivot displays tables as boxes with relationship lines connecting them?", options: ["डायग्राम व्ह्यू / Diagram View", "डेटा व्ह्यू / Data View", "पेज लेआऊट व्ह्यू / Page Layout View", "आउटलाईन व्ह्यू / Outline View"], ans: 0 },
+                { q: "अनेक टेबल्सच्या डेटा मॉडेलवरून एकत्रित Pivot Table तयार करताना 'Create PivotTable' बॉक्समध्ये कोणता पर्याय निवडावा लागतो? / Which checkbox must be selected when creating a PivotTable from multiple related tables?", options: ["ॲड धिस डेटा टू द डेटा मॉडेल / Add this data to the Data Model", "यूझ एक्सटर्नल डेटा सोर्स / Use an external data source", "शो डिटेल्स / Show Details", "क्लासिक पिव्होट लेआऊट / Classic PivotTable layout"], ans: 0 },
+                { q: "DAX फॉर्म्युलामध्ये संपूर्ण टेबलवर किंवा ठराविक अटीनुसार संदर्भ बदलून गणना करण्यासाठी कोणता सर्वात महत्त्वाचा फंक्शन वापरतात? / Which is the most powerful DAX function that modifies filter context during a calculation?", options: ["=CALCULATE()", "=VLOOKUP()", "=TRIM()", "=CONCAT()"], ans: 0 },
+                { q: "संबंधित टेबलमधून माहिती आणण्यासाठी DAX मध्ये कोणता फंक्शन वापरतात (जो VLOOKUP सारखे काम करतो)? / Which DAX function fetches a related value from another table based on an existing relationship?", options: ["=RELATED()", "=LOOKUP()", "=MATCH()", "=INDEX()"], ans: 0 },
+                { q: "Power Pivot मध्ये प्रत्यक्ष उद्दिष्ट (Target) आणि सद्यस्थितीतील कामगिरी यांची लाल, पिवळ्या, हिरव्या चिन्हांनी तुलना करण्यासाठी काय वापरतात? / Which feature in Power Pivot tracks business performance against a target using red, yellow, and green status icons?", options: ["केपीआय / KPI (Key Performance Indicator)", "स्लायसर / Slicer", "स्पार्कलाईन / Sparkline", "मॅक्रो / Macro"], ans: 0 }
+            ],
+               "Set 9: Power BI & Data Visualization (81-90)": [
+                { q: "Microsoft ने तयार केलेले परस्परसंवादी (Interactive) बिझनेस इंटेलिजन्स आणि डेटा व्हिज्युअलायझेशन सॉफ्टवेअर कोणते आहे? / Which Business Intelligence and interactive data visualization tool is developed by Microsoft?", options: ["पॉवर बीआय / Power BI", "नोटपॅड / Notepad", "पेंट / Paint", "वर्डपॅड / WordPad"], ans: 0 },
+                { q: "कॉम्प्युटरवर विनामूल्य रिपोर्ट्स आणि व्हिज्युअल्स तयार करण्यासाठी Power BI चे कोणते मुख्य सॉफ्टवेअर वापरतात? / Which free Windows application is used to author and design Power BI reports locally?", options: ["पॉवर बीआय डेस्कटॉप / Power BI Desktop", "पॉवर बीआय मोबाईल / Power BI Mobile", "पॉवर पॉइंट / PowerPoint", "एमएस ॲक्सेस / MS Access"], ans: 0 },
+                { q: "Power BI Desktop मध्ये डाव्या बाजूला कोणते तीन मुख्य व्ह्यूज (Views) उपलब्ध असतात? / What are the three primary views on the left navigation bar of Power BI Desktop?", options: ["रिपोर्ट, टेबल (डेटा) आणि मॉडेल व्ह्यू / Report, Table (Data), and Model View", "नॉर्मल, स्लाईड सॉर्टर आणि रीडिंग व्ह्यू / Normal, Slide Sorter, and Reading View", "ड्राफ्ट, वेब आणि प्रिंट लेआऊट / Draft, Web, and Print Layout", "कोड, डिझाईन आणि स्प्लिट / Code, Design, and Split"], ans: 0 },
+                { q: "Power BI Desktop फाईलचे फाईल एक्स्टेंशन काय असते? / What is the file extension of a Power BI Desktop report file?", options: [".pbix", ".xlsx", ".pptx", ".csv"], ans: 0 },
+                { q: "केवळ एकच महत्त्वाची संख्या (उदा. एकूण विक्री ₹५० लाख) ठळकपणे दाखवण्यासाठी Power BI मधील कोणते व्हिज्युअल वापरतात? / Which Power BI visualization is best for displaying a single key metric or KPI number prominently?", options: ["कार्ड व्हिज्युअल / Card Visual", "स्कॅटर प्लॉट / Scatter Plot", "ट्रीमॅप / Treemap", "रडार चार्ट / Radar Chart"], ans: 0 },
+                { q: "देशांच्या किंवा राज्यांच्या नकाशावर विक्रीचा डेटा दाखवण्यासाठी Power BI मध्ये कोणते व्हिज्युअल वापरतात? / Which visualization in Power BI plots geographic data across countries, states, or cities?", options: ["मॅप / फिल्ड मॅप / Map / Filled Map", "फनेल चार्ट / Funnel Chart", "गॉज चार्ट / Gauge Chart", "वॉटरफॉल चार्ट / Waterfall Chart"], ans: 0 },
+                { q: "Power BI Desktop मध्ये तयार केलेला रिपोर्ट क्लाऊडवर शेअर करण्यासाठी कोणते बटण वापरतात? / Which button in Power BI Desktop uploads your report to the Power BI Service (cloud)?", options: ["पब्लिश / Publish", "प्रिंट / Print", "बर्न / Burn", "झिप / Zip"], ans: 0 },
+                { q: "पावर क्वेरी (Power Query) आणि डॅक्स (DAX) हे दोन्ही घटक Excel आणि कोणत्या सॉफ्टवेअरमध्ये समान आहेत? / Power Query and DAX engines are shared between MS Excel and which other Microsoft tool?", options: ["पॉवर बीआय / Power BI", "एमएस वर्ड / MS Word", "एमएस पेंट / MS Paint", "एमएस आउटलुक / MS Outlook"], ans: 0 },
+                { q: "एखाद्या ठराविक उद्दिष्टापर्यंत (Target) किती प्रगती झाली आहे हे अर्धवर्तुळाकार मीटरमध्ये दाखवणारे व्हिज्युअल कोणते? / Which visualization uses a circular arc to show progress toward a specific target goal?", options: ["गॉज व्हिज्युअल / Gauge Visual", "पाई चार्ट / Pie Chart", "मॅट्रिक्स / Matrix", "स्लायसर / Slicer"], ans: 0 },
+                { q: "Power BI मध्ये चार्टच्या एका भागावर क्लिक केल्यास पेजवरील इतर सर्व चार्ट्स आपोआप फिल्टर होतात, या सुविधेला काय म्हणतात? / What is the feature where clicking a data point in one visual automatically filters other visuals on the same report page?", options: ["क्रॉस-फिल्टरिंग / Cross-filtering (Interactive Visuals)", "मर्जिंग / Merging", "फ्रीझिंग / Freezing", "लॉकिंग / Locking"], ans: 0 }
+            ],
+            "Set 10: Creating Interactive Dashboards in Spreadsheets (91-100)": [
+                { q: "एकाच स्क्रीनवर महत्त्वाचे आकडे (KPIs), चार्ट्स आणि फिल्टर्स एकत्र दाखवणाऱ्या संवादात्मक सारांश पानाला काय म्हणतात? / What is a single-screen visual summary displaying key metrics, charts, and interactive controls called?", options: ["डॅशबोर्ड / Dashboard", "डेटाबेस / Database", "नोटपॅड / Notepad", "इंडेलक्स / Index"], ans: 0 },
+                { q: "Excel मध्ये डॅशबोर्ड तयार करताना सर्व डेटा व्यवस्थित नियमांत व आपोआप विस्तारणारा ठेवण्यासाठी मूळ डेटाचे कशात रूपांतर करावे? / Before building a dynamic Excel dashboard, source data should be converted into what object so charts update automatically?", options: ["एक्सेल टेबल / Excel Table (Ctrl + T)", "साधा मजकूर / Plain Text", "पीडीएफ / PDF", "इमेज / Image"], ans: 0 },
+                { q: "डॅशबोर्ड आकर्षक आणि स्वच्छ दिसण्यासाठी View टॅबमधील कोणता पर्याय बंद (Uncheck) केला जातो? / Which option in the View tab is commonly unchecked to give an Excel dashboard a clean, app-like appearance?", options: ["ग्रिडलाईन्स / Gridlines", "झूम / Zoom", "न्यू विंडो / New Window", "स्विच विंडोज / Switch Windows"], ans: 0 },
+                { q: "डॅशबोर्डवर वापरकर्त्याला वर्ष, विभाग किंवा शहरानुसार सर्व चार्ट्स एकाच क्लिकवर बदलता यावेत म्हणून काय वापरतात? / Which interactive controls are placed on a dashboard so users can filter multiple charts with one click?", options: ["स्लायसर्स आणि टाईमलाईन्स / Slicers and Timelines", "कमेंट्स / Comments", "हेडर आणि फुटर / Header and Footer", "पेज ब्रेक / Page Breaks"], ans: 0 },
+                { q: "डॅशबोर्ड तयार करण्याचा सर्वात उत्तम रचनाक्रम (Workflow) कोणता आहे? / What is the recommended 3-layer workflow for building a clean Excel dashboard?", options: ["Raw Data -> Analysis (Pivot/Calculations) -> Dashboard", "Dashboard -> Raw Data -> Delete Data", "Print -> Raw Data -> Chart", "Macro -> Password -> Close"], ans: 0 },
+                { q: "डॅशबोर्डवरील सर्व चार्ट्स आणि स्लायसर्स एकाच सरळ रेषेत आणि समान अंतरावर लावण्यासाठी कोणता पर्याय वापरतात? / Which feature in the Shape/Picture Format tab aligns multiple charts and slicers neatly on a dashboard?", options: ["अलाइन (Align Left / Distribute Horizontally) / Align", "क्रॉप / Crop", "रोटेट / Rotate", "ट्रिम / Trim"], ans: 0 },
+                { q: "डॅशबोर्डमध्ये वाढ किंवा घट दर्शवण्यासाठी कोणते रंग वापरणे सर्वात प्रभावी मानले जाते? / Which color convention is universally used in dashboards to indicate positive growth vs. negative decline?", options: ["वाढीसाठी हिरवा (Green) आणि घटीसाठी लाल (Red) / Green for positive growth and Red for negative decline", "दोन्हीसाठी काळा रंग / Black for both", "दोन्हीसाठी पांढरा रंग / White for both", "पिवळा आणि निळा / Yellow and Blue"], ans: 0 },
+                { q: "डॅशबोर्डवर सेलमधील आकड्यांच्या शेजारी लहान आलेख दाखवण्यासाठी कोणते फीचर वापरतात? / Which in-cell micro-chart feature is widely used in dashboards to show trends next to numbers?", options: ["स्पार्कलाईन्स / Sparklines", "वॉटरमार्क / Watermark", "हायपरलिंक / Hyperlink", "वर्डआर्ट / WordArt"], ans: 0 },
+                { q: "डॅशबोर्ड वापरणाऱ्या व्यक्तीने चुकून चार्ट किंवा फॉर्म्युले खराब करू नयेत म्हणून शेवटी कोणती कृती करावी? / What final step ensures dashboard users can click slicers without accidentally deleting formulas or charts?", options: ["वर्कशीट प्रोटेक्ट करणे / Protecting the Dashboard worksheet", "फाईल्स डिलीट करणे / Deleting the file", "सर्व शीट्स लपवणे / Hiding all sheets", "ग्रिडलाईन्स चालू करणे / Turning on Gridlines"], ans: 0 },
+                { q: "कॉम्प्युटरच्या पूर्ण स्क्रीनवर फक्त डॅशबोर्डच दिसावा म्हणून रिबन आणि टॅब्स लपवण्याची शॉर्टकट की कोणती? / Which shortcut key collapses or expands the Excel Ribbon to give more screen space to a dashboard?", options: ["Ctrl + F1", "Alt + F1", "Shift + F1", "F1"], ans: 0 }
+            ],
+            
+             };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch5Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch5Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                          

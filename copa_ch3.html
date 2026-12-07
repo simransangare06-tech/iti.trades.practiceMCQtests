@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 3 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COPA - Chapter 3</h1>
+        <p>Presentation Software (MS PowerPoint)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch3Sets = {
+            "Set 1: Presentation Software Basics & Templates (1-10)": [
+                { q: "MS PowerPoint मधील मुख्य कामकाजाच्या पानाला (Page) काय म्हणतात? / What is a single working page in MS PowerPoint called?", options: ["स्लाईड / Slide", "शीट / Sheet", "डॉक्युमेंट / Document", "टेबल / Table"], ans: 0 },
+                { q: "MS PowerPoint फाईलचे डिफॉल्ट फाईल एक्स्टेंशन काय असते? / What is the default file extension of an MS PowerPoint presentation?", options: [".pptx", ".docx", ".xlsx", ".accdb"], ans: 0 },
+                { q: "OpenOffice मधील प्रेझेंटेशन सॉफ्टवेअरचे नाव काय आहे? / What is the name of the presentation software in OpenOffice?", options: ["इम्प्रेस / Impress", "रायटर / Writer", "कॅल्क / Calc", "बेस / Base"], ans: 0 },
+                { q: "PowerPoint मध्ये नवीन कोरे प्रेझेंटेशन तयार करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key creates a new blank presentation in PowerPoint?", options: ["Ctrl + N", "Ctrl + M", "Ctrl + O", "Ctrl + P"], ans: 0 },
+                { q: "चालू प्रेझेंटेशनमध्ये नवीन स्लाईड (New Slide) टाकण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a new slide in an existing presentation?", options: ["Ctrl + M", "Ctrl + N", "Ctrl + D", "Ctrl + S"], ans: 0 },
+                { q: "निवडलेल्या स्लाईडची हुबेहूब दुसरी प्रत (Duplicate Slide) तयार करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key creates a duplicate of the selected slide?", options: ["Ctrl + D", "Ctrl + C", "Ctrl + M", "Ctrl + K"], ans: 0 },
+                { q: "पूर्वनिर्मित डिझाइन, रंग आणि लेआऊट असलेल्या तयार प्रेझेंटेशन नमुन्याला काय म्हणतात? / What is a pre-designed presentation file with ready-made layouts and colors called?", options: ["टेम्प्लेट / Template (.potx)", "मॅक्रो / Macro", "हँडआऊट / Handout", "नोट्स / Notes"], ans: 0 },
+                { q: "स्लाईडवर मजकूर किंवा फोटो ठेवण्यासाठी असलेल्या ठिपकेदार चौकटींना काय म्हणतात? / What are the dotted containers on a slide layout that hold text or objects called?", options: ["प्लेसहोल्डर्स / Placeholders", "टेक्स्ट बॉक्सेस / Text Boxes", "कमेंट्स / Comments", "बुकमार्क्स / Bookmarks"], ans: 0 },
+                { q: "कोणत्याही प्रेझेंटेशनमधील पहिल्या स्लाईडचा डिफॉल्ट लेआऊट कोणता असतो? / What is the default layout of the first slide in a new presentation?", options: ["टायटल स्लाईड / Title Slide", "ब्लँक स्लाईड / Blank Slide", "टू कंटेंट / Two Content", "कंपॅरिझन / Comparison"], ans: 0 },
+                { q: "PowerPoint मधील स्लाईडचा डिफॉल्ट वाईडस्क्रीन आस्पेक्ट रेशो (Aspect Ratio) किती असतो? / What is the default widescreen aspect ratio of slides in modern PowerPoint?", options: ["१६:९ / 16:9", "४:३ / 4:3", "१:१ / 1:1", "२१:९ / 21:9"], ans: 0 }
+            ],
+            "Set 2: Slide Master, Handout Master & Views (11-20)": [
+                { q: "प्रेझेंटेशनमधील सर्व स्लाईड्सवर कंपनीचा लोगो, फॉन्ट आणि पार्श्वभूमी एकाच वेळी बदलण्यासाठी कोणते फीचर वापरतात? / Which feature allows you to apply a logo, font, or background to all slides at once?", options: ["स्लाईड मास्टर / Slide Master", "स्लाईड सॉर्टर / Slide Sorter", "नोट्स पेज / Notes Page", "रीडिंग व्ह्यू / Reading View"], ans: 0 },
+                { q: "प्रेझेंटेशनच्या छापील प्रती (Printouts) प्रेक्षकांना वाटण्यासाठी तयार करताना त्यांचे स्वरूप बदलण्यासाठी काय वापरतात? / Which master view controls the layout of printed handouts distributed to the audience?", options: ["हँडआऊट मास्टर / Handout Master", "स्लाईड मास्टर / Slide Master", "नोट्स मास्टर / Notes Master", "आऊटलाईन मास्टर / Outline Master"], ans: 0 },
+                { q: "वक्त्यांच्या मार्गदर्शनासाठी स्लाईडच्या खाली लिहिलेल्या टिपांचे स्वरूप बदलण्यासाठी काय वापरतात? / Which master view customizes how speaker notes appear when printed?", options: ["नोट्स मास्टर / Notes Master", "स्लाईड मास्टर / Slide Master", "हँडआऊट मास्टर / Handout Master", "वेब मास्टर / Web Master"], ans: 0 },
+                { q: "सर्व स्लाईड्स लहान चौकोनांच्या (Thumbnails) स्वरूपात एकाच स्क्रीनवर पाहण्यासाठी व त्यांचा क्रम बदलण्यासाठी कोणता व्ह्यू वापरतात? / Which view displays all slides as thumbnails on one screen to easily rearrange them?", options: ["स्लाईड सॉर्टर व्ह्यू / Slide Sorter View", "नॉर्मल व्ह्यू / Normal View", "आऊटलाईन व्ह्यू / Outline View", "नोट्स पेज व्ह्यू / Notes Page View"], ans: 0 },
+                { q: "स्लाईड्स तयार करण्यासाठी आणि एडिट करण्यासाठी PowerPoint चा मुख्य डिफॉल्ट व्ह्यू कोणता असतो? / Which is the main default view used to design and edit slides in PowerPoint?", options: ["नॉर्मल व्ह्यू / Normal View", "स्लाईड सॉर्टर व्ह्यू / Slide Sorter View", "रीडिंग व्ह्यू / Reading View", "स्लाईड शो व्ह्यू / Slide Show View"], ans: 0 },
+                { q: "Slide Master, Handout Master आणि Notes Master हे पर्याय PowerPoint मधील कोणत्या टॅबमध्ये असतात? / Under which tab are Slide Master, Handout Master, and Notes Master located?", options: ["व्ह्यू टॅब / View Tab", "डिझाईन टॅब / Design Tab", "इन्सर्ट टॅब / Insert Tab", "ट्रान्झिशन्स टॅब / Transitions Tab"], ans: 0 },
+                { q: "स्लाईडचा आकार (Slide Size) बदलण्यासाठी कोणत्या टॅबमध्ये जातात? / Under which tab do we go to change the Slide Size?", options: ["डिझाईन टॅब / Design Tab", "होम टॅब / Home Tab", "रिव्ह्यू टॅब / Review Tab", "ॲनिमेशन्स टॅब / Animations Tab"], ans: 0 },
+                { q: "फक्त स्लाईडमधील मजकूर (Text) संपादित करण्यासाठी डाव्या बाजूला कोणता व्ह्यू वापरतात? / Which view displays only the text content of slides in a hierarchical outline?", options: ["आऊटलाईन व्ह्यू / Outline View", "स्लाईड सॉर्टर / Slide Sorter", "नोट्स पेज / Notes Page", "स्लाईड शो / Slide Show"], ans: 0 },
+                { q: "एका हँडआऊट पानावर जास्तीत जास्त किती स्लाईड्स प्रिंट करता येतात? / What is the maximum number of slides that can be printed on a single handout page?", options: ["९ स्लाईड्स / 9 Slides", "४ स्लाईड्स / 4 Slides", "६ स्लाईड्स / 6 Slides", "१२ स्लाईड्स / 12 Slides"], ans: 0 },
+                { q: "स्लाईडवर मजकूर नीट रेषेत ठेवण्यासाठी स्क्रीनवर उभ्या व आडव्या मार्गदर्शक रेषा दाखवण्याचा पर्याय कोणता? / Which option displays dotted horizontal and vertical alignment lines on the slide?", options: ["ग्रिडलाईन्स आणि गाईड्स / Gridlines and Guides", "रूलर / Ruler", "झूम / Zoom", "मॅक्रो / Macro"], ans: 0 }
+            ],
+              "Set 3: Save, Share, Export & Slide Show Controls (21-30)": [
+                { q: "पहिल्या स्लाईडपासून स्लाईड शो (Slide Show) सुरू करण्यासाठी कोणती फंक्शन की वापरतात? / Which function key starts the Slide Show from the very first slide?", options: ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"], ans: 0 },
+                { q: "सध्या उघडलेल्या (Current) स्लाईडपासून स्लाईड शो सुरू करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key starts the Slide Show from the current slide?", options: ["Shift + F5", "F5", "Ctrl + F5", "F7"], ans: 0 },
+                { q: "चालू असलेला स्लाईड शो मध्येच बंद करून बाहेर पडण्यासाठी कोणती की वापरतात? / Which key exits a running Slide Show?", options: ["Esc", "Enter", "Spacebar", "Tab"], ans: 0 },
+                { q: "प्रेझेंटेशन सुरू असताना एखादी स्लाईड डिलीट न करता प्रेक्षकांपासून लपवण्यासाठी कोणता पर्याय वापरतात? / Which option hides a slide during a presentation without deleting it?", options: ["हाईड स्लाईड / Hide Slide", "डिलीट स्लाईड / Delete Slide", "कट स्लाईड / Cut Slide", "लॉक स्लाईड / Lock Slide"], ans: 0 },
+                { q: "वक्त्याला लॅपटॉपवर पुढची स्लाईड व नोट्स दिसतात आणि प्रेक्षकांना प्रोजेक्टरवर फक्त मुख्य स्लाईड दिसते, त्या सुविधेला काय म्हणतात? / Which view lets the speaker see notes and upcoming slides on their monitor while the audience sees only the slide?", options: ["प्रेझेंटर व्ह्यू / Presenter View", "रीडिंग व्ह्यू / Reading View", "नॉर्मल व्ह्यू / Normal View", "स्लाईड सॉर्टर व्ह्यू / Slide Sorter View"], ans: 0 },
+                { q: "प्रेझेंटेशनचे व्हिडिओमध्ये (MP4 / WMV) किंवा PDF मध्ये रूपांतर करण्यासाठी कोणत्या मेनूमध्ये जातात? / Where do we go to export a presentation into a Video (MP4) or PDF format?", options: ["File > Export", "Home > Convert", "Insert > Video", "Design > Format"], ans: 0 },
+                { q: "स्लाईड शो सुरू असताना स्क्रीन तात्पुरती पूर्ण काळी (Black) करण्यासाठी कोणती की दाबतात? / Which key turns the screen completely black during a running slide show?", options: ["B", "W", "S", "Esc"], ans: 0 },
+                { q: "स्लाईड शो सुरू असताना स्क्रीन तात्पुरती पूर्ण पांढरी (White) करण्यासाठी कोणती की दाबतात? / Which key turns the screen completely white during a running slide show?", options: ["W", "B", "P", "H"], ans: 0 },
+                { q: "स्लाईड शो सुरू असताना स्क्रीनवर पेनने (Pen) खुणा करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key changes the mouse pointer to a Pen during a Slide Show?", options: ["Ctrl + P", "Ctrl + E", "Ctrl + A", "Ctrl + H"], ans: 0 },
+                { q: "प्रत्येक स्लाईडवर बोलण्यासाठी किती वेळ लागतो याचा सराव व वेळ नोंदवण्यासाठी कोणते टूल वापरतात? / Which tool helps practice your presentation and records the time spent on each slide?", options: ["रिहर्स टायमिंग्ज / Rehearse Timings", "सेट अप स्लाईड शो / Set Up Slide Show", "कस्टम स्लाईड शो / Custom Slide Show", "रेकॉर्ड स्लाईड शो / Record Slide Show"], ans: 0 }
+            ],
+            "Set 4: Formatting Text, Sections, Tables & Lists (31-40)": [
+                { q: "PowerPoint मधील स्लाईडवरील मजकुराचा आकार (Font Size) वाढवण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key increases font size in PowerPoint?", options: ["Ctrl + Shift + >", "Ctrl + Shift + <", "Ctrl + +", "Alt + >"], ans: 0 },
+                { q: "एका मजकुराची स्टाईल व फॉर्मॅटिंग कॉपी करून दुसऱ्या मजकूराला लावण्यासाठी कोणते टूल वापरतात? / Which tool copies text formatting from one object and applies it to another?", options: ["फॉरमॅट पेंटर / Format Painter", "क्लिअर फॉर्मॅटिंग / Clear Formatting", "पेस्ट / Paste", "स्टाईल्स / Styles"], ans: 0 },
+                { q: "निवडलेल्या मजकुरावरील सर्व डिझाइन काढून त्याला मूळ स्वरूपात आणण्यासाठी कोणते बटण वापरतात? / Which button removes all formatting from selected text?", options: ["क्लिअर ऑल फॉर्मॅटिंग / Clear All Formatting", "फॉरमॅट पेंटर / Format Painter", "रिसेट स्लाईड / Reset Slide", "डिलीट / Delete"], ans: 0 },
+                { q: "मोठ्या प्रेझेंटेशनमधील स्लाईड्सचे वेगवेगळ्या गटांत (उदा. परिचय, मुख्य विषय, निष्कर्ष) वर्गीकरण करण्यासाठी काय वापरतात? / What is used to organize slides into logical groups within a large presentation?", options: ["सेक्शन्स / Sections (Add Section)", "कॉलम्स / Columns", "टेबल्स / Tables", "चार्ट्स / Charts"], ans: 0 },
+                { q: "स्लाईडमध्ये टेबल टाकण्यासाठी कोणत्या टॅबमध्ये जातात? / Under which tab do we go to insert a table on a slide?", options: ["इन्सर्ट > टेबल / Insert > Table", "होम > टेबल / Home > Table", "डिझाईन > टेबल / Design > Table", "व्ह्यू > टेबल / View > Table"], ans: 0 },
+                { q: "टेबलमधील दोन किंवा अधिक सेल्स एकत्र करून एकच सेल बनवण्याला काय म्हणतात? / Combining two or more table cells into one single cell is called?", options: ["मर्ज सेल्स / Merge Cells", "स्प्लिट सेल्स / Split Cells", "डिलीट सेल्स / Delete Cells", "इन्सर्ट सेल्स / Insert Cells"], ans: 0 },
+                { q: "बुलेटेड लिस्टमध्ये (Bulleted List) उप-मुद्दा तयार करण्यासाठी (List Level वाढवणे) कोणती की वापरतात? / Which key increases the list level to create an indented sub-bullet?", options: ["Tab", "Enter", "Shift", "Ctrl"], ans: 0 },
+                { q: "यादीतील उप-मुद्द्यावरून पुन्हा मुख्य मुद्द्यावर येण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key decreases the list level back to the main bullet?", options: ["Shift + Tab", "Ctrl + Tab", "Alt + Tab", "Backspace"], ans: 0 },
+                { q: "एकाच स्लाईडमधील मजकूर दोन किंवा तीन उभ्या कॉलम्समध्ये विभागण्यासाठी कोणता पर्याय वापरतात? / Which option splits text inside a text box into multiple vertical columns?", options: ["ॲड ऑर रिमूव्ह कॉलम्स / Add or Remove Columns", "टेक्स्ट डायरेक्शन / Text Direction", "अलाइन टेक्स्ट / Align Text", "कन्व्हर्ट टू स्मार्टआर्ट / Convert to SmartArt"], ans: 0 },
+                { q: "स्लाईडवरील विशिष्ट शब्द शोधून दुसऱ्या शब्दाने बदलण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the Replace dialog box in PowerPoint?", options: ["Ctrl + H", "Ctrl + F", "Ctrl + R", "Ctrl + G"], ans: 0 }
+            ],
+              "Set 5: Hyperlinks, Images, Shapes & Graphic Elements (41-50)": [
+                { q: "स्लाईडवरील एखाद्या शब्दाला दुसऱ्या स्लाईडशी, वेबसाईटशी किंवा फाईलशी जोडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a Hyperlink on a slide?", options: ["Ctrl + K", "Ctrl + H", "Ctrl + L", "Ctrl + J"], ans: 0 },
+                { q: "कोणत्या इमेज फाईल फॉरमॅटमध्ये पारदर्शक पार्श्वभूमी (Transparent Background) ठेवता येते? / Which image file format supports transparent backgrounds?", options: ["पीएनजी / PNG", "जेपीजी / JPG", "बीएमपी / BMP", "टीआयएफएफ / TIFF"], ans: 0 },
+                { q: "कोणत्या इमेज फाईल फॉरमॅटमध्ये हलती चित्रे (Animated Images) साठवली जातात? / Which image format supports simple animations?", options: ["जीआयएफ / GIF", "जेपीजी / JPG", "पीएनजी / PNG", "पीडीएफ / PDF"], ans: 0 },
+                { q: "फोटोचा नको असलेला बाहेरील भाग कापून काढण्यासाठी कोणता पर्याय वापरतात? / Which tool trims unwanted outer edges of a picture?", options: ["क्रॉप / Crop", "रिसाईज / Resize", "रोटेट / Rotate", "ग्रुप / Group"], ans: 0 },
+                { q: "साध्या बुलेटेड लिस्टचे आकर्षक आकृतीमध्ये (Diagram) रूपांतर करण्यासाठी कोणते फीचर वापरतात? / Which feature converts a plain bulleted list into a visual diagram?", options: ["कन्व्हर्ट टू स्मार्टआर्ट / Convert to SmartArt", "वर्डआर्ट / WordArt", "चार्ट / Chart", "स्क्रीनशॉट / Screenshot"], ans: 0 },
+                { q: "अनेक आकार (Shapes) आणि मजकूर एकत्र बांधून एकच ऑब्जेक्ट बनवण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key groups multiple selected shapes into a single object?", options: ["Ctrl + G", "Ctrl + Shift + G", "Ctrl + U", "Ctrl + M"], ans: 0 },
+                { q: "ग्रुप केलेले ऑब्जेक्ट्स पुन्हा वेगळे (Ungroup) करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key ungroups grouped objects?", options: ["Ctrl + Shift + G", "Ctrl + G", "Alt + G", "Shift + U"], ans: 0 },
+                { q: "एका फोटोच्या मागे लपलेला दुसरा फोटो पुढे आणण्यासाठी कोणता पर्याय वापरतात? / Which option brings an object in front of all other overlapping objects?", options: ["ब्रिंग टू फ्रंट / Bring to Front", "सेंड टू बॅक / Send to Back", "अलाइन सेंटर / Align Center", "फ्लिप व्हर्टिकल / Flip Vertical"], ans: 0 },
+                { q: "स्लाईडवर डेटाची तुलना आलेखाच्या स्वरूपात दाखवण्यासाठी कोणते फीचर वापरतात? / Which feature is used to insert bar, pie, or line graphs on a slide?", options: ["चार्ट / Chart", "स्मार्टआर्ट / SmartArt", "शेप्स / Shapes", "आयकॉन्स / Icons"], ans: 0 },
+                { q: "फोटोचा मूळ आकार व रंग पुन्हा पूर्ववत करण्यासाठी Picture Format टॅबमधील कोणता पर्याय वापरतात? / Which option discards all formatting changes made to a picture and restores its original look?", options: ["रीसेट पिक्चर / Reset Picture", "रिमूव्ह बॅकग्राऊंड / Remove Background", "कॉम्प्रेस पिक्चर्स / Compress Pictures", "चेंज पिक्चर / Change Picture"], ans: 0 }
+            ],
+            "Set 6: Audio & Video Elements in Presentations (51-60)": [
+                { q: "स्लाईडमध्ये पार्श्वसंगीत किंवा आवाज टाकण्यासाठी कोणत्या टॅबमध्ये जातात? / Under which tab do we go to insert an audio file into a slide?", options: ["इन्सर्ट > ऑडिओ / Insert > Audio", "डिझाईन > साऊंड / Design > Sound", "व्ह्यू > मीडिया / View > Media", "रिव्ह्यू > ऑडिओ / Review > Audio"], ans: 0 },
+                { q: "संपूर्ण प्रेझेंटेशन संपेपर्यंत सर्व स्लाईड्सवर एकच गाणे किंवा संगीत चालू ठेवण्यासाठी Audio Playback टॅबमधील कोणता पर्याय निवडतात? / Which option in the Audio Playback tab keeps music playing across all slides until the presentation ends?", options: ["प्ले अक्रॉस स्लाईड्स / Play Across Slides", "लूप अंटिल स्टॉप्ड / Loop until Stopped", "हाईड ड्युरिंग शो / Hide During Show", "रिवाईंड आफ्टर प्लेइंग / Rewind after Playing"], ans: 0 },
+                { q: "स्लाईड शो सुरू असताना ऑडिओ स्पीकरचे चिन्ह प्रेक्षकांपासून लपवण्यासाठी कोणता पर्याय वापरतात? / Which option hides the audio speaker icon during a live Slide Show?", options: ["हाईड ड्युरिंग शो / Hide During Show", "प्ले इन बॅकग्राऊंड / Play in Background", "ट्रिम ऑडिओ / Trim Audio", "फेड इन / Fade In"], ans: 0 },
+                { q: "ऑडिओ किंवा व्हिडिओ क्लिपचा नको असलेला सुरुवातीचा किंवा शेवटचा भाग कापण्यासाठी कोणते टूल वापरतात? / Which tool cuts unwanted portions from the beginning or end of an audio/video clip?", options: ["ट्रिम ऑडिओ / ट्रिम व्हिडिओ / Trim Audio / Trim Video", "क्रॉप मीडिया / Crop Media", "स्प्लिट क्लिप / Split Clip", "कंप्रेस मीडिया / Compress Media"], ans: 0 },
+                { q: "स्लाईडवर टाकलेला व्हिडिओ आपोआप पूर्ण स्क्रीनवर (Full Screen) चालावा म्हणून Video Playback टॅबमधील कोणता पर्याय निवडतात? / Which option makes an inserted video play in full screen during a Slide Show?", options: ["प्ले फुल स्क्रीन / Play Full Screen", "लूप अंटिल स्टॉप्ड / Loop until Stopped", "हाईड व्हाईल नॉट प्लेइंग / Hide While Not Playing", "इन्सर्ट कॅप्शन्स / Insert Captions"], ans: 0 },
+                { q: "खालीलपैकी कोणते व्हिडिओ फाईलचे सर्वसामान्य एक्स्टेंशन आहे? / Which of the following is a standard video file format supported by PowerPoint?", options: [".mp4", ".mp3", ".wav", ".png"], ans: 0 },
+                { q: "खालीलपैकी कोणते ऑडिओ (ध्वनी) फाईलचे एक्स्टेंशन आहे? / Which of the following is an audio file extension?", options: [".mp3 किंवा .wav / .mp3 or .wav", ".wmv", ".avi", ".jpg"], ans: 0 },
+                { q: "व्हिडिओमधील एखादे आकर्षक चित्र किंवा फ्रेम व्हिडिओ सुरू होण्यापूर्वी कव्हर फोटो म्हणून ठेवण्याच्या पर्यायाला काय म्हणतात? / Which feature sets a custom image or frame as the cover preview of a video before it plays?", options: ["पोस्टर फ्रेम / Poster Frame", "व्हिडिओ बॉर्डर / Video Border", "व्हिडिओ शेप / Video Shape", "व्हिडिओ इफेक्ट्स / Video Effects"], ans: 0 },
+                { q: "ऑडिओ किंवा व्हिडिओ फाईल संपल्यानंतर ती पुन्हा-पुन्हा आपोआप वाजत राहण्यासाठी कोणता पर्याय निवडतात? / Which option repeats an audio or video clip continuously until stopped?", options: ["लूप अंटिल स्टॉप्ड / Loop until Stopped", "प्ले अक्रॉस स्लाईड्स / Play Across Slides", "फेड आऊट / Fade Out", "रिवाईंड आफ्टर प्लेइंग / Rewind after Playing"], ans: 0 },
+                { q: "प्रेझेंटेशनची फाईल साईज कमी करण्यासाठी त्यातील मोठ्या व्हिडिओ व ऑडिओ फाईल्स लहान करण्याच्या पर्यायाला काय म्हणतात? / Which option reduces the file size of embedded audio and video files in a presentation?", options: ["कंप्रेस मीडिया / Compress Media (File > Info)", "ट्रिम मीडिया / Trim Media", "ऑप्टिमाईज स्लाईड्स / Optimize Slides", "कन्व्हर्ट मीडिया / Convert Media"], ans: 0 }
+            ],
+             "Set 7: Slide Transitions (61-70)": [
+                { q: "प्रेझेंटेशनमध्ये एक स्लाईड जाऊन पुढची नवीन स्लाईड येताना जो व्हिज्युअल इफेक्ट दिसतो त्याला काय म्हणतात? / What is the visual effect that occurs when you move from one slide to the next during a presentation called?", options: ["स्लाईड ट्रान्झिशन / Slide Transition", "कस्टम ॲनिमेशन / Custom Animation", "मोशन पाथ / Motion Path", "स्लाईड लेआऊट / Slide Layout"], ans: 0 },
+                { q: "निवडलेला ट्रान्झिशन इफेक्ट प्रेझेंटेशनमधील सर्व स्लाईड्सना एकाच क्लिकवर लावण्यासाठी कोणते बटण वापरतात? / Which button applies the selected transition effect to every slide in the presentation?", options: ["अप्लाय टू ऑल / Apply To All", "प्रिव्ह्यू / Preview", "इफेक्ट ऑप्शन्स / Effect Options", "ॲडव्हान्स स्लाईड / Advance Slide"], ans: 0 },
+                { q: "ट्रान्झिशन इफेक्ट पूर्ण होण्यासाठी लागणारा कालावधी (वेग) ठरवण्यासाठी कोणता पर्याय वापरतात? / Which setting controls the speed or length of a slide transition effect?", options: ["ड्युरेशन / Duration", "डिले / Delay", "साऊंड / Sound", "ऑन माऊस क्लिक / On Mouse Click"], ans: 0 },
+                { q: "माऊस क्लिक न करता ठराविक सेकंदांनंतर पुढची स्लाईड आपोआप यावी म्हणून Transitions टॅबमधील कोणता पर्याय वापरतात? / Which option automatically advances to the next slide after a set number of seconds without clicking?", options: ["आफ्टर (Advance Slide > After) / After", "ऑन माऊस क्लिक / On Mouse Click", "लूप शो / Loop Show", "ऑटो प्ले / Auto Play"], ans: 0 },
+                { q: "एका स्लाईडवरील घटक हळुवारपणे सरकून पुढच्या स्लाईडवरील नवीन जागेवर गेल्यासारखा भास निर्माण करणाऱ्या आधुनिक ट्रान्झिशनला काय म्हणतात? / Which transition creates smooth movement of objects from one slide to the next?", options: ["मॉर्फ / Morph", "फेड / Fade", "वाईप / Wipe", "स्प्लिट / Split"], ans: 0 },
+                { q: "ट्रान्झिशन इफेक्ट कसा दिसतो हे तपासण्यासाठी Transitions टॅबमधील कोणते बटण वापरतात? / Which button in the Transitions tab lets you test how the transition looks?", options: ["प्रिव्ह्यू / Preview", "स्लाईड शो / Slide Show", "प्ले / Play", "चेक / Check"], ans: 0 },
+                { q: "ट्रान्झिशनची दिशा बदलण्यासाठी (उदा. डावीकडून उजवीकडे किंवा वरून खाली) कोणता पर्याय वापरतात? / Which option changes the direction or variation of a selected transition?", options: ["इफेक्ट ऑप्शन्स / Effect Options", "साऊंड / Sound", "ड्युरेशन / Duration", "अप्लाय टू ऑल / Apply To All"], ans: 0 },
+                { q: "स्लाईड बदलताना टाळ्यांचा किंवा घंटा वाजण्याचा आवाज जोडण्यासाठी Transitions टॅबमधील कोणता पर्याय वापरतात? / Which option adds a sound effect (like applause or chime) during a slide transition?", options: ["साऊंड / Sound", "ऑडिओ / Audio", "म्युझिक / Music", "व्हॉइस / Voice"], ans: 0 },
+                { q: "स्लाईडवरील सर्व ट्रान्झिशन इफेक्ट्स काढून टाकण्यासाठी कोणता पर्याय निवडतात? / Which option removes any transition effect from a slide?", options: ["नन / None", "क्लिअर / Clear", "डिलीट / Delete", "रिसेट / Reset"], ans: 0 },
+                { q: "स्लाईडच्या डाव्या बाजूला लहान 'तारा' (Star Icon) चिन्ह दिसत असेल तर त्याचा अर्थ काय असतो? / What does a small star icon next to a slide thumbnail indicate?", options: ["त्या स्लाईडला ट्रान्झिशन किंवा ॲनिमेशन लावलेले आहे / A transition or animation is applied to that slide", "ती स्लाईड लपवलेली आहे / The slide is hidden", "त्या स्लाईडवर कमेंट आहे / The slide has a comment", "ती स्लाईड लॉक आहे / The slide is locked"], ans: 0 }
+            ],
+            "Set 8: Animations & Animation Pane (71-80)": [
+                { q: "स्लाईडवरील मजकूर, फोटो किंवा आकृत्यांना स्वतंत्र हालचाल (Movement) देण्याच्या प्रक्रियेला काय म्हणतात? / Applying visual movement effects to individual text, pictures, or shapes on a slide is called?", options: ["ॲनिमेशन / Animation", "ट्रान्झिशन / Transition", "मर्जिंग / Merging", "ग्रुपिंग / Grouping"], ans: 0 },
+                { q: "PowerPoint मध्ये ॲनिमेशन इफेक्ट्सचे मुख्य चार प्रकार कोणते आहेत? / What are the four main categories of animation effects in PowerPoint?", options: ["एंट्रन्स, एम्फसिस, एक्झिट आणि मोशन पाथ्स / Entrance, Emphasis, Exit, and Motion Paths", "फेड, वाईप, पुश आणि स्प्लिट / Fade, Wipe, Push, and Split", "इन, आऊट, अप आणि डाऊन / In, Out, Up, and Down", "स्टार्ट, स्टॉप, पॉझ आणि प्ले / Start, Stop, Pause, and Play"], ans: 0 },
+                { q: "स्लाईडवर एखादा ऑब्जेक्ट आकर्षक पद्धतीने प्रवेश करताना (येताना) कोणता ॲनिमेशन प्रकार वापरतात? / Which type of animation controls how an object enters onto the slide?", options: ["एंट्रन्स / Entrance (हिरवा रंग / Green)", "एक्झिट / Exit (लाल रंग / Red)", "एम्फसिस / Emphasis (पिवळा रंग / Yellow)", "मोशन पाथ / Motion Path"], ans: 0 },
+                { q: "स्लाईडवर आधीच असलेल्या ऑब्जेक्टकडे प्रेक्षकांचे लक्ष वेधण्यासाठी (उदा. फिरणे किंवा मोठे होणे) कोणता ॲनिमेशन प्रकार वापरतात? / Which animation highlights an object already visible on the slide (e.g., Spin, Pulse)?", options: ["एम्फसिस / Emphasis", "एंट्रन्स / Entrance", "एक्झिट / Exit", "ट्रान्झिशन / Transition"], ans: 0 },
+                { q: "स्लाईडवरून एखादा ऑब्जेक्ट बाहेर जाताना किंवा नाहीसा होताना कोणता ॲनिमेशन प्रकार वापरतात? / Which animation controls how an object leaves or disappears from the slide?", options: ["एक्झिट / Exit", "एंट्रन्स / Entrance", "एम्फसिस / Emphasis", "मोशन पाथ / Motion Path"], ans: 0 },
+                { q: "स्लाईडवरील ऑब्जेक्टला ठराविक मार्गावरून (उदा. वर्तुळात किंवा सरळ रेषेत) चालवण्यासाठी कोणता ॲनिमेशन प्रकार वापरतात? / Which animation moves an object along a predetermined path (like a line or circle) on a slide?", options: ["मोशन पाथ्स / Motion Paths", "एंट्रन्स / Entrance", "एक्झिट / Exit", "एम्फसिस / Emphasis"], ans: 0 },
+                { q: "स्लाईडवरील सर्व ॲनिमेशनचा क्रम (Order) आणि वेळ पाहण्यासाठी व बदलण्यासाठी कोणते पॅनेल उघडतात? / Which panel displays the list and order of all animations on a slide so you can reorder them?", options: ["ॲनिमेशन पेन / Animation Pane", "नेव्हिगेशन पेन / Navigation Pane", "सिलेक्शन पेन / Selection Pane", "नोट्स पेन / Notes Pane"], ans: 0 },
+                { q: "एका ऑब्जेक्टचे ॲनिमेशन कॉपी करून दुसऱ्या ऑब्जेक्टला लावण्यासाठी कोणते टूल वापरतात? / Which tool copies animation settings from one object and applies them to another?", options: ["ॲनिमेशन पेंटर / Animation Painter", "फॉरमॅट पेंटर / Format Painter", "ट्रिगर / Trigger", "प्रिव्ह्यू / Preview"], ans: 0 },
+                { q: "मागील ॲनिमेशनसोबतच दुसरे ॲनिमेशन एकाच वेळी सुरू करण्यासाठी Start पर्यायामध्ये काय निवडतात? / Which Start option plays an animation at the exact same time as the previous animation?", options: ["विथ प्रिव्हियस / With Previous", "आफ्टर प्रिव्हियस / After Previous", "ऑन क्लिक / On Click", "ड्युरेशन / Duration"], ans: 0 },
+                { q: "एकाच ऑब्जेक्टला एकापेक्षा जास्त ॲनिमेशन इफेक्ट्स जोडण्यासाठी Animations टॅबमधील कोणते बटण वापरतात? / Which button in the Animations tab lets you add a second or third animation to the same object?", options: ["ॲड ॲनिमेशन / Add Animation", "इफेक्ट ऑप्शन्स / Effect Options", "ट्रिगर / Trigger", "रिऑर्डर ॲनिमेशन / Reorder Animation"], ans: 0 }
+            ],
+               "Set 9: Comments, Collaboration & Security (81-90)": [
+                { q: "प्रेझेंटेशनमधील एखाद्या स्लाईडवर सहकाऱ्यांसाठी सूचना किंवा अभिप्राय लिहिण्यासाठी कोणते टूल वापरतात? / Which feature allows reviewers to attach feedback notes to a slide?", options: ["कमेंट्स (New Comment) / Comments", "स्पीकर नोट्स / Speaker Notes", "फुटर / Footer", "कॅप्शन / Caption"], ans: 0 },
+                { q: "PowerPoint मध्ये Comments आणि Compare हे पर्याय कोणत्या टॅबमध्ये असतात? / Under which tab are Comments and Compare options located in PowerPoint?", options: ["रिव्ह्यू टॅब / Review Tab", "व्ह्यू टॅब / View Tab", "डिझाईन टॅब / Design Tab", "इन्सर्ट टॅब / Insert Tab"], ans: 0 },
+                { q: "कमेंटला उत्तर देण्यासाठी कमेंट बॉक्समधील कोणता पर्याय वापरतात? / Which option inside a comment box allows you to respond to a reviewer's note?", options: ["रिप्लाय / Reply", "डिलीट / Delete", "नेक्स्ट / Next", "प्रिव्हियस / Previous"], ans: 0 },
+                { q: "प्रेझेंटेशन फाईल अनधिकृत व्यक्तींनी उघडू नये म्हणून पासवर्ड लावण्यासाठी कोणत्या मेनूमध्ये जातात? / Where do we go to protect a PowerPoint presentation with a password?", options: ["File > Info > Protect Presentation > Encrypt with Password", "Home > Security > Password", "Review > Lock Slide", "View > Protect Show"], ans: 0 },
+                { q: "प्रेझेंटेशन पूर्ण तयार झाल्यानंतर कोणीही त्यात चुकून बदल करू नये म्हणून कोणता पर्याय वापरतात? / Which option marks a presentation as final and makes it read-only to discourage further edits?", options: ["मार्क ॲज फायनल / Mark as Final", "हाईड स्लाईड / Hide Slide", "कस्टम शो / Custom Show", "पॅकेज फॉर सीडी / Package for CD"], ans: 0 },
+                { q: "दोन वेगवेगळ्या प्रेझेंटेशन फाईल्स एकत्र जोडून त्यातील बदल तपासण्यासाठी Review टॅबमधील कोणते टूल वापरतात? / Which tool in the Review tab merges and compares changes between two presentation files?", options: ["कम्पेअर / Compare", "ट्रान्सलेट / Translate", "थिसॉरस / Thesaurus", "स्पेलिंग / Spelling"], ans: 0 },
+                { q: "प्रेझेंटेशनमधील सर्व कमेंट्स दाखवण्यासाठी किंवा लपवण्यासाठी Review टॅबमधील कोणते बटण वापरतात? / Which button in the Review tab toggles the visibility of comments on slides?", options: ["शो कमेंट्स / Show Comments", "न्यू कमेंट / New Comment", "डिलीट कमेंट / Delete Comment", "ट्रॅक चेंजेस / Track Changes"], ans: 0 },
+                { q: "प्रेझेंटेशनमधील शब्दसंग्रह आणि शुद्धलेखन तपासण्यासाठी कोणती फंक्शन की वापरतात? / Which function key runs Spell Check in PowerPoint?", options: ["F7", "F5", "F1", "F12"], ans: 0 },
+                { q: "इतरांना प्रेझेंटेशन एडिट न करता थेट स्लाईड शो स्वरूपात उघडण्यासाठी कोणत्या फाईल फॉरमॅटमध्ये सेव्ह करतात? / Which file format opens a presentation directly in Slide Show mode rather than edit mode?", options: [".ppsx (PowerPoint Show)", ".pptx", ".potx", ".pdf"], ans: 0 },
+                { q: "इंटरनेटद्वारे किंवा ईमेलने प्रेझेंटेशन पाठवण्यासाठी File मेनूमधील कोणता पर्याय वापरतात? / Which option in the File menu lets you send or share a presentation via email or cloud?", options: ["शेअर / Share", "प्रिंट / Print", "अकाउंट / Account", "ऑप्शन्स / Options"], ans: 0 }
+            ],
+            "Set 10: Screen Recording & Good Presentation Techniques (91-100)": [
+                { q: "कॉम्प्युटरच्या स्क्रीनवरील हालचाली आणि आवाज रेकॉर्ड करून थेट स्लाईडवर व्हिडिओ टाकण्यासाठी कोणते फीचर वापरतात? / Which feature in PowerPoint captures computer screen activity and audio to insert as a video on a slide?", options: ["स्क्रीन रेकॉर्डिंग / Screen Recording", "स्क्रीनशॉट / Screenshot", "फोटो अल्बम / Photo Album", "स्मार्टआर्ट / SmartArt"], ans: 0 },
+                { q: "PowerPoint मध्ये 'Screen Recording' हा पर्याय कोणत्या टॅबमध्ये उपलब्ध असतो? / Under which tab is the 'Screen Recording' feature located in PowerPoint?", options: ["इन्सर्ट टॅब / Insert Tab", "ॲनिमेशन्स टॅब / Animations Tab", "डिझाईन टॅब / Design Tab", "व्ह्यू टॅब / View Tab"], ans: 0 },
+                { q: "चालू असलेले Screen Recording थांबवण्यासाठी (Stop) कोणती शॉर्टकट की वापरतात? / Which shortcut key stops an ongoing Screen Recording in PowerPoint?", options: ["Windows Key + Shift + Q", "Ctrl + Alt + S", "Esc", "Alt + F4"], ans: 0 },
+                { q: "चांगल्या प्रेझेंटेशनसाठी एका स्लाईडवर साधारणपणे किती ओळींपेक्षा जास्त मजकूर नसावा (६x६ नियम)? / According to good presentation technique (6x6 rule), how many lines of bullet points should ideally be on one slide?", options: ["५ ते ६ ओळी / 5 to 6 lines", "२० ते २५ ओळी / 20 to 25 lines", "५० ओळी / 50 lines", "१०० ओळी / 100 lines"], ans: 0 },
+                { q: "प्रेझेंटेशनमधील मजकूर दूर बसलेल्या प्रेक्षकांनाही स्पष्ट दिसावा म्हणून किमान किती फॉन्ट साईज असावा? / What should be the minimum font size on a slide so it is clearly readable from a distance?", options: ["२४ ते २८ पॉईंट्स / 24 to 28 points", "८ पॉईंट्स / 8 points", "१० पॉईंट्स / 10 points", "१२ पॉईंट्स / 12 points"], ans: 0 },
+                { q: "प्रेझेंटेशनमध्ये रंगांची निवड करताना कोणती काळजी घ्यावी? / What should be kept in mind while choosing colors for a presentation?", options: ["गडद पार्श्वभूमीवर फिकट अक्षरे किंवा फिकट पार्श्वभूमीवर गडद अक्षरे असावीत / High contrast (light text on dark background or dark text on light background)", "सर्व अक्षरे पिवळ्या पार्श्वभूमीवर पांढरी असावीत / White text on yellow background", "प्रत्येक शब्द वेगवेगळ्या रंगात असावा / Every word in a different color", "अक्षरे अजिबात दिसू नयेत / Text should be invisible"], ans: 0 },
+                { q: "प्रेक्षकांसमोर सादरीकरण करताना वक्त्याचा दृष्टिकोन कसा असावा? / What is a good presentation technique while speaking to an audience?", options: ["प्रेक्षकांशी नजरेचा संपर्क ठेवणे आणि स्लाईडवरून जसेच्या तसे न वाचणे / Maintaining eye contact and explaining points rather than reading word-for-word", "फक्त स्क्रीनकडे पाठ करून वाचणे / Turning back to the audience and reading", "खूप वेगाने बोलणे / Speaking too fast", "स्लाईडवर मोठे परिच्छेद लिहिणे / Writing long paragraphs on slides"], ans: 0 },
+                { q: "प्रेझेंटेशनमधील अनेक फोटोंचा एकत्र अल्बम तयार करण्यासाठी Insert टॅबमधील कोणता पर्याय वापरतात? / Which option in the Insert tab creates a presentation from a collection of pictures?", options: ["फोटो अल्बम / Photo Album", "स्क्रीन क्लिपिंग / Screen Clipping", "३डी मॉडेल्स / 3D Models", "आयकॉन्स / Icons"], ans: 0 },
+                { q: "स्लाईड शो सुरू असताना माऊस पॉईंटर लेझर पॉईंटरमध्ये (Laser Pointer) बदलण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key changes the mouse cursor into a Laser Pointer during a Slide Show?", options: ["Ctrl + L", "Ctrl + P", "Ctrl + M", "Ctrl + K"], ans: 0 },
+                { q: "कॉम्प्युटरमध्ये ज्या कॉम्प्युटरवर PowerPoint इन्स्टॉल नाही तिथेही प्रेझेंटेशन चालावे म्हणून सर्व फाईल्स एकत्र बांधण्याच्या सुविधेला काय म्हणतात? / Which feature bundles a presentation and all linked media files together so it can run on another computer?", options: ["पॅकेज प्रेझेंटेशन फॉर सीडी / Package Presentation for CD (File > Export)", "सेव्ह ॲज पीडीएफ / Save as PDF", "प्रिंट हँडआऊट्स / Print Handouts", "झिप फाईल / Zip File"], ans: 0 }
+            ]
+            };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch3Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch3Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                                

@@ -1,0 +1,246 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 4 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COPA - Chapter 4</h1>
+        <p>Spreadsheet Application Software (MS Excel)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch4Sets = {
+            "Set 1: Spreadsheet Basics, Files & Navigation (1-10)": [
+                { q: "MS Excel फाईलला काय म्हणतात? / What is an MS Excel file called?", options: ["वर्कबुक / Workbook", "डॉक्युमेंट / Document", "प्रेझेंटेशन / Presentation", "डेटाबेस / Database"], ans: 0 },
+                { q: "MS Excel फाईलचे डिफॉल्ट फाईल एक्स्टेंशन काय असते? / What is the default file extension of an MS Excel workbook?", options: [".xlsx", ".docx", ".pptx", ".csv"], ans: 0 },
+                { q: "Excel मधील एका वर्कशीटमध्ये आडव्या ओळींना (Rows) आणि उभ्या स्तंभांना (Columns) जिथे छेद जातो त्या चौकोनाला काय म्हणतात? / What is the intersection of a row and a column in a worksheet called?", options: ["सेल / Cell", "रेंज / Range", "शीट / Sheet", "टेबल / Table"], ans: 0 },
+                { q: "Excel मधील प्रत्येक फॉर्म्युला (Formula) कोणत्या चिन्हाने सुरू होतो? / Every formula in MS Excel must start with which symbol?", options: ["= (बरोबर चिन्ह / Equal sign)", "+ (अधिक चिन्ह / Plus sign)", "# (हॅश चिन्ह / Hash sign)", "@ (ॲट चिन्ह / At sign)"], ans: 0 },
+                { q: "बाहेरील डेटा (उदा. .txt किंवा .csv फाईल) Excel मध्ये आणण्यासाठी कोणत्या टॅबमध्ये जातात? / Under which tab do we go to import external data from .txt or .csv files?", options: ["डेटा टॅब > गेट डेटा / Data Tab > Get Data (From Text/CSV)", "होम टॅब / Home Tab", "व्ह्यू टॅब / View Tab", "रिव्ह्यू टॅब / Review Tab"], ans: 0 },
+                { q: "CSV फाईलचा फुल फॉर्म काय आहे? / What is the full form of CSV file format?", options: ["Comma Separated Values", "Common Spreadsheet Values", "Column Separated Variables", "Computer System Values"], ans: 0 },
+                { q: "निवडलेल्या सेलचा पत्ता (उदा. A1, B5) Excel विंडोमध्ये कुठे दिसतो? / Where is the address of the currently active cell (e.g., A1) displayed?", options: ["नेम बॉक्स / Name Box", "फॉर्म्युला बार / Formula Bar", "स्टेटस बार / Status Bar", "टायटल बार / Title Bar"], ans: 0 },
+                { q: "ठराविक सेल किंवा रेंजवर थेट जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens the 'Go To' dialog box to jump to a specific cell or named range?", options: ["Ctrl + G किंवा F5 / Ctrl + G or F5", "Ctrl + H", "Ctrl + F", "Alt + G"], ans: 0 },
+                { q: "डेटा भरलेल्या तक्त्याच्या अगदी शेवटच्या ओळीवर त्वरित जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key moves the cursor to the last occupied cell in a column?", options: ["Ctrl + Down Arrow", "Shift + Down Arrow", "Alt + Down Arrow", "Tab"], ans: 0 },
+                { q: "सेलमधील माहिती संपादित (Edit) करण्यासाठी कोणती फंक्शन की वापरतात? / Which function key is used to edit the active cell directly?", options: ["F2", "F1", "F4", "F7"], ans: 0 }
+            ],
+            "Set 2: Formatting Worksheets, Hyperlinks & Page Setup (11-20)": [
+                { q: "एका सेलला दुसऱ्या शीटशी, वेबसाईटशी किंवा फाईलशी जोडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a Hyperlink in a worksheet?", options: ["Ctrl + K", "Ctrl + L", "Ctrl + H", "Ctrl + J"], ans: 0 },
+                { q: "कॉलमची रुंदी (Column Width) आतील मजकुरानुसार आपोआप सेट करण्यासाठी कॉलमच्या उजव्या कडेवर काय करतात? / What action automatically adjusts column width to fit the longest content?", options: ["कॉलम बॉर्डरवर डबल क्लिक करणे / Double-clicking the right border of the column header", "सिंगल क्लिक करणे / Single-clicking", "राइट क्लिक > डिलीट / Right-clicking > Delete", "Ctrl + W दाबणे / Pressing Ctrl + W"], ans: 0 },
+                { q: "स्प्रिडशीटमध्ये हेडर आणि फुटर (Header & Footer) टाकण्यासाठी कोणत्या टॅबमध्ये जातात? / Under which tab do we go to insert Headers and Footers in Excel?", options: ["इन्सर्ट टॅब / Insert Tab", "डेटा टॅब / Data Tab", "फॉर्म्युला टॅब / Formula Tab", "रिव्ह्यू टॅब / Review Tab"], ans: 0 },
+                { q: "मोठ्या वर्कशीटमधील फक्त निवडलेला ठराविक भागच प्रिंट करण्यासाठी कोणता पर्याय वापरतात? / Which option prints only a selected portion of a worksheet?", options: ["प्रिंट एरिया > सेट प्रिंट एरिया / Print Area > Set Print Area", "प्रिंट टायटल्स / Print Titles", "ग्रिडलाईन्स / Gridlines", "ओरिएंटेशन / Orientation"], ans: 0 },
+                { q: "अनेक पानांवर प्रिंट निघणाऱ्या मोठ्या तक्त्याची पहिली ओळ (Heading Row) प्रत्येक पानावर प्रिंट होण्यासाठी काय वापरतात? / Which option repeats top row headings on every printed page?", options: ["प्रिंट टायटल्स (Rows to repeat at top) / Print Titles", "फ्रीझ पेन्स / Freeze Panes", "स्प्लिट / Split", "मर्ज सेल्स / Merge Cells"], ans: 0 },
+                { q: "Excel मधील वर्कशीटची डिफॉल्ट पेज ओरिएंटेशन कोणती असते? / What is the default page orientation for printing an Excel worksheet?", options: ["पोर्ट्रेट / Portrait", "लँडस्केप / Landscape", "स्क्वेअर / Square", "कस्टम / Custom"], ans: 0 },
+                { q: "एकाच वर्कबुकमध्ये नवीन वर्कशीट (New Worksheet) जोडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a new worksheet in an Excel workbook?", options: ["Shift + F11", "Ctrl + F11", "Alt + F11", "F11"], ans: 0 },
+                { q: "सेलमधील मजकूर एकाच सेलमध्ये खालच्या ओळीवर दुमडून बसवण्यासाठी कोणते फीचर वापरतात? / Which feature wraps long text into multiple lines inside a single cell?", options: ["रॅप टेक्स्ट / Wrap Text", "मर्ज अँड सेंटर / Merge & Center", "श्रिंक टू फिट / Shrink to Fit", "ओरिएंटेशन / Orientation"], ans: 0 },
+                { q: "एकाच सेलमध्ये नवीन ओळ सुरू करण्यासाठी (Line Break) कोणती शॉर्टकट की वापरतात? / Which shortcut key starts a new line within the same cell in Excel?", options: ["Alt + Enter", "Ctrl + Enter", "Shift + Enter", "Enter"], ans: 0 },
+                { q: "वर्कशीटच्या तळाशी दिसणाऱ्या शीट टॅबचे (उदा. Sheet1) नाव बदलण्यासाठी काय करतात? / How do you rename a worksheet tab at the bottom of the screen?", options: ["शीट टॅबवर डबल क्लिक किंवा राइट क्लिक > Rename / Double-click or Right-click > Rename", "Ctrl + R दाबून / Pressing Ctrl + R", "Delete दाबून / Pressing Delete", "F5 दाबून / Pressing F5"], ans: 0 }
+            ],
+              "Set 3: Views, Freeze Panes & Collaboration (21-30)": [
+                { q: "मोठ्या तक्त्यात खाली स्क्रोल करताना वरची मुख्य ओळ (Header Row) जाग्यावर स्थिर ठेवण्यासाठी कोणते फीचर वापरतात? / Which feature keeps the top row or first column visible while scrolling through a large worksheet?", options: ["फ्रीझ पेन्स / Freeze Panes", "स्प्लिट विंडो / Split Window", "हाईड / Hide", "लॉक सेल्स / Lock Cells"], ans: 0 },
+                { q: "Freeze Panes आणि Split हे पर्याय Excel मधील कोणत्या टॅबमध्ये असतात? / Under which tab are Freeze Panes and Split options located?", options: ["व्ह्यू टॅब / View Tab", "डेटा टॅब / Data Tab", "होम टॅब / Home Tab", "इन्सर्ट टॅब / Insert Tab"], ans: 0 },
+                { q: "सेलमधील उत्तरांऐवजी प्रत्यक्ष लावलेले सर्व फॉर्म्युले स्क्रीनवर दाखवण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key displays formulas in cells instead of their calculated results?", options: ["Ctrl + ` (Grave Accent)", "Ctrl + F", "Alt + =", "Shift + F3"], ans: 0 },
+                { q: "प्रिंट काढताना प्रत्येक पानाच्या कडा कुठे संपतात हे पाहण्यासाठी कोणता व्ह्यू वापरतात? / Which view shows where page breaks will appear when the worksheet is printed?", options: ["पेज ब्रेक प्रिव्ह्यू / Page Break Preview", "नॉर्मल व्ह्यू / Normal View", "कस्टम व्ह्यू / Custom View", "फुल स्क्रीन / Full Screen"], ans: 0 },
+                { q: "इतरांनी वर्कशीटमधील फॉर्म्युले किंवा डेटा बदलू नये म्हणून शीटला पासवर्ड लावण्यासाठी कोणता पर्याय वापरतात? / Which option prevents unauthorized users from modifying cells in a worksheet?", options: ["प्रोटेक्ट शीट / Protect Sheet (Review Tab)", "फ्रीझ पेन्स / Freeze Panes", "हाईड शीट / Hide Sheet", "लॉक विंडो / Lock Window"], ans: 0 },
+                { q: "Excel डेटा फक्त साध्या मजकुराच्या स्वरूपात दुसऱ्या प्रोग्राममध्ये वापरण्यासाठी कोणत्या फॉरमॅटमध्ये सेव्ह करतात? / Which file format saves Excel data as plain comma-separated text for use in other programs?", options: [".csv", ".xlsx", ".xlsm", ".pdf"], ans: 0 },
+                { q: "मॅक्रोज (Macros) असलेली Excel फाईल कोणत्या एक्स्टेंशनने सेव्ह केली जाते? / What is the file extension of a macro-enabled Excel workbook?", options: [".xlsm", ".xlsx", ".xls", ".csv"], ans: 0 },
+                { q: "दोन वेगवेगळ्या वर्कबुक विंडो एकाच वेळी स्क्रीनवर शेजारी-शेजारी पाहण्यासाठी View टॅबमधील कोणता पर्याय वापरतात? / Which option in the View tab lets you view two workbooks side by side?", options: ["व्ह्यू साईड बाय साईड / View Side by Side", "न्यू विंडो / New Window", "स्विच विंडोज / Switch Windows", "फ्रीझ टॉप रो / Freeze Top Row"], ans: 0 },
+                { q: "Excel मध्ये 'Save As' डायलॉग बॉक्स उघडण्यासाठी कोणती फंक्शन की वापरतात? / Which function key opens the 'Save As' dialog box in Excel?", options: ["F12", "F2", "F5", "F9"], ans: 0 },
+                { q: "वर्कशीटच्या ग्रिडलाईन्स (Gridlines) स्क्रीनवर दाखवण्यासाठी किंवा लपवण्यासाठी कोणत्या टॅबमध्ये पर्याय असतो? / Under which tab can you show or hide worksheet gridlines?", options: ["व्ह्यू टॅब / View Tab", "डेटा टॅब / Data Tab", "रिव्ह्यू टॅब / Review Tab", "इन्सर्ट टॅब / Insert Tab"], ans: 0 }
+            ],
+            "Set 4: Manipulating Data, AutoFill, Paste Special & Formatting (31-40)": [
+                { q: "तारखा, महिने किंवा संख्यांची मालिका आपोआप भरण्यासाठी सेलच्या उजव्या खालच्या कोपऱ्यातील लहान चौकोनाला काय म्हणतात? / What is the small square at the bottom-right corner of a selected cell used for AutoFill called?", options: ["फिल हँडल / Fill Handle", "स्क्रोल बार / Scroll Bar", "नेम बॉक्स / Name Box", "फॉर्म्युला बार / Formula Bar"], ans: 0 },
+                { q: "कॉपी केलेल्या डेटाचे फक्त मूल्य (Values), फक्त फॉर्म्युला किंवा उभ्या डेटाचे आडव्या डेटामध्ये (Transpose) रूपांतर करण्यासाठी काय वापरतात? / Which feature lets you paste only values, formulas, or transpose rows to columns?", options: ["पेस्ट स्पेशल / Paste Special (Ctrl + Alt + V)", "क्लिअर ऑल / Clear All", "फॉरमॅट पेंटर / Format Painter", "ऑटोसम / AutoSum"], ans: 0 },
+                { q: "निवडलेल्या अनेक सेल्सना एकत्र जोडून त्यातील मजकूर मध्यभागी आणण्यासाठी कोणते बटण वापरतात? / Which button combines multiple selected cells into one larger cell and centers the text?", options: ["मर्ज अँड सेंटर / Merge & Center", "रॅप टेक्स्ट / Wrap Text", "अलाइन सेंटर / Align Center", "ग्रुप / Group"], ans: 0 },
+                { q: "एका सेलचे डिझाइन, रंग आणि बॉर्डर दुसऱ्या सेलला लावण्यासाठी कोणते टूल वापरतात? / Which tool copies formatting from one cell and applies it to another?", options: ["फॉरमॅट पेंटर / Format Painter", "फिल हँडल / Fill Handle", "कंडिशनल फॉर्मॅटिंग / Conditional Formatting", "सेल स्टाईल्स / Cell Styles"], ans: 0 },
+                { q: "सेलमधील मजकूर तिरका (Diagonal) किंवा उभा (Vertical) फिरवण्यासाठी Home टॅबमधील कोणता पर्याय वापरतात? / Which option in the Alignment group rotates text diagonally or vertically inside a cell?", options: ["ओरिएंटेशन / Orientation", "रॅप टेक्स्ट / Wrap Text", "इनक्रीज इंडेंट / Increase Indent", "मर्ज सेल्स / Merge Cells"], ans: 0 },
+                { q: "नमुन्यानुसार डेटा ओळखून आपोआप माहिती वेगळी करण्यासाठी किंवा जोडण्यासाठी (उदा. पूर्ण नावातून फक्त पहिले नाव वेगळे करणे) कोणते फीचर वापरतात? / Which Excel feature automatically fills values by recognizing a pattern (e.g., extracting first names from full names)?", options: ["फ्लॅश फिल / Flash Fill (Ctrl + E)", "ऑटोसम / AutoSum", "गोल सीक / Goal Seek", "डेटा व्हॅलिडेशन / Data Validation"], ans: 0 },
+                { q: "नवीन रो (Row) किंवा कॉलम (Column) त्वरित टाकण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a new row or column in Excel?", options: ["Ctrl + Shift + +", "Ctrl + -", "Alt + +", "Shift + Spacebar"], ans: 0 },
+                { q: "निवडलेला रो किंवा कॉलम त्वरित डिलीट करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key deletes a selected row or column in Excel?", options: ["Ctrl + - (Minus)", "Ctrl + +", "Delete", "Backspace"], ans: 0 },
+                { q: "अटीनुसार (उदा. ३५ पेक्षा कमी गुण असल्यास लाल रंग दाखवणे) सेल्सना रंग देण्यासाठी कोणते फीचर वापरतात? / Which feature automatically formats cells based on specific rules or conditions (e.g., highlighting marks below 35 in red)?", options: ["कंडिशनल फॉर्मॅटिंग / Conditional Formatting", "सेल स्टाईल्स / Cell Styles", "फॉर्मॅट ॲज टेबल / Format as Table", "डेटा बार / Data Bar"], ans: 0 },
+                { q: "एकाच कॉलममधील पुनरावृत्ती झालेली (Duplicate) नावे काढून टाकण्यासाठी Data टॅबमधील कोणता पर्याय वापरतात? / Which tool in the Data tab deletes duplicate rows from a dataset?", options: ["रिमूव्ह डुप्लिकेट्स / Remove Duplicates", "सॉर्ट / Sort", "फिल्टर / Filter", "टेक्स्ट टू कॉलम्स / Text to Columns"], ans: 0 }
+            ],
+               "Set 5: Cell Referencing & Math/Statistical Functions (41-50)": [
+                { q: "फॉर्म्युला कॉपी करताना सेलचा पत्ता स्थिर (Fixed) ठेवण्यासाठी कोणते चिन्ह वापरतात? / Which symbol is used to create an Absolute Cell Reference (e.g., $A$1) so it doesn't change when copied?", options: ["$ (डॉलर चिन्ह / Dollar sign)", "% (टक्केवारी चिन्ह / Percent sign)", "& (अँपरसँड / Ampersand)", "# (हॅश चिन्ह / Hash sign)"], ans: 0 },
+                { q: "सेल रेफरन्सला सापेक्ष (Relative) मधून स्थिर (Absolute - $A$1) मध्ये बदलण्यासाठी कोणती फंक्शन की वापरतात? / Which function key toggles between relative, absolute, and mixed cell references?", options: ["F4", "F2", "F7", "F9"], ans: 0 },
+                { q: "निवडलेल्या संख्यांची बेरीज करण्यासाठी त्वरित कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts the AutoSum (=SUM()) formula?", options: ["Alt + =", "Ctrl + =", "Shift + =", "Alt + S"], ans: 0 },
+                { q: "दिलेल्या रेंजमधील सर्वात मोठी संख्या शोधण्यासाठी कोणता फंक्शन वापरतात? / Which function finds the largest value in a selected range of cells?", options: ["=MAX()", "=MIN()", "=LARGE()", "=HIGH()"], ans: 0 },
+                { q: "दिलेल्या रेंजमधील सर्वात लहान संख्या शोधण्यासाठी कोणता फंक्शन वापरतात? / Which function finds the smallest value in a selected range of cells?", options: ["=MIN()", "=MAX()", "=SMALL()", "=LOW()"], ans: 0 },
+                { q: "निवडलेल्या संख्यांची सरासरी (Average) काढण्यासाठी कोणता फंक्शन वापरतात? / Which function calculates the arithmetic mean of numbers in a range?", options: ["=AVERAGE()", "=AVG()", "=MEAN()", "=MEDIAN()"], ans: 0 },
+                { q: "दिलेल्या रेंजमध्ये फक्त संख्या (Numbers) असलेले किती सेल्स आहेत हे मोजण्यासाठी कोणता फंक्शन वापरतात? / Which function counts only the cells that contain numeric values?", options: ["=COUNT()", "=COUNTA()", "=COUNTBLANK()", "=SUM()"], ans: 0 },
+                { q: "दिलेल्या रेंजमधील पूर्णपणे रिकामे (Empty) सेल्स मोजण्यासाठी कोणता फंक्शन वापरतात? / Which function counts the number of empty cells in a specified range?", options: ["=COUNTBLANK()", "=COUNT()", "=COUNTA()", "=COUNTIF()"], ans: 0 },
+                { q: "ठराविक अट पूर्ण करणाऱ्या सेल्सची संख्या मोजण्यासाठी कोणता फंक्शन वापरतात? / Which function counts cells that meet a specific condition or criteria?", options: ["=COUNTIF()", "=COUNT()", "=SUMIF()", "=IF()"], ans: 0 },
+                { q: "एका वर्कशीटमधील सेल दुसऱ्या वर्कशीटशी जोडताना शीटच्या नावानंतर कोणते चिन्ह वापरतात? / Which symbol separates the worksheet name from the cell address when linking sheets (e.g., Sheet2!A1)?", options: ["! (उद्गारवाचक चिन्ह / Exclamation mark)", ": (कोलन / Colon)", "; (सेमीकोलन / Semicolon)", "/ (स्लॅश / Slash)"], ans: 0 }
+            ],
+            "Set 6: Logical & Text Functions (51-60)": [
+                { q: "अटीनुसार (Condition) निकाल देण्यासाठी Excel मध्ये कोणता लॉजिकल फंक्शन वापरतात? / Which logical function checks whether a condition is met and returns one value if TRUE and another if FALSE?", options: ["=IF()", "=AND()", "=OR()", "=NOT()"], ans: 0 },
+                { q: "दिलेल्या शब्दातील एकूण अक्षरांची संख्या (लांबी) मोजण्यासाठी कोणता फंक्शन वापरतात? / Which text function returns the total number of characters in a text string?", options: ["=LEN()", "=LENGTH()", "=COUNT()", "=SIZE()"], ans: 0 },
+                { q: "मजकुराच्या डाव्या बाजूकडून ठराविक अक्षरे काढून घेण्यासाठी कोणता फंक्शन वापरतात? / Which function extracts a specified number of characters from the start (left side) of a text string?", options: ["=LEFT()", "=RIGHT()", "=MID()", "=FIND()"], ans: 0 },
+                { q: "मजकुराच्या उजव्या बाजूकडून ठराविक अक्षरे काढून घेण्यासाठी कोणता फंक्शन वापरतात? / Which function extracts a specified number of characters from the end (right side) of a text string?", options: ["=RIGHT()", "=LEFT()", "=MID()", "=END()"], ans: 0 },
+                { q: "मजकुराच्या मधोमधून ठराविक ठिकाणापासून अक्षरे काढून घेण्यासाठी कोणता फंक्शन वापरतात? / Which function extracts characters from the middle of a text string given a starting position and length?", options: ["=MID()", "=CENTER()", "=LEFT()", "=TRIM()"], ans: 0 },
+                { q: "सर्व लहान अक्षरांचे मोठ्या अक्षरांमध्ये (CAPITAL LETTERS) रूपांतर करण्यासाठी कोणता फंक्शन वापरतात? / Which function converts all lowercase letters in a text string to UPPERCASE?", options: ["=UPPER()", "=LOWER()", "=PROPER()", "=CAPS()"], ans: 0 },
+                { q: "सर्व मोठ्या अक्षरांचे लहान अक्षरांमध्ये (small letters) रूपांतर करण्यासाठी कोणता फंक्शन वापरतात? / Which function converts all uppercase letters in a text string to lowercase?", options: ["=LOWER()", "=UPPER()", "=SMALL()", "=MIN()"], ans: 0 },
+                { q: "दोन किंवा अधिक वेगवेगळ्या सेल्सधील मजकूर एकत्र जोडण्यासाठी कोणते फंक्शन वापरतात? / Which functions join text from multiple cells into one single string?", options: ["=CONCAT() किंवा =TEXTJOIN() / =CONCAT() or =TEXTJOIN()", "=MERGE()", "=ADD()", "=SUM()"], ans: 0 },
+                { q: "शब्दांमधील अनावश्यक जादा रिकाम्या जागा (Extra Spaces) काढून टाकण्यासाठी कोणता फंक्शन वापरतात? / Which function removes extra spaces from text except single spaces between words?", options: ["=TRIM()", "=CLEAN()", "=CUT()", "=CLEAR()"], ans: 0 },
+                { q: "प्रत्येक शब्दाचे पहिले अक्षर कॅपिटल (Title Case) करण्यासाठी कोणता फंक्शन वापरतात? / Which function capitalizes the first letter of each word in a text string?", options: ["=PROPER()", "=UPPER()", "=LOWER()", "=TITLE()"], ans: 0 }
+            ],
+              "Set 7: Sorting, Filtering, Data Validation & What-If Analysis (61-70)": [
+                { q: "तक्त्यातील डेटा चढत्या (A to Z) किंवा उतरत्या (Z to A) क्रमाने लावण्याच्या क्रियेला काय म्हणतात? / Arranging data in ascending (A-Z) or descending (Z-A) order is called?", options: ["सॉर्टिंग / Sorting", "फिल्टरिंग / Filtering", "मर्जिंग / Merging", "ग्रुपिंग / Grouping"], ans: 0 },
+                { q: "मोठ्या तक्त्यातून फक्त ठराविक अटी पूर्ण करणारा डेटा पाहण्यासाठी व बाकीचा तात्पुरता लपवण्यासाठी कोणता पर्याय वापरतात? / Which feature temporarily hides rows that do not meet specific criteria so you can focus on desired data?", options: ["फिल्टर / Filter (Ctrl + Shift + L)", "सॉर्ट / Sort", "हाईड / Hide", "फ्रीझ / Freeze"], ans: 0 },
+                { q: "सेलमध्ये ठराविक मर्यादेतीलच माहिती भरली जावी (उदा. वय १८ ते ६० दरम्यानच किंवा ड्रॉप-डाऊन यादी) यासाठी कोणते फीचर वापरतात? / Which feature restricts the type of data or values that users can enter into a cell (e.g., dropdown list)?", options: ["डेटा व्हॅलिडेशन / Data Validation", "कंडिशनल फॉर्मॅटिंग / Conditional Formatting", "प्रोटेक्ट शीट / Protect Sheet", "गोल सीक / Goal Seek"], ans: 0 },
+                { q: "अपेक्षित उत्तर मिळवण्यासाठी इनपुट सेलमध्ये कोणती किंमत असावी हे शोधण्यासाठी Data टॅबमधील कोणते टूल वापरतात? / Which What-If Analysis tool finds the right input value needed to achieve a desired formula result?", options: ["गोल सीक / Goal Seek", "सिनेरियो मॅनेजर / Scenario Manager", "डेटा टेबल / Data Table", "सॉल्व्हर / Solver"], ans: 0 },
+                { q: "एकाच कॉलममधील नावे आणि आडनावे दोन वेगवेगळ्या कॉलम्समध्ये विभागण्यासाठी Data टॅबमधील कोणता पर्याय वापरतात? / Which tool splits text from one column into multiple columns based on a delimiter like space or comma?", options: ["टेक्स्ट टू कॉलम्स / Text to Columns", "मर्ज सेल्स / Merge Cells", "फ्लॅश फिल / Flash Fill", "कॉनकॅट / Concat"], ans: 0 },
+                { q: "वेगवेगळ्या परिस्थितींचा (उदा. कमी खर्च आणि जास्त खर्च) निकाल तपासण्यासाठी कोणते टूल वापरतात? / Which tool lets you save and switch between different sets of input values for forecasting?", options: ["सिनेरियो मॅनेजर / Scenario Manager", "गोल सीक / Goal Seek", "फिल्टर / Filter", "सबटोटल / Subtotal"], ans: 0 },
+                { q: "Sorting, Filtering आणि Data Validation हे सर्व पर्याय Excel मधील कोणत्या टॅबमध्ये असतात? / Under which tab are Sort, Filter, and Data Validation located?", options: ["डेटा टॅब / Data Tab", "होम टॅब / Home Tab", "इन्सर्ट टॅब / Insert Tab", "फॉर्म्युला टॅब / Formula Tab"], ans: 0 },
+                { q: "फॉर्म्युलामध्ये चुकीचा मजकूर किंवा नावाचे स्पेलिंग चुकल्यास कोणता एरर (Error) दिसतो? / Which error appears in Excel when a formula contains unrecognized text or misspelled function name?", options: ["#NAME?", "#DIV/0!", "#VALUE!", "#REF!"], ans: 0 },
+                { q: "कोणत्याही संख्येला शून्याने (0) भागण्याचा प्रयत्न केल्यास Excel मध्ये कोणता एरर दिसतो? / Which error occurs when a number is divided by zero (0) in Excel?", options: ["#DIV/0!", "#NAME?", "#N/A", "#NUM!"], ans: 0 },
+                { q: "कॉलमची रुंदी आतील संख्येपेक्षा खूपच लहान पडल्यास सेलमध्ये कोणते चिन्ह दिसते? / Which symbol appears in a cell when a column is too narrow to display the full number?", options: ["#####", "#REF!", "#VALUE!", "#NULL!"], ans: 0 }
+            ],
+            "Set 8: Creating & Modifying Charts (71-80)": [
+                { q: "संख्येच्या स्वरूपातील डेटा आलेखाच्या (Graph) रूपात आकर्षक दाखवण्यासाठी काय वापरतात? / What is used to visually represent numeric data as bars, lines, or slices in Excel?", options: ["चार्ट / Chart", "पिव्होट टेबल / Pivot Table", "मॅक्रो / Macro", "स्लायसर / Slicer"], ans: 0 },
+                { q: "निवडलेल्या डेटावरून नवीन चार्ट शीट (Chart Sheet) त्वरित तयार करण्यासाठी कोणती फंक्शन की वापरतात? / Which function key immediately creates a chart from selected data on a separate chart sheet?", options: ["F11", "F5", "F7", "F2"], ans: 0 },
+                { q: "पूर्ण वर्तुळाच्या तुकड्यांमधून टक्केवारी किंवा वाटा दाखवण्यासाठी कोणता चार्ट सर्वात उपयुक्त असतो? / Which chart type displays parts of a whole as slices of a circle?", options: ["पाय चार्ट / Pie Chart", "लाईन चार्ट / Line Chart", "स्कॅटर चार्ट / Scatter Chart", "स्टॉक चार्ट / Stock Chart"], ans: 0 },
+                { q: "काळानुसार होणारे बदल किंवा कल (Trends over time) दाखवण्यासाठी कोणता चार्ट सर्वोत्तम असतो? / Which chart type is best suited for showing trends and changes over a period of time?", options: ["लाईन चार्ट / Line Chart", "पाय चार्ट / Pie Chart", "डोनट चार्ट / Doughnut Chart", "रडार चार्ट / Radar Chart"], ans: 0 },
+                { q: "चार्टमधील वेगवेगळे रंग किंवा चिन्हे कशाचे प्रतिनिधित्व करतात हे दाखवणाऱ्या बॉक्सला काय म्हणतात? / What is the box that identifies the colors or patterns assigned to data series in a chart called?", options: ["लेजंड / Legend", "प्लॉट एरिया / Plot Area", "ग्रिडलाईन्स / Gridlines", "डेटा लेबल / Data Label"], ans: 0 },
+                { q: "चार्टमधील X-अक्ष आणि Y-अक्ष यांचा डेटा एकमेकांमध्ये बदलण्यासाठी Chart Design टॅबमधील कोणते बटण वापरतात? / Which button swaps the data over the X-axis and Y-axis in a chart?", options: ["स्विच रो/कॉलम / Switch Row/Column", "सिलेक्ट डेटा / Select Data", "चेंज चार्ट टाईप / Change Chart Type", "मूव्ह चार्ट / Move Chart"], ans: 0 },
+                { q: "चार्टमधील डेटाचा भविष्यातील कल किंवा दिशा दाखवण्यासाठी कोणता घटक जोडतात? / Which chart element shows the general direction or future pattern of data?", options: ["ट्रेंडलाईन / Trendline", "एरर बार्स / Error Bars", "डेटा टेबल / Data Table", "चार्ट टायटल / Chart Title"], ans: 0 },
+                { q: "एकाच सेलमध्ये लहान आकाराचा मिनी-चार्ट तयार करण्यासाठी Insert टॅबमधील कोणते टूल वापरतात? / Which tool inserts a tiny chart inside a single worksheet cell to show trends?", options: ["स्पार्कलाईन्स / Sparklines", "हिस्टोग्राम / Histogram", "वॉटरफॉल / Waterfall", "सनबर्स्ट / Sunburst"], ans: 0 },
+                { q: "दृष्टीहीन वापरकर्त्यांना स्क्रीन रीडरद्वारे चार्टची माहिती समजावी म्हणून चार्टला काय जोडतात? / What is added to charts so screen readers can describe them for accessibility?", options: ["अल्टरनेटिव्ह टेक्स्ट / Alt Text", "फुटर / Footer", "हायपरलिंक / Hyperlink", "वॉटरमार्क / Watermark"], ans: 0 },
+                { q: "चार्ट तयार करण्यासाठी Excel मधील कोणत्या टॅबमध्ये जातात? / Under which tab are Chart options located in MS Excel?", options: ["इन्सर्ट टॅब / Insert Tab", "डेटा टॅब / Data Tab", "रिव्ह्यू टॅब / Review Tab", "व्ह्यू टॅब / View Tab"], ans: 0 }
+            ],
+             "Set 9: Pivot Tables & Data Analysis (81-90)": [
+                { q: "मोठ्या आणि गुंतागुंतीच्या डेटाचा सारांश (Summary) काढण्यासाठी व त्याचे विश्लेषण करण्यासाठी कोणते शक्तिशाली टूल वापरतात? / Which powerful Excel tool summarizes, groups, and analyzes large datasets interactively?", options: ["पिव्होट टेबल / Pivot Table", "गोल सीक / Goal Seek", "फॉर्म्युला बार / Formula Bar", "नेम मॅनेजर / Name Manager"], ans: 0 },
+                { q: "Pivot Table तयार करण्यासाठी Excel मधील कोणत्या टॅबमध्ये जातात? / Under which tab is the PivotTable option located?", options: ["इन्सर्ट टॅब > पिव्होट टेबल / Insert Tab > PivotTable", "डेटा टॅब / Data Tab", "फॉर्म्युला टॅब / Formula Tab", "व्ह्यू टॅब / View Tab"], ans: 0 },
+                { q: "Pivot Table Fields पॅनेलमध्ये कोणते चार मुख्य विभाग (Areas) असतात? / What are the four main areas in the PivotTable Fields pane?", options: ["Filters, Columns, Rows आणि Values", "Top, Bottom, Left आणि Right", "Name, Date, Time आणि Number", "Chart, Table, Text आणि Image"], ans: 0 },
+                { q: "Pivot Table मधील संख्यांची बेरीज, सरासरी किंवा टक्केवारी मोजण्यासाठी कोणता विभाग वापरतात? / Which area in PivotTable Fields calculates Sum, Count, Average, or % of Row/Column?", options: ["व्हॅल्यूज / Values", "फिल्टर्स / Filters", "रोज / Rows", "कॉलम्स / Columns"], ans: 0 },
+                { q: "Pivot Table मधील डेटा बटणांच्या मदतीने सहजपणे फिल्टर करण्यासाठी कोणते व्हिज्युअल टूल वापरतात? / Which visual button-based tool filters PivotTable data interactively?", options: ["स्लायसर / Slicer", "स्पार्कलाईन / Sparkline", "मॅक्रो / Macro", "कमेंट / Comment"], ans: 0 },
+                { q: "Pivot Table मधील तारखा (महिने, तिमाही, वर्षे) सहजपणे फिल्टर करण्यासाठी कोणते खास टूल वापरतात? / Which specialized filter control lets you filter PivotTable data by dates (months, quarters, years)?", options: ["टाईमलाईन / Timeline (Insert Timeline)", "स्लायसर / Slicer", "डेटा बार / Data Bar", "आयकॉन सेट / Icon Set"], ans: 0 },
+                { q: "मूळ डेटामध्ये बदल केल्यानंतर Pivot Table मधील आकडे अद्ययावत करण्यासाठी कोणता पर्याय वापरतात? / Which option updates a PivotTable after changes are made to the source data?", options: ["रिफ्रेश / Refresh (Alt + F5)", "रीसेट / Reset", "रिस्टार्ट / Restart", "रिलोड / Reload"], ans: 0 },
+                { q: "Pivot Table मधील डेटाचा आलेख (Graph) तयार करण्यासाठी कोणते टूल वापरतात? / Which tool creates a dynamic chart linked directly to a PivotTable?", options: ["पिव्होट चार्ट / PivotChart", "पाय चार्ट / Pie Chart", "स्कॅटर चार्ट / Scatter Chart", "रडार चार्ट / Radar Chart"], ans: 0 },
+                { q: "Pivot Table मधील तारखांचे महिने किंवा वर्षांमध्ये गट पाडण्यासाठी कोणत्या पर्यायाचा वापर करतात? / Which option groups dates into months, quarters, or years in a PivotTable?", options: ["ग्रुप / Group (Group Selection)", "मर्ज / Merge", "सॉर्ट / Sort", "स्प्लिट / Split"], ans: 0 },
+                { q: "Pivot Table मधील संख्यांचे '% of Grand Total' किंवा '% of Column Total' मध्ये रूपांतर करण्यासाठी कोणत्या पर्यायात जातात? / Which setting displays PivotTable values as a percentage of row or column total?", options: ["व्हॅल्यू फिल्ड सेटिंग्ज > शो व्हॅल्यूज ॲज / Value Field Settings > Show Values As", "नंबर फॉरमॅट / Number Format", "कंडिशनल फॉर्मॅटिंग / Conditional Formatting", "सेल स्टाईल्स / Cell Styles"], ans: 0 }
+            ],
+            "Set 10: Advanced Formulas & Shortcuts Revision (91-100)": [
+                { q: "एका मोठ्या टेबलमधून उभ्या (Vertical) रकान्यांतून माहिती शोधण्यासाठी कोणता लोकप्रिय फंक्शन वापरतात? / Which popular lookup function searches for a value in the first column of a table and returns a value in the same row?", options: ["=VLOOKUP()", "=HLOOKUP()", "=SEARCH()", "=FIND()"], ans: 0 },
+                { q: "आडव्या (Horizontal) ओळींमधून माहिती शोधण्यासाठी कोणता फंक्शन वापरतात? / Which lookup function searches for a value in the top row of a table?", options: ["=HLOOKUP()", "=VLOOKUP()", "=LOOKUP()", "=INDEX()"], ans: 0 },
+                { q: "फक्त ठराविक अट पूर्ण करणाऱ्या संख्यांची बेरीज करण्यासाठी कोणता फंक्शन वापरतात? / Which function adds all numbers in a range that meet a single given criterion?", options: ["=SUMIF()", "=SUM()", "=COUNTIF()", "=AVERAGEIF()"], ans: 0 },
+                { q: "कॉम्प्युटरची आजची तारीख (Current Date) सेलमध्ये दाखवण्यासाठी कोणता फंक्शन वापरतात? / Which function returns the current system date in a cell?", options: ["=TODAY()", "=NOW()", "=DATE()", "=DAY()"], ans: 0 },
+                { q: "आजची तारीख आणि सध्याची अचूक वेळ (Date & Time) दोन्ही एकत्र दाखवण्यासाठी कोणता फंक्शन वापरतात? / Which function returns both the current date and time?", options: ["=NOW()", "=TODAY()", "=TIME()", "=CLOCK()"], ans: 0 },
+                { q: "पूर्ण वर्कशीट एकाच वेळी निवडण्यासाठी (Select All) कोणती शॉर्टकट की वापरतात? / Which shortcut key selects the entire worksheet in Excel?", options: ["Ctrl + A", "Ctrl + S", "Ctrl + W", "Alt + A"], ans: 0 },
+                { q: "निवडलेला पूर्ण रो (Row) हायलाईट करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key selects the entire row of the active cell?", options: ["Shift + Spacebar", "Ctrl + Spacebar", "Alt + Spacebar", "Tab + Spacebar"], ans: 0 },
+                { q: "निवडलेला पूर्ण कॉलम (Column) हायलाईट करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key selects the entire column of the active cell?", options: ["Ctrl + Spacebar", "Shift + Spacebar", "Alt + Spacebar", "Ctrl + Enter"], ans: 0 },
+                { q: "रिकामे नसलेले (संख्या आणि मजकूर दोन्ही असलेले) सर्व सेल्स मोजण्यासाठी कोणता फंक्शन वापरतात? / Which function counts all non-empty cells (both numbers and text)?", options: ["=COUNTA()", "=COUNT()", "=COUNTBLANK()", "=SUM()"], ans: 0 },
+                { q: "दशांश चिन्हानंतरच्या अंकांना पूर्णांकात (Round off) रूपांतरित करण्यासाठी कोणता फंक्शन वापरतात? / Which function rounds a number to a specified number of digits?", options: ["=ROUND()", "=INT()", "=ABS()", "=MOD()"], ans: 0 }
+            ],
+          };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch4Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch4Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                                                      

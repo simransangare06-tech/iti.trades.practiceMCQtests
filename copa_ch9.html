@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 9 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COPA - Chapter 9</h1>
+        <p>JavaScript & Dynamic Web Pages</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const ch9Sets = {
+            "Set 1: Introduction to JavaScript & Web Servers (1-10)": [
+                { q: "जावास्क्रिप्ट (JavaScript) ही कोणत्या प्रकारची भाषा आहे? / What type of programming language is JavaScript primarily known as?", options: ["क्लायंट-साईड स्क्रिप्टिंग भाषा / Client-Side Scripting Language", "असेंब्ली भाषा / Assembly Language", "मशीन भाषा / Machine Language", "डेटाबेस क्वेरी भाषा / Database Query Language"], ans: 0 },
+                { q: "जावास्क्रिप्टचा शोध १९९५ मध्ये कोणी लावला? / Who invented JavaScript in 1995?", options: ["ब्रेंडन आयक / Brendan Eich", "टिम बर्नर्स-ली / Tim Berners-Lee", "डेनिस रिची / Dennis Ritchie", "जेम्स गॉसलिंग / James Gosling"], ans: 0 },
+                { q: "HTML वेबपेजमध्ये जावास्क्रिप्ट कोड लिहिण्यासाठी कोणता टॅग वापरतात? / Which HTML tag is used to embed JavaScript code inside an HTML page?", options: ["<script>", "<javascript>", "<js>", "<code>"], ans: 0 },
+                { q: "स्वतंत्र बाह्य जावास्क्रिप्ट फाईल HTML पेजशी जोडण्यासाठी script टॅगमध्ये कोणता ॲट्रिब्यूट वापरतात? / Which attribute is used in the script tag to link an external .js file?", options: ["src", "href", "link", "rel"], ans: 0 },
+                { q: "बाह्य जावास्क्रिप्ट फाईल सेव्ह करताना कोणते फाईल एक्स्टेंशन वापरले जाते? / Which file extension is used to save an external JavaScript file?", options: [".js", ".java", ".css", ".html"], ans: 0 },
+                { q: "मोबाईल-फर्स्ट आणि रिस्पॉन्सिव्ह वेबपेजेस झटपट तयार करण्यासाठी वापरले जाणारे प्रसिद्ध फ्रंट-एंड फ्रेमवर्क कोणते? / Which popular open-source CSS/JS framework is used to design responsive webpages?", options: ["बूटस्ट्रॅप / Bootstrap", "ओरॅकल / Oracle", "टॅली / Tally", "लिनक्स / Linux"], ans: 0 },
+                { q: "ब्राउझरच्या वेबपेजवर जावास्क्रिप्टद्वारे थेट मजकूर किंवा HTML आउटपुट दाखवण्यासाठी कोणती कमांड वापरतात? / Which JavaScript method writes HTML expressions or text directly into a webpage?", options: ["document.write()", "print.screen()", "window.show()", "text.display()"], ans: 0 },
+                { q: "डेव्हलपरला कोडमधील त्रुटी तपासण्यासाठी ब्राउझरच्या Console मध्ये संदेश प्रिंट करण्यास कोणते फंक्शन वापरतात? / Which JavaScript method outputs debugging data to the browser console?", options: ["console.log()", "alert.log()", "document.debug()", "screen.print()"], ans: 0 },
+                { q: "वापरकर्त्याच्या वेब ब्राउझरकडून आलेल्या HTTP विनंत्या स्वीकारून वेबपेजेस पुरवणाऱ्या सॉफ्टवेअरला काय म्हणतात? / What is software (like Apache, Nginx, IIS) that serves web pages over HTTP called?", options: ["वेब सर्व्हर / Web Server", "वेब क्रॉलर / Web Crawler", "अँटीव्हायरस / Antivirus", "कंपायलर / Compiler"], ans: 0 },
+                { q: "प्रोग्रामिंग भाषा आणि स्क्रिप्टिंग भाषा यांतील मुख्य फरक कोणता? / What is the key difference between compiled languages and scripting languages like JavaScript?", options: ["स्क्रिप्टिंग भाषा थेट रन-टाईमवर इंटरप्रिट केल्या जातात / Scripting languages are interpreted directly at runtime", "स्क्रिप्टिंग भाषेत व्हेरिएबल्स नसतात / Scripting languages have no variables", "स्क्रिप्टिंग भाषा फक्त ऑफलाईन चालतात / Scripting languages only work offline", "स्क्रिप्टिंग भाषा हार्डवेअर तयार करतात / Scripting languages build hardware"], ans: 0 }
+            ],
+                "Set 2: Data Types, Variables, Constants & Type Conversion (11-20)": [
+                { q: "जावास्क्रिप्टमध्ये व्हेरिएबल (Variable) जाहीर करण्यासाठी कोणते तीन कीवर्ड वापरले जातात? / Which three keywords are used to declare variables in JavaScript?", options: ["var, let, आणि const", "int, float, आणि char", "dim, set, आणि val", "def, num, आणि str"], ans: 0 },
+                { q: "ज्याची किंमत संपूर्ण प्रोग्राममध्ये कधीही बदलता येत नाही असा स्थिर घटक (Constant) जाहीर करण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword declares a block-scoped constant whose value cannot be reassigned?", options: ["const", "var", "let", "static"], ans: 0 },
+                { q: "जावास्क्रिप्टमध्ये एखाद्या व्हेरिएबलचा डेटा टाईप तपासण्यासाठी कोणता ऑपरेटर वापरतात? / Which JavaScript operator returns the data type of a variable or expression?", options: ["typeof", "datatype", "instanceof", "checktype"], ans: 0 },
+                { q: "जर जावास्क्रिप्टमध्ये एखादा व्हेरिएबल जाहीर केला पण त्याला कोणतीही किंमत दिली नाही (let x;), तर त्याची किंमत काय असते? / What is the value and data type of a declared variable that has not been assigned a value?", options: ["undefined", "null", "0", "NaN"], ans: 0 },
+                { q: "जावास्क्रिप्टमध्ये true किंवा false या दोनच तार्किक किमती साठवणारा डेटा टाईप कोणता? / Which JavaScript data type represents logical entities having only two values: true or false?", options: ["बुलियन / Boolean", "स्ट्रिंग / String", "नंबर / Number", "ऑब्जेक्ट / Object"], ans: 0 },
+                { q: "मजकूर स्वरूपातील संख्येचे (उदा. '45') पूर्णांकात (Integer) रूपांतर करण्यासाठी कोणते बिल्ट-इन फंक्शन वापरतात? / Which built-in JavaScript function parses a string and returns an integer?", options: ["parseInt()", "toString()", "toFixed()", "charAt()"], ans: 0 },
+                { q: "दशांश अपूर्णांक असलेल्या स्ट्रिंगचे (उदा. '12.75') फ्लोटिंग-पॉइंट संख्येत रूपांतर करण्यासाठी कोणते फंक्शन वापरतात? / Which built-in function converts a string into a floating-point decimal number?", options: ["parseFloat()", "parseInt()", "isNaN()", "Math.floor()"], ans: 0 },
+                { q: "एखादी किंमत अवैध संख्या (Not-a-Number) आहे का हे तपासण्यासाठी कोणते फंक्शन वापरतात? / Which JavaScript function determines whether a value is an illegal number (Not-a-Number)?", options: ["isNaN()", "isNull()", "isNumber()", "isFinite()"], ans: 0 },
+                { q: "जावास्क्रिप्टमध्ये सिंगल-लाईन कमेंट (Single-line Comment) लिहिण्यासाठी कोणती चिन्हे वापरतात? / Which symbols are used to write a single-line comment in JavaScript?", options: ["//", "<!--", "#", "**"], ans: 0 },
+                { q: "जावास्क्रिप्ट व्हेरिएबलचे नाव देण्याबाबत खालीलपैकी कोणता नियम बरोबर आहे? / Which rule is valid for naming variables in JavaScript?", options: ["नाव अक्षर, $ किंवा _ ने सुरू होऊ शकते पण अंकाने सुरू होऊ शकत नाही / Names can start with a letter, $, or _, but never with a digit", "नावात रिकामी जागा (Space) चालते / Spaces are allowed in variable names", "राखीव कीवर्ड्स (उदा. for, if) व्हेरिएबलचे नाव म्हणून वापरता येतात / Reserved keywords can be used as variable names", "जावास्क्रिप्ट Case-insensitive आहे / JavaScript is case-insensitive"], ans: 0 }
+            ],
+                        "Set 3: Operators, Operator Precedence & Control Statements (21-30)": [
+                { q: "जावास्क्रिप्टमध्ये दोन किमती आणि त्यांचा डेटा टाईप दोन्ही समान आहेत का हे तपासण्यासाठी कोणता ऑपरेटर वापरतात? / Which strict equality operator checks whether both value and data type are equal?", options: ["===", "==", "=", "!="], ans: 0 },
+                { q: "भागाकार केल्यानंतर उरलेली बाकी (Remainder) मिळवण्यासाठी कोणता अंकगणितीय ऑपरेटर वापरतात? / Which arithmetic operator returns the division remainder (Modulus) in JavaScript?", options: ["%", "/", "*", "**"], ans: 0 },
+                { q: "व्हेरिएबलची किंमत १ ने वाढवण्यासाठी (Increment) कोणता ऑपरेटर वापरतात? / Which unary operator increments a numeric variable's value by 1?", options: ["++", "--", "+=", "**"], ans: 0 },
+                { q: "दोन्ही अटी सत्य असल्यास true परिणाम देणारा तार्किक ऑपरेटर (Logical AND) कोणता? / Which logical operator returns true only if both operands are true?", options: ["&&", "||", "!", "&"], ans: 0 },
+                { q: "10 + 5 * 2 या जावास्क्रिप्ट समीकरणाचे उत्तर Operator Precedence नियमानुसार काय येईल? / What will be the output of 10 + 5 * 2 according to JavaScript operator precedence?", options: ["20 (आधी गुणाकार 5 * 2 = 10, नंतर बेरीज 10 + 10)", "30", "25", "15"], ans: 0 },
+                { q: "जावास्क्रिप्टमध्ये निर्णय घेण्यासाठी (Conditional Branching) कोणते स्टेटमेंट वापरले जाते? / Which conditional statement executes a block of code if a specified condition is true?", options: ["if ... else", "for", "while", "return"], ans: 0 },
+                { q: "एकाच व्हेरिएबलच्या अनेक संभाव्य किमती तपासण्यासाठी if...else if ऐवजी कोणते निवडक स्टेटमेंट वापरतात? / Which control statement selects one of many code blocks to be executed based on matching cases?", options: ["switch", "loop", "repeat", "select"], ans: 0 },
+                { q: "जोपर्यंत अट सत्य आहे तोपर्यंत कोडचा भाग पुन्हा पुन्हा चालवण्यासाठी कोणता लूप वापरतात जो आधी अट तपासतो? / Which loop checks the condition before executing the code block repeatedly?", options: ["while लूप / while loop", "do...while लूप / do...while loop", "switch केस / switch case", "break स्टेटमेंट / break statement"], ans: 0 },
+                { q: "अट असत्य असली तरीही कोडचा भाग किमान एकदा तरी चालवणारा लूप कोणता? / Which loop executes the code block at least once before checking the condition?", options: ["do...while लूप / do...while loop", "while लूप / while loop", "for लूप / for loop", "for...in लूप / for...in loop"], ans: 0 },
+                { q: "लूप किंवा switch स्टेटमेंटमधून तात्काळ बाहेर पडण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword immediately exits a loop or switch statement?", options: ["break", "continue", "stop", "exit"], ans: 0 }
+            ],
+                        "Set 4: Arrays, String, Math & Date Objects (31-40)": [
+                { q: "एकाच व्हेरिएबलमध्ये अनेक किमती अनुक्रमे साठवण्यासाठी जावास्क्रिप्टमध्ये कोणता डेटा स्ट्रक्चर वापरतात? / Which special variable in JavaScript can hold more than one value at a time in an ordered list?", options: ["ॲरे / Array (let fruits = ['Apple', 'Mango'];)", "बुलियन / Boolean", "कॉन्स्टंट / Constant", "ऑपरेटर / Operator"], ans: 0 },
+                { q: "जावास्क्रिप्ट ॲरेमधील पहिल्या घटकाचा इंडेक्स क्रमांक (Index Number) नेहमी किती असतो? / What is the index number of the first element in a JavaScript array?", options: ["0", "1", "-1", "null"], ans: 0 },
+                { q: "ॲरेच्या शेवटी नवीन घटक जोडण्यासाठी आणि शेवटचा घटक काढून टाकण्यासाठी अनुक्रमे कोणत्या मेथड्स वापरतात? / Which array methods add an element to the end and remove the last element respectively?", options: ["push() आणि pop()", "shift() आणि unshift()", "add() आणि delete()", "join() आणि split()"], ans: 0 },
+                { q: "ॲरे किंवा स्ट्रिंगमधील एकूण घटकांची किंवा अक्षरांची संख्या मोजण्यासाठी कोणती प्रॉपर्टी वापरतात? / Which property returns the number of elements in an array or characters in a string?", options: [".length", ".size", ".count", ".total"], ans: 0 },
+                { q: "स्ट्रिंगमधील सर्व अक्षरे मोठ्या अक्षरांत (CAPITAL LETTERS) रूपांतरित करण्यासाठी कोणती स्ट्रिंग मेथड वापरतात? / Which JavaScript String method converts a string to uppercase letters?", options: ["toUpperCase()", "toLowerCase()", "charAt()", "trim()"], ans: 0 },
+                { q: "दिलेल्या संख्यांमधील सर्वात मोठी संख्या शोधण्यासाठी Math ऑब्जेक्टची कोणती मेथड वापरतात? / Which JavaScript Math method returns the number with the highest value?", options: ["Math.max()", "Math.min()", "Math.round()", "Math.sqrt()"], ans: 0 },
+                { q: "एखाद्या संख्येचे वर्गमूळ (Square Root) काढण्यासाठी आणि 0 ते 1 दरम्यान यादृच्छिक संख्या (Random Number) मिळवण्यासाठी कोणत्या मेथड्स वापरतात? / Which Math methods return the square root of a number and a random number respectively?", options: ["Math.sqrt() आणि Math.random()", "Math.pow() आणि Math.abs()", "Math.ceil() आणि Math.floor()", "Math.sin() आणि Math.cos()"], ans: 0 },
+                { q: "जावास्क्रिप्टमध्ये सध्याची तारीख आणि वेळ (Current Date & Time) मिळवण्यासाठी कोणता ऑब्जेक्ट तयार करतात? / Which statement creates a new Date object containing the current date and time?", options: ["new Date()", "Date.now()", "getDate()", "current.Date()"], ans: 0 },
+                { q: "Date ऑब्जेक्टमधून पूर्ण ४-अंकी वर्ष (उदा. 2026) मिळवण्यासाठी कोणती मेथड वापरतात? / Which JavaScript Date method returns the four-digit year of a date?", options: ["getFullYear()", "getYear()", "getMonth()", "getDay()"], ans: 0 },
+                { q: "ॲरेमधील सर्व घटकांची चढत्या क्रमाने (Alphabetical / Ascending) मांडणी करण्यासाठी कोणती मेथड वापरतात? / Which JavaScript Array method sorts the elements of an array in place?", options: ["sort()", "reverse()", "slice()", "concat()"], ans: 0 }
+            ],
+                        "Set 5: Functions, Built-in Functions & Pop-Up Boxes (41-50)": [
+                { q: "विशिष्ट कार्य करण्यासाठी एकत्र लिहिलेल्या आणि पुन्हा पुन्हा वापरता येणाऱ्या कोडच्या गटाला काय म्हणतात? / What is a reusable block of code designed to perform a particular task in JavaScript called?", options: ["फंक्शन / Function", "ॲरे / Array", "लूप / Loop", "व्हेरिएबल / Variable"], ans: 0 },
+                { q: "जावास्क्रिप्टमध्ये नवीन फंक्शन तयार करण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword is used to define a function in JavaScript?", options: ["function", "func", "def", "method"], ans: 0 },
+                { q: "फंक्शनमधून उत्तर किंवा परिणाम परत पाठवण्यासाठी व फंक्शनची अंमलबजावणी थांबवण्यासाठी कोणता कीवर्ड वापरतात? / Which statement stops the execution of a function and returns a value from it?", options: ["return", "break", "output", "send"], ans: 0 },
+                { q: "वापरकर्त्याला फक्त चेतावणी किंवा माहितीचा संदेश (फक्त OK बटणासह) दाखवणारा पॉप-अप बॉक्स कोणता? / Which JavaScript pop-up box displays a message with only an OK button?", options: ["alert()", "confirm()", "prompt()", "msgbox()"], ans: 0 },
+                { q: "वापरकर्त्याची संमती घेण्यासाठी (OK आणि Cancel अशा दोन बटणांसह) कोणता पॉप-अप बॉक्स वापरतात? / Which pop-up box displays OK and Cancel buttons and returns true or false?", options: ["confirm()", "alert()", "prompt()", "dialog()"], ans: 0 },
+                { q: "वापरकर्त्याकडून पॉप-अप खिडकीद्वारे इनपुट मजकूर भरून घेण्यासाठी कोणता बॉक्स वापरतात? / Which pop-up box displays a dialog box prompting the visitor for text input?", options: ["prompt()", "alert()", "confirm()", "input()"], ans: 0 },
+                { q: "ठराविक वेळेनंतर (Milliseconds नंतर) एखादे फंक्शन फक्त एकदाच चालवण्यासाठी कोणते बिल्ट-इन फंक्शन वापरतात? / Which built-in timing function executes a function once after a specified number of milliseconds?", options: ["setTimeout()", "setInterval()", "clearTimeout()", "delayTime()"], ans: 0 },
+                { q: "ठराविक वेळेच्या अंतराने एखादे फंक्शन सतत पुन्हा पुन्हा चालवण्यासाठी कोणते बिल्ट-इन फंक्शन वापरतात? / Which built-in timing function repeatedly calls a function at fixed time intervals?", options: ["setInterval()", "setTimeout()", "repeatCall()", "loopTime()"], ans: 0 },
+                { q: "फंक्शनच्या कंसात function add(a, b) मध्ये दिलेल्या a आणि b यांना काय म्हणतात? / What are the names listed in a function definition (like a and b in function add(a, b)) called?", options: ["पॅरामीटर्स / Parameters", "ऑपरेटर्स / Operators", "रिटर्न्स / Returns", "इव्हेंट्स / Events"], ans: 0 },
+                { q: "वापरकर्त्याने HTML बटणावर क्लिक केल्यावर जावास्क्रिप्ट फंक्शन चालवण्यासाठी कोणता इव्हेंट ॲट्रिब्यूट वापरतात? / Which HTML event attribute triggers a JavaScript function when a user clicks an element?", options: ["onclick", "onload", "onmouseover", "onchange"], ans: 0 }
+            ],
+                        "Set 6: Document Object Model (DOM) & Dynamic HTML (51-60)": [
+                { q: "DOM चा पूर्ण विस्तार (Full Form) काय आहे? / What is the full form of DOM in JavaScript?", options: ["Document Object Model", "Data Object Management", "Digital Orientation Model", "Dynamic Output Method"], ans: 0 },
+                { q: "दिलेल्या id वरून HTML घटकाला जावास्क्रिप्टमध्ये निवडण्यासाठी कोणती सर्वात लोकप्रिय DOM मेथड वापरतात? / Which DOM method selects a single HTML element by its unique id attribute?", options: ["document.getElementById()", "document.getElementsByName()", "document.getElementByTag()", "document.findId()"], ans: 0 },
+                { q: "निवडलेल्या HTML घटकाच्या आतील मजकूर किंवा HTML कोड बदलण्यासाठी कोणती DOM प्रॉपर्टी वापरतात? / Which DOM property is used to get or set the HTML content inside an element?", options: ["innerHTML", "outerText", "changeHTML", "setContent"], ans: 0 },
+                { q: "जावास्क्रिप्टद्वारे नवीन HTML घटक (उदा. <p> किंवा <li>) तयार करण्यासाठी कोणती DOM मेथड वापरतात? / Which DOM method creates a new HTML element node?", options: ["document.createElement()", "document.newElement()", "document.addTag()", "document.makeNode()"], ans: 0 },
+                { q: "जावास्क्रिप्टमधून एखाद्या HTML घटकाचा CSS रंग किंवा स्टाईल बदलण्यासाठी कोणती रचना वापरतात? / Which syntax changes the text color of an element using the HTML DOM?", options: ["element.style.color = 'red';", "element.css.color = 'red';", "element.color.style = 'red';", "element.design = 'red';"], ans: 0 },
+                { q: "एकाच नावाच्या class असलेले सर्व HTML घटक निवडण्यासाठी कोणती DOM मेथड वापरतात? / Which DOM method returns a collection of all elements with a specified class name?", options: ["document.getElementsByClassName()", "document.getElementById()", "document.getClass()", "document.selectClass()"], ans: 0 },
+                { q: "HTML घटकावर क्लिक, माऊस होव्हर किंवा कीबोर्ड प्रेस यांसारखा इव्हेंट जोडण्यासाठी आधुनिक जावास्क्रिप्टमध्ये कोणती मेथड वापरतात? / Which modern DOM method attaches an event handler to an element without overwriting existing handlers?", options: ["addEventListener()", "attachAction()", "setEvent()", "onClickEvent()"], ans: 0 },
+                { q: "संपूर्ण वेबपेज ब्राउझरमध्ये पूर्णपणे लोड झाल्यावर जावास्क्रिप्ट कोड चालवण्यासाठी कोणता इव्हेंट वापरतात? / Which event occurs when the browser has finished loading the entire webpage?", options: ["onload", "onunload", "onsubmit", "onfocus"], ans: 0 },
+                { q: "HTML DOM वृक्षामध्ये (Tree Structure) सर्वात वरचा मुख्य पालक ऑब्जेक्ट कोणता असतो? / Which object represents the entire webpage and is the root of the HTML DOM tree?", options: ["document", "body", "html", "form"], ans: 0 },
+                { q: "टेक्स्ट बॉक्समध्ये वापरकर्त्याने टाईप केलेली किंमत जावास्क्रिप्टमध्ये मिळवण्यासाठी कोणती प्रॉपर्टी वापरतात? / Which property retrieves the text entered inside an <input> form field?", options: [".value", ".innerHTML", ".text", ".content"], ans: 0 }
+            ],
+                        "Set 7: Error Handling Techniques in JavaScript (61-70)": [
+                { q: "जावास्क्रिप्टमध्ये रन-टाईम त्रुटी (Runtime Errors) तपासण्यासाठी आणि हाताळण्यासाठी कोणता ब्लॉक वापरतात? / Which statement defines a block of code to be tested for errors while it is being executed?", options: ["try", "catch", "throw", "finally"], ans: 0 },
+                { q: "try ब्लॉकमध्ये त्रुटी (Error) आल्यास ती त्रुटी पकडून हाताळण्यासाठी कोणता ब्लॉक वापरतात? / Which block executes code to handle an error if one occurs inside the try block?", options: ["catch", "error", "stop", "debug"], ans: 0 },
+                { q: "try आणि catch या दोन्ही ब्लॉकनंतर त्रुटी येवो अथवा न येवो, नेहमी चालणारा ब्लॉक कोणता? / Which block executes code after try and catch, regardless of the outcome?", options: ["finally", "always", "end", "last"], ans: 0 },
+                { q: "प्रोग्रामरला स्वतःची सानुकूल त्रुटी (Custom Error) तयार करून फेकण्यासाठी कोणता कीवर्ड वापरतात? / Which statement allows you to create and raise a custom error in JavaScript?", options: ["throw", "catch", "try", "raise"], ans: 0 },
+                { q: "जाहीर न केलेला व्हेरिएबल वापरल्यास जावास्क्रिप्टमध्ये कोणत्या प्रकारची त्रुटी येते? / Which error occurs when you use a variable that has not been declared?", options: ["ReferenceError", "SyntaxError", "TypeError", "RangeError"], ans: 0 },
+                { q: "जावास्क्रिप्ट कोड लिहिताना व्याकरणाची चूक (उदा. कंस बंद न करणे) झाल्यास कोणती त्रुटी येते? / Which error occurs when code violates the grammatical rules of JavaScript?", options: ["SyntaxError", "ReferenceError", "URIError", "EvalError"], ans: 0 },
+                { q: "एखाद्या संख्येवर स्ट्रिंग मेथड वापरल्यास (चुकीच्या डेटा टाईपवर ऑपरेशन केल्यास) कोणती त्रुटी येते? / Which error occurs when a value is not of the expected data type?", options: ["TypeError", "SyntaxError", "RangeError", "ReferenceError"], ans: 0 },
+                { q: "जावास्क्रिप्टच्या बिल्ट-इन Error ऑब्जेक्टच्या कोणत्या दोन मुख्य प्रॉपर्टीज त्रुटीचे नाव आणि संदेश दाखवतात? / Which two properties are built into the JavaScript Error object?", options: ["name आणि message", "title आणि text", "code आणि type", "id आणि info"], ans: 0 },
+                { q: "मोठा जावास्क्रिप्ट कोड लिहिताना सर्व व्हेरिएबल्स योग्यरीत्या जाहीर केले आहेत का हे तपासण्यासाठी कोणता निर्देश वापरतात? / Which directive enforces stricter parsing and error handling in JavaScript?", options: ["'use strict';", "'strict mode';", "'check error';", "'safe code';"], ans: 0 },
+                { q: "संख्येची मर्यादा ओलांडल्यास (उदा. new Array(-1)) जावास्क्रिप्टमध्ये कोणती त्रुटी येते? / Which error occurs when a number is outside an allowable range of values?", options: ["RangeError", "SyntaxError", "ReferenceError", "TypeError"], ans: 0 }
+            ],
+                        "Set 8: Objects & Classes in JavaScript (71-80)": [
+                { q: "जावास्क्रिप्टमध्ये गुणधर्म (Properties) आणि कार्ये (Methods) एकत्र साठवणाऱ्या घटकाला काय म्हणतात? / What is a standalone entity with properties and methods (key-value pairs) in JavaScript called?", options: ["ऑब्जेक्ट / Object", "लूप / Loop", "प्रोटोकॉल / Protocol", "सिलेक्टर / Selector"], ans: 0 },
+                { q: "ऑब्जेक्ट लिटरल तयार करताना की-व्हॅल्यू जोड्या कोणत्या कंसात लिहिल्या जातात? / Which brackets enclose key-value pairs when defining a JavaScript Object Literal?", options: ["महिरपी कंस / Curly Braces { }", "चौकोनी कंस / Square Brackets [ ]", "गोल कंस / Parentheses ( )", "कोनीय कंस / Angle Brackets < >"], ans: 0 },
+                { q: "ऑब्जेक्टमधील मेथडच्या आत त्याच ऑब्जेक्टचा संदर्भ घेण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword refers to the current object instance inside an object method or class?", options: ["this", "self", "me", "super"], ans: 0 },
+                { q: "ES6 मध्ये ऑब्जेक्ट्स तयार करण्यासाठी साचा (Template/Blueprint) बनवण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword is used to create a class (blueprint for objects) in modern JavaScript (ES6)?", options: ["class", "object", "struct", "template"], ans: 0 },
+                { q: "क्लासचा नवीन ऑब्जेक्ट तयार होताच आपोआप चालणारी विशेष मेथड कोणती असते? / Which special method inside a JavaScript class is automatically called when a new object is initialized?", options: ["constructor()", "init()", "start()", "create()"], ans: 0 },
+                { q: "क्लासपासून नवीन ऑब्जेक्ट तयार करण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword is used to instantiate a new object from a class?", options: ["new (उदा. let car1 = new Car();)", "make", "create", "build"], ans: 0 },
+                { q: "एका क्लासचे गुणधर्म आणि मेथड्स दुसऱ्या क्लासमध्ये वारसा हक्काने घेण्यासाठी (Inheritance) कोणता कीवर्ड वापरतात? / Which keyword is used in class declarations to create a child class inheriting from a parent class?", options: ["extends", "inherits", "implements", "includes"], ans: 0 },
+                { q: "चाईल्ड क्लासमधून पॅरेंट क्लासचा कंस्ट्रक्टर कॉल करण्यासाठी कोणते फंक्शन वापरतात? / Which keyword calls the constructor of the parent class inside a child class?", options: ["super()", "parent()", "base()", "this()"], ans: 0 },
+                { q: "student ऑब्जेक्टमधील name प्रॉपर्टीची किंमत मिळवण्यासाठी कोणती दोन चिन्हे वापरता येतात? / Which two notations are used to access properties of an object in JavaScript?", options: ["डॉट नोटेशन (student.name) आणि ब्रॅकेट नोटेशन (student['name']) / Dot and Bracket notation", "हॅश आणि स्टार / Hash and Star", "कोलन आणि सेमीकोलन / Colon and Semicolon", "प्लस आणि मायनस / Plus and Minus"], ans: 0 },
+                { q: "जावास्क्रिप्ट ऑब्जेक्टचे रूपांतर JSON स्ट्रिंगमध्ये करण्यासाठी कोणती मेथड वापरतात? / Which built-in method converts a JavaScript object into a JSON string?", options: ["JSON.stringify()", "JSON.parse()", "JSON.convert()", "JSON.text()"], ans: 0 }
+            ],
+                        "Set 9: Animation & Multimedia using JavaScript (81-90)": [
+                { q: "जावास्क्रिप्टचा वापर करून वेबपेजवर गुळगुळीत ॲनिमेशन (Smooth 60fps Animation) तयार करण्यासाठी कोणती आधुनिक ब्राउझर मेथड वापरतात? / Which modern browser method tells the browser to perform a smooth animation before the next repaint?", options: ["window.requestAnimationFrame()", "window.playAnimation()", "document.animateNow()", "screen.moveFrame()"], ans: 0 },
+                { q: "वेबपेजवर जावास्क्रिप्टच्या मदतीने २डी ग्राफिक्स, आकृत्या आणि ॲनिमेशन काढण्यासाठी कोणता HTML5 टॅग वापरतात? / Which HTML5 element acts as a container for drawing 2D graphics and animations via JavaScript?", options: ["<canvas>", "<draw>", "<paint>", "<sketch>"], ans: 0 },
+                { q: "HTML <video> किंवा <audio> घटकाला जावास्क्रिप्टद्वारे सुरू करण्यासाठी आणि थांबवण्यासाठी अनुक्रमे कोणत्या मेथड्स वापरतात? / Which JavaScript methods start and pause playback of HTML <video> or <audio> elements?", options: [".play() आणि .pause()", ".start() आणि .stop()", ".run() आणि .halt()", ".open() आणि .close()"], ans: 0 },
+                { q: "ऑडिओ किंवा व्हिडिओचा आवाज जावास्क्रिप्टमधून पूर्ण बंद (Mute) करण्यासाठी कोणती बुलियन प्रॉपर्टी true करतात? / Which property mutes or unmutes the audio output of a media element in JavaScript?", options: [".muted", ".silent", ".nosound", ".volumeOff"], ans: 0 },
+                { q: "व्हिडिओ किंवा ऑडिओची सद्य चालू वेळ (सेकंदांमध्ये) तपासण्यासाठी किंवा बदलण्यासाठी कोणती प्रॉपर्टी वापरतात? / Which HTMLMediaElement property gets or sets the current playback position in seconds?", options: [".currentTime", ".nowTime", ".playSecond", ".durationTime"], ans: 0 },
+                { q: "जावास्क्रिप्टद्वारे एखाद्या चित्राची स्क्रीनवरील जागा हलवण्यासाठी त्याची कोणती CSS प्रॉपर्टी बदलतात? / Which CSS properties are commonly modified via JavaScript to animate an element's position on a page?", options: ["left आणि top (सोबत position: absolute किंवा relative)", "font आणि color", "margin आणि padding", "border आणि shadow"], ans: 0 },
+                { q: "setInterval() ने सुरू केलेले ॲनिमेशन थांबवण्यासाठी कोणते फंक्शन वापरतात? / Which function stops a repeating timer or animation started with setInterval()?", options: ["clearInterval()", "stopInterval()", "endInterval()", "pauseInterval()"], ans: 0 },
+                { q: "<canvas> टॅगवर रेषा, वर्तुळे आणि रंग काढण्यासाठी जावास्क्रिप्टमध्ये कोणता कॉनटेक्स्ट मिळवला जातो? / Which method retrieves the 2D drawing context of an HTML <canvas> element?", options: ["canvas.getContext('2d')", "canvas.draw2D()", "canvas.createGraphics()", "canvas.getBrush()"], ans: 0 },
+                { q: "ऑडिओ किंवा व्हिडिओची एकूण लांबी (Duration) सेकंदांमध्ये मिळवण्यासाठी कोणती प्रॉपर्टी वापरतात? / Which media property returns the total length of the audio or video in seconds?", options: [".duration", ".totalLength", ".fullTime", ".size"], ans: 0 },
+                { q: "वेबपेजवर वेक्टर ग्राफिक्स (Vector Graphics) दाखवण्यासाठी वापरल्या जाणाऱ्या SVG चा पूर्ण विस्तार काय आहे? / What does SVG stand for in web graphics and animation?", options: ["Scalable Vector Graphics", "Simple Video Graphics", "Standard Visual Grid", "System Vector Generator"], ans: 0 }
+            ],
+                        "Set 10: Web Project Deployment (IIS), GitHub, Portfolio & CMS (91-100)": [
+                { q: "मायक्रोसॉफ्ट विंडोजवर वेब प्रोजेक्ट होस्ट आणि डिप्लॉय करण्यासाठी वापरल्या जाणाऱ्या IIS वेब सर्व्हरचा पूर्ण विस्तार काय आहे? / What is the full form of IIS used to deploy web projects on Windows servers?", options: ["Internet Information Services", "Internal Internet Server", "Integrated Information System", "Internet Interface Software"], ans: 0 },
+                { q: "IIS वेब सर्व्हरमध्ये नवीन वेबसाईट किंवा वेब प्रोजेक्ट फाईल्स ठेवण्यासाठी डिफॉल्ट फोल्डर पत्ता (Root Directory) कोणता असतो? / What is the default root folder path where web files are placed in Microsoft IIS?", options: ["C:\\inetpub\\wwwroot", "C:\\Windows\\System32", "C:\\Program Files\\IIS", "C:\\Users\\Public"], ans: 0 },
+                { q: "डेव्हलपर्सना त्यांचा सोर्स कोड ऑनलाईन साठवण्यासाठी, आवृत्त्या नियंत्रित (Version Control) करण्यासाठी आणि सहकार्यासाठी वापरले जाणारे प्रसिद्ध क्लाऊड प्लॅटफॉर्म कोणते? / Which cloud-based platform hosts Git repositories for version control and collaborative web development?", options: ["गिटहब / GitHub", "फोटोशॉप / Photoshop", "व्हॉट्सॲप / WhatsApp", "कोरलड्रॉ / CorelDRAW"], ans: 0 },
+                { q: "GitHub वर ज्या ठिकाणी आपला संपूर्ण प्रोजेक्ट, कोड फाईल्स आणि त्यांचा इतिहास साठवला जातो, त्याला काय म्हणतात? / What is a project storage folder containing all files and revision history on GitHub called?", options: ["रिपॉझिटरी / Repository (Repo)", "डिक्शनरी / Dictionary", "डायरेक्टरी सर्व्हर / Directory Server", "ब्रॉडकास्ट / Broadcast"], ans: 0 },
+                { q: "GitHub वरून थेट स्टॅटिक वेबसाईट आणि स्वतःचा पोर्टफोलिओ मोफत लाईव्ह (Host) करण्यासाठी कोणती सेवा वापरतात? / Which free GitHub feature hosts static HTML/CSS/JS websites and portfolios directly from a repository?", options: ["गिटहब पेजेस / GitHub Pages", "गिटहब डेस्कटॉप / GitHub Desktop", "गिटहब इश्युज / GitHub Issues", "गिटहब ॲक्शन्स / GitHub Actions"], ans: 0 },
+                { q: "रिमोट GitHub रिपॉझिटरीची प्रत स्वतःच्या कॉम्प्युटरवर डाऊनलोड करण्यासाठी कोणती Git कमांड वापरतात? / Which Git command downloads a copy of an existing remote repository to your local computer?", options: ["git clone", "git push", "git commit", "git init"], ans: 0 },
+                { q: "स्वतःच्या संगणकावर केलेले कोडमधील बदल रिमोट GitHub रिपॉझिटरीवर अपलोड करण्यासाठी कोणती Git कमांड वापरतात? / Which Git command uploads local repository commits to a remote GitHub repository?", options: ["git push", "git pull", "git clone", "git status"], ans: 0 },
+                { q: "वेब डेव्हलपरने स्वतःचे कौशल्य, शिक्षण आणि तयार केलेले वेब प्रोजेक्ट्स दाखवण्यासाठी तयार केलेल्या वेबसाईटला काय म्हणतात? / What is a personal website showcasing a developer's skills, resume, and completed web projects called?", options: ["पोर्टफोलिओ वेबसाईट / Portfolio Website", "सर्च इंजिन / Search Engine", "प्रॉक्सी पोर्टल / Proxy Portal", "पेमेंट गेटवे / Payment Gateway"], ans: 0 },
+                { q: "रिपॉझिटरीमध्ये प्रोजेक्टची माहिती आणि वापरण्याच्या सूचना लिहिण्यासाठी मुख्यतः कोणती फाईल तयार करतात? / Which documentation file is commonly placed in the root of a GitHub repository to explain the project?", options: ["README.md", "INDEX.exe", "STYLE.bat", "CONFIG.sys"], ans: 0 },
+                { q: "CMS (उदा. WordPress किंवा Joomla) वापरून वेबसाईट तयार करण्याचा सर्वात मोठा फायदा कोणता? / What is the main advantage of creating a website using a Content Management System (CMS)?", options: ["सखोल प्रोग्रामिंग ज्ञानाशिवाय सहज मजकूर व वेबपेजेस व्यवस्थापित करता येतात / Easy content creation and management without writing complex code from scratch", "इंटरनेटची अजिबात गरज नसते / Requires no internet connection ever", "कॉम्प्युटर हार्डवेअर दुरुस्त करता येते / Repairs computer hardware automatically", "ऑपरेटिंग सिस्टीम तयार करता येते / Builds operating systems"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch9Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch9Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                   

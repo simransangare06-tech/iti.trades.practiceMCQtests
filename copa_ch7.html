@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 7 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COPA - Chapter 7</h1>
+        <p>Computer Networks & Internet</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const ch7Sets = {
+            "Set 1: Computer Network Concepts (1-10)": [
+                { q: "एकाच इमारतीतील किंवा ऑफिसमधील संगणकांना जोडणाऱ्या लहान नेटवर्कला काय म्हणतात? / Which type of computer network connects devices within a single building or office?", options: ["लॅन / LAN (Local Area Network)", "मॅन / MAN (Metropolitan Area Network)", "वॅन / WAN (Wide Area Network)", "पॅन / PAN (Personal Area Network)"], ans: 0 },
+                { q: "संपूर्ण शहरभर पसरलेल्या व एकाच शहरातील विविध शाखांना जोडणाऱ्या नेटवर्कला काय म्हणतात? / Which network spans across an entire city or metropolitan area?", options: ["मॅन / MAN (Metropolitan Area Network)", "लॅन / LAN (Local Area Network)", "पॅन / PAN (Personal Area Network)", "सॅन / SAN (Storage Area Network)"], ans: 0 },
+                { q: "संपूर्ण देश किंवा जगभर पसरलेल्या सर्वात मोठ्या संगणक जाळ्याला (उदा. इंटरनेट) काय म्हणतात? / Which type of network covers a huge geographical area across countries or continents?", options: ["वॅन / WAN (Wide Area Network)", "लॅन / LAN (Local Area Network)", "मॅन / MAN (Metropolitan Area Network)", "कॅन / CAN (Campus Area Network)"], ans: 0 },
+                { q: "ब्लूटूथ किंवा मोबाईल हॉटस्पॉटद्वारे एकाच व्यक्तीच्या जवळच्या उपकरणांना (१० मीटरपर्यंत) जोडणाऱ्या नेटवर्कला काय म्हणतात? / Which personal network connects devices within a short range around an individual?", options: ["पॅन / PAN (Personal Area Network)", "वॅन / WAN (Wide Area Network)", "मॅन / MAN (Metropolitan Area Network)", "लॅन / LAN (Local Area Network)"], ans: 0 },
+                { q: "नेटवर्कमधील संगणक व इतर उपकरणांच्या भौमितिक मांडणीला (रचनेला) काय म्हणतात? / What is the physical or logical arrangement of nodes and cables in a network called?", options: ["नेटवर्क टोपोलॉजी / Network Topology", "नेटवर्क प्रोटोकॉल / Network Protocol", "सबनेट मास्क / Subnet Mask", "फायरवॉल / Firewall"], ans: 0 },
+                { q: "आधुनिक LAN मध्ये सर्व संगणक एका मध्यवर्ती स्विच (Switch) किंवा हबशी जोडलेले असतात, त्या टोपोलॉजीला काय म्हणतात? / In which topology are all computers connected to a central hub or switch?", options: ["स्टार टोपोलॉजी / Star Topology", "बस टोपोलॉजी / Bus Topology", "रिंग टोपोलॉजी / Ring Topology", "मेश टोपोलॉजी / Mesh Topology"], ans: 0 },
+                { q: "कोणत्या टोपोलॉजीमध्ये प्रत्येक संगणक नेटवर्कवरील इतर प्रत्येक संगणकाशी थेट जोडलेला असतो? / In which topology is every node directly connected to every other node?", options: ["मेश टोपोलॉजी / Mesh Topology", "बस टोपोलॉजी / Bus Topology", "स्टार टोपोलॉजी / Star Topology", "ट्री टोपोलॉजी / Tree Topology"], ans: 0 },
+                { q: "कोणत्या टोपोलॉजीमध्ये सर्व संगणक एकाच मुख्य केबलला (Backbone Cable) जोडलेले असतात? / Which topology uses a single main backbone cable to which all nodes are connected?", options: ["बस टोपोलॉजी / Bus Topology", "रिंग टोपोलॉजी / Ring Topology", "स्टार टोपोलॉजी / Star Topology", "हायब्रीड टोपोलॉजी / Hybrid Topology"], ans: 0 },
+                { q: "डेटा पाठवणाऱ्या मुख्य उपकरणाला आणि डेटा स्वीकारणाऱ्या उपकरणाला अनुक्रमे काय म्हणतात? / What are the devices that originate and receive messages in network communication called?", options: ["सेंडर आणि रिसीव्हर / Sender and Receiver", "हब आणि मॉडेम / Hub and Modem", "स्विच आणि राऊटर / Switch and Router", "सर्व्हर आणि फायरवॉल / Server and Firewall"], ans: 0 },
+                { q: "ज्या नेटवर्कमध्ये कोणताही मुख्य सर्व्हर नसतो आणि सर्व संगणक समान अधिकाराने फाईल्स शेअर करतात, त्याला काय म्हणतात? / Which network model has no dedicated central server?", options: ["पीअर-टू-पीअर नेटवर्क / Peer-to-Peer (P2P) Network", "क्लायंट-सर्व्हर नेटवर्क / Client-Server Network", "क्लाऊड नेटवर्क / Cloud Network", "प्रॉक्सी नेटवर्क / Proxy Network"], ans: 0 }
+            ],
+              "Set 2: Network Cables, Connectors & Crimping (11-20)": [
+                { q: "वायर्ड LAN नेटवर्कमध्ये संगणक जोडण्यासाठी सर्वात जास्त वापरली जाणारी केबल कोणती? / Which twisted-pair copper cable is most widely used in wired Ethernet LAN networks?", options: ["यूटीपी केबल / UTP Cable (Cat5e / Cat6)", "कोॲक्सियल केबल / Coaxial Cable", "एचडीएमआय केबल / HDMI Cable", "व्हीजीए केबल / VGA Cable"], ans: 0 },
+                { q: "प्रकाशाच्या लहरींद्वारे (Light Pulses) अतिशय वेगवान आणि लांब अंतरापर्यंत डेटा पाठवणारी केबल कोणती? / Which cable transmits data as pulses of light at very high speeds over long distances?", options: ["फायबर ऑप्टिक केबल / Fiber Optic Cable", "यूटीपी केबल / UTP Cable", "एसटीपी केबल / STP Cable", "कोॲक्सियल केबल / Coaxial Cable"], ans: 0 },
+                { q: "इथरनेट (UTP) केबलच्या दोन्ही टोकांना बसवल्या जाणाऱ्या ८-पिनच्या प्लास्टिक कनेक्टरला काय म्हणतात? / Which 8-pin connector is crimped onto the ends of UTP Ethernet cables?", options: ["आरजे-४५ / RJ-45", "आरजे-११ / RJ-11", "बीएनसी / BNC", "यूएसबी / USB"], ans: 0 },
+                { q: "लँडलाईन टेलिफोन केबलला बसवल्या जाणाऱ्या लहान कनेक्टरला काय म्हणतात? / Which connector is commonly used for landline telephone cables?", options: ["आरजे-११ / RJ-11", "आरजे-४५ / RJ-45", "एससी / SC", "एचडीएमआय / HDMI"], ans: 0 },
+                { q: "UTP केबलला RJ-45 कनेक्टर घट्ट बसवण्यासाठी कोणते हाताचे साधन (Tool) वापरतात? / Which hand tool is used to attach an RJ-45 connector onto a UTP cable?", options: ["क्रिम्पिंग टूल / Crimping Tool", "पंच डाऊन टूल / Punch Down Tool", "सोल्डरिंग आयर्न / Soldering Iron", "मल्टीमीटर / Multimeter"], ans: 0 },
+                { q: "वॉल सॉकेट (I/O Box) किंवा पॅच पॅनेलमध्ये UTP केबलच्या बारीक तारा दाबून बसवण्यासाठी कोणते साधन वापरतात? / Which tool is used to insert and cut UTP wires into a Patch Panel or I/O Box?", options: ["पंच डाऊन टूल / Punch Down Tool", "क्रिम्पिंग टूल / Crimping Tool", "केबल स्ट्रिपर / Cable Stripper", "प्लायर / Plier"], ans: 0 },
+                { q: "संगणकाला स्विच (Switch) किंवा राऊटरशी जोडण्यासाठी कोणत्या प्रकारची UTP केबल वापरतात? / Which Ethernet cable has identical wiring on both ends and connects a PC to a Switch?", options: ["स्ट्रेट-थ्रू केबल / Straight-Through Cable", "क्रॉसओव्हर केबल / Crossover Cable", "रोलओव्हर केबल / Rollover Cable", "कोॲक्सियल केबल / Coaxial Cable"], ans: 0 },
+                { q: "दोन सारखी उपकरणे (उदा. थेट दोन संगणक किंवा दोन स्विचेस) एकमेकांशी जोडण्यासाठी कोणती केबल वापरतात? / Which Ethernet cable connects two similar devices directly (e.g., PC to PC)?", options: ["क्रॉसओव्हर केबल / Crossover Cable", "स्ट्रेट-थ्रू केबल / Straight-Through Cable", "कन्सोल केबल / Console Cable", "पावर केबल / Power Cable"], ans: 0 },
+                { q: "तयार केलेल्या LAN केबलच्या सर्व ८ तारा व्यवस्थित जोडल्या गेल्या आहेत का हे तपासण्यासाठी कोणते उपकरण वापरतात? / Which device verifies the pin-to-pin wiring of an Ethernet cable?", options: ["लॅन केबल टेस्टर / LAN Cable Tester", "मॉडेम / Modem", "रिपीटर / Repeater", "स्विच / Switch"], ans: 0 },
+                { q: "सर्व्हर रॅकमध्ये अनेक I/O बॉक्समधून आलेल्या केबल्स एकत्र व्यवस्थापित करण्यासाठी वापरल्या जाणाऱ्या पट्टीला काय म्हणतात? / What is the centralized hardware panel used to organize incoming LAN cables in a rack called?", options: ["पॅच पॅनेल / Patch Panel", "साऊंड कार्ड / Sound Card", "मदरबोर्ड / Motherboard", "यूपीएस / UPS"], ans: 0 }
+            ],
+              "Set 3: Network & Internetworking Devices (21-30)": [
+                { q: "एका संगणकाला वायर्ड नेटवर्कशी जोडण्यासाठी संगणकाच्या आत बसवलेल्या कार्डला काय म्हणतात? / Which hardware component allows a computer to connect to a network and holds the physical MAC address?", options: ["एनआयसी / NIC (Network Interface Card)", "जीपीयू / GPU", "साऊंड कार्ड / Sound Card", "टीव्ही ट्यूनर कार्ड / TV Tuner Card"], ans: 0 },
+                { q: "प्रत्येक Network Interface Card (NIC) ला उत्पादकाकडून दिलेला ४८-बिटचा कायमस्वरूपी भौतिक पत्ता कोणता असतो? / What is the permanent 48-bit hardware address burned onto every NIC called?", options: ["मॅक ॲड्रेस / MAC Address", "आयपी ॲड्रेस / IP Address", "पोर्ट नंबर / Port Number", "डोमेन नेम / Domain Name"], ans: 0 },
+                { q: "आलेला डेटा फक्त ज्या संगणकासाठी आहे त्या एकाच पोर्टवर पाठवणारे हुशार नेटवर्किंग उपकरण कोणते? / Which intelligent device forwards data packets only to the specific destination port using MAC addresses?", options: ["स्विच / Switch", "हब / Hub", "रिपीटर / Repeater", "मॉडेम / Modem"], ans: 0 },
+                { q: "आलेला डेटा एका पोर्टवरून घेऊन इतर सर्व पोर्ट्सवर पाठवणारे (Broadcast करणारे) साधे उपकरण कोणते? / Which basic device broadcasts incoming data signals to all connected ports?", options: ["हब / Hub", "राऊटर / Router", "गेटवे / Gateway", "फायरवॉल / Firewall"], ans: 0 },
+                { q: "दोन किंवा अधिक वेगवेगळ्या नेटवर्क्सना जोडणारे व डेटा पॅकेट्सना योग्य मार्ग दाखवणारे उपकरण कोणते? / Which device connects different networks and routes data packets based on IP addresses?", options: ["राऊटर / Router", "हब / Hub", "रिपीटर / Repeater", "स्विच / Switch"], ans: 0 },
+                { q: "टेलिफोन किंवा केबल लाईनवरील ॲनालॉग सिग्नल्सचे डिजिटल सिग्नल्समध्ये रूपांतर करणारे उपकरण कोणते? / Which device converts digital signals into analog signals and vice versa (Modulator-Demodulator)?", options: ["मॉडेम / Modem", "स्विच / Switch", "ब्रिज / Bridge", "रिपीटर / Repeater"], ans: 0 },
+                { q: "कमकुवत झालेल्या नेटवर्क सिग्नलला पुन्हा ताकद देऊन लांब अंतरापर्यंत पुढे पाठवणारे उपकरण कोणते? / Which device regenerates and amplifies weak network signals to extend distance?", options: ["रिपीटर / Repeater", "फायरवॉल / Firewall", "प्रॉक्सी / Proxy", "गेटवे / Gateway"], ans: 0 },
+                { q: "दोन पूर्णपणे भिन्न प्रोटोकॉल असलेल्या नेटवर्क्सना जोडणाऱ्या मुख्य प्रवेशद्वार उपकरणाला काय म्हणतात? / Which device acts as an entry/exit point connecting two networks with different protocols?", options: ["गेटवे / Gateway", "हब / Hub", "ब्रिज / Bridge", "कार्ड रीडर / Card Reader"], ans: 0 },
+                { q: "वायर्ड राऊटरला जोडून लॅपटॉप व मोबाईलसाठी वायरलेस (Wi-Fi) सिग्नल देणाऱ्या उपकरणाला काय म्हणतात? / Which device allows wireless Wi-Fi devices to connect to a wired network?", options: ["वायरलेस ॲक्सेस पॉइंट / Wireless Access Point (WAP)", "पॅच पॅनेल / Patch Panel", "क्रिम्पिंग टूल / Crimping Tool", "टर्मिनेटर / Terminator"], ans: 0 },
+                { q: "स्थानिक इथरनेट (Ethernet) नेटवर्क कोणत्या IEEE मानकावर (Standard) चालते? / Which IEEE standard defines wired Ethernet networks?", options: ["IEEE 802.3", "IEEE 802.11", "IEEE 802.15", "IEEE 802.1"], ans: 0 }
+            ],
+              "Set 4: IPv4, IPv6, Subnet Masking & Network Protocols (31-40)": [
+                { q: "IPv4 पत्ता एकूण किती बिट्सचा (Bits) असतो? / How many bits long is an IPv4 address?", options: ["३२ बिट्स (४ बाईट्स) / 32 bits (4 bytes)", "६४ बिट्स / 64 bits", "१२८ बिट्स / 128 bits", "१६ बिट्स / 16 bits"], ans: 0 },
+                { q: "आधुनिक IPv6 पत्ता एकूण किती बिट्सचा असतो आणि तो कोणत्या स्वरूपात लिहिला जातो? / How many bits long is an IPv6 address and in what notation is it written?", options: ["१२८ बिट्स (हेक्झाडेसिमल) / 128 bits (Hexadecimal)", "३२ बिट्स (डेसिमल) / 32 bits (Decimal)", "६४ बिट्स (बायनरी) / 64 bits (Binary)", "४८ बिट्स (ऑक्टल) / 48 bits (Octal)"], ans: 0 },
+                { q: "192.168.1.1 हा कोणत्या वर्गातील (Class) आयपी पत्ता आहे? / Which IPv4 address class does 192.168.1.1 belong to?", options: ["क्लास सी / Class C (192-223)", "क्लास ए / Class A (1-126)", "क्लास बी / Class B (128-191)", "क्लास डी / Class D (224-239)"], ans: 0 },
+                { q: "Class C आयपी पत्त्याचा डिफॉल्ट सबनेट मास्क (Default Subnet Mask) काय असतो? / What is the default subnet mask for a Class C IPv4 address?", options: ["255.255.255.0", "255.0.0.0", "255.255.0.0", "255.255.255.255"], ans: 0 },
+                { q: "संगणकाचे स्वतःचे नेटवर्क कार्ड (Loopback Test) व्यवस्थित काम करत आहे का हे तपासण्यासाठी कोणता राखीव IP पत्ता वापरतात? / Which reserved IPv4 address is used for loopback testing (localhost)?", options: ["127.0.0.1", "192.168.0.1", "255.255.255.0", "0.0.0.0"], ans: 0 },
+                { q: "नेटवर्कमधील प्रत्येक संगणकाला आपोआप (Automatically) आयपी पत्ता देणारा सर्व्हर कोणता? / Which network protocol/server automatically assigns IP addresses to devices?", options: ["डीएचसीपी / DHCP", "डीएनएस / DNS", "एफटीपी / FTP", "एसएमटीपी / SMTP"], ans: 0 },
+                { q: "वेबसाईटच्या नावाचे (उदा. https://google.com) आयपी पत्त्यात रूपांतर करणाऱ्या प्रणालीला काय म्हणतात? / Which system translates human-readable domain names into numeric IP addresses?", options: ["डीएनएस / DNS (Domain Name System)", "डीएचसीपी / DHCP", "एचटीटीपी / HTTP", "एआरपी / ARP"], ans: 0 },
+                { q: "वेब ब्राउझर आणि वेब सर्व्हर यांच्यात सुरक्षित व एन्क्रिप्टेड (Encrypted) संवाद साधण्यासाठी कोणता प्रोटोकॉल वापरतात? / Which protocol provides secure, encrypted communication over a network?", options: ["एचटीटीपीएस / HTTPS", "एचटीटीपी / HTTP", "एफटीपी / FTP", "टेलनेट / Telnet"], ans: 0 },
+                { q: "इंटरनेटवरून एका संगणकावरून दुसऱ्या सर्व्हरवर फाईल्स अपलोड किंवा डाऊनलोड करण्यासाठी कोणता प्रोटोकॉल वापरतात? / Which standard protocol is used to transfer files between a client and a server?", options: ["एफटीपी / FTP (File Transfer Protocol)", "एसएमटीपी / SMTP", "पीओपी३ / POP3", "आयएमएपी / IMAP"], ans: 0 },
+                { q: "इंटरनेट संवादाचा कणा मानला जाणारा मुख्य प्रोटोकॉल संच कोणता? / What does TCP/IP stand for in computer networking?", options: ["Transmission Control Protocol / Internet Protocol", "Transfer Control Program / Internal Protocol", "Telecommunication Control Protocol / Internet Process", "Technical Computer Protocol / Information Path"], ans: 0 }
+            ],
+               "Set 5: Wi-Fi, Network Security, Proxy & Firewall (41-50)": [
+                { q: "Wi-Fi तंत्रज्ञान कोणत्या IEEE मानकावर (Standard) आधारित आहे? / Which IEEE standard is used for Wireless LAN (Wi-Fi) networks?", options: ["IEEE 802.11", "IEEE 802.3", "IEEE 802.15", "IEEE 802.5"], ans: 0 },
+                { q: "वाय-फाय नेटवर्कचे नाव ओळखण्यासाठी दिसणाऱ्या नावाला तांत्रिक भाषेत काय म्हणतात? / What is the public name of a Wi-Fi wireless network called?", options: ["एसएसआयडी / SSID (Service Set Identifier)", "डीएनएस / DNS", "मॅक / MAC", "व्हीपीएन / VPN"], ans: 0 },
+                { q: "घरगुती आणि ऑफिसच्या वाय-फाय नेटवर्कला सुरक्षित ठेवण्यासाठी सध्या कोणता सर्वात मजबूत सुरक्षा प्रोटोकॉल वापरतात? / Which is the strongest modern encryption protocol used to secure Wi-Fi networks?", options: ["WPA2 / WPA3", "WEP", "Open Network", "HTTP"], ans: 0 },
+                { q: "बाहेरील अनधिकृत सायबर हल्ल्यांपासून खाजगी नेटवर्कचे संरक्षण करणारी सुरक्षा भिंत (हार्डवेअर किंवा सॉफ्टवेअर) कोणती? / Which network security system monitors and controls incoming and outgoing traffic based on security rules?", options: ["फायरवॉल / Firewall", "मॉडेम / Modem", "रिपीटर / Repeater", "स्विच / Switch"], ans: 0 },
+                { q: "वापरकर्ता आणि इंटरनेट यांच्यात मध्यस्थ म्हणून काम करणारा व वेबसाईट फिल्टरिंग आणि कॅशिंग करणारा सर्व्हर कोणता? / Which server acts as an intermediary between client computers and the internet for security and filtering?", options: ["प्रॉक्सी सर्व्हर / Proxy Server", "फाईल सर्व्हर / File Server", "प्रिंट सर्व्हर / Print Server", "मेल सर्व्हर / Mail Server"], ans: 0 },
+                { q: "सार्वजनिक इंटरनेटवर सुरक्षित व खाजगी एन्क्रिप्टेड बोगदा (Encrypted Tunnel) तयार करून डेटा पाठवणाऱ्या तंत्रज्ञानाला काय म्हणतात? / Which technology creates a safe, encrypted connection over a public network like the internet?", options: ["व्हीपीएन / VPN (Virtual Private Network)", "लॅन / LAN", "एफटीपी / FTP", "यूआरएल / URL"], ans: 0 },
+                { q: "एकाच नेटवर्कमधील दोन संगणकांमध्ये फाईल किंवा प्रिंटर शेअर करण्यासाठी Windows मध्ये कोणते फीचर चालू करावे लागते? / Which Windows feature must be enabled to access shared folders and printers on a LAN?", options: ["नेटवर्क डिस्कव्हरी आणि फाईल व प्रिंटर शेअरिंग / Network Discovery & File and Printer Sharing", "एअरप्लेन मोड / Airplane Mode", "विंडोज अपडेट / Windows Update", "डिस्क क्लीनअप / Disk Cleanup"], ans: 0 },
+                { q: "कॉम्प्युटरवर सध्या जोडलेली सर्व वायर्ड आणि वायरलेस नेटवर्क कनेक्शन्स पाहण्यासाठी Control Panel मधील कोणता पर्याय उघडतात? / Which Control Panel applet displays active network connections and adapter settings in Windows?", options: ["नेटवर्क अँड शेअरिंग सेंटर / Network and Sharing Center", "डिव्हाइस मॅनेजर / Device Manager", "प्रोग्राम्स अँड फीचर्स / Programs and Features", "पॉवर ऑप्शन्स / Power Options"], ans: 0 },
+                { q: "ब्लूटूथ (Bluetooth) तंत्रज्ञान कोणत्या IEEE मानकावर कार्य करते? / Which IEEE standard defines Wireless Personal Area Networks (WPAN) such as Bluetooth?", options: ["IEEE 802.15", "IEEE 802.11", "IEEE 802.3", "IEEE 802.16"], ans: 0 },
+                { q: "हॅकर्सकडून वापरकर्त्याची गोपनीय माहिती चोरण्यासाठी बनावट ईमेल किंवा वेबसाईट पाठवण्याच्या प्रकाराला काय म्हणतात? / What is the cyber-attack technique of sending fraudulent emails pretending to be from reputable companies called?", options: ["फिशिंग / Phishing", "पिंगिंग / Pinging", "क्रिम्पिंग / Crimping", "राऊटिंग / Routing"], ans: 0 }
+            ],
+               "Set 6: Network Troubleshooting Commands & Tools (51-60)": [
+                { q: "दोन संगणकांमधील नेटवर्क कनेक्टिव्हिटी आणि प्रतिसाद वेळ (Latency) तपासण्यासाठी Command Prompt मध्ये कोणती कमांड वापरतात? / Which command-line utility tests the reachability of a host on an IP network and measures round-trip time?", options: ["ping", "ipconfig", "netstat", "tracert"], ans: 0 },
+                { q: "संगणकाचा स्वतःचा IP पत्ता, Subnet Mask आणि Default Gateway पाहण्यासाठी Windows मध्ये कोणती कमांड वापरतात? / Which Windows command displays the current TCP/IP network configuration values (IP address, Subnet Mask, Gateway)?", options: ["ipconfig (किंवा ipconfig /all)", "ping", "nslookup", "chkdsk"], ans: 0 },
+                { q: "डेटा पॅकेट आपल्या संगणकापासून लक्ष्य सर्व्हरपर्यंत (Destination) कोणत्या राऊटर्सवरून प्रवास करत जाते हे पाहण्यासाठी कोणती कमांड वापरतात? / Which Windows command traces the path and hops that packets take to reach a destination host?", options: ["tracert (Linux मध्ये traceroute)", "ping", "arp", "hostname"], ans: 0 },
+                { q: "संगणकावरील सक्रिय नेटवर्क कनेक्शन्स, ओपन पोर्ट्स आणि नेटवर्क स्टॅटिस्टिक्स पाहण्यासाठी कोणती कमांड वापरतात? / Which command-line tool displays active TCP connections, listening ports, and network statistics?", options: ["netstat", "nslookup", "pathping", "getmac"], ans: 0 },
+                { q: "डोमेन नेम सर्व्हरची (DNS) माहिती आणि एखाद्या वेबसाईटचा आयपी पत्ता शोधण्यासाठी कोणती कमांड वापरतात? / Which command-line tool queries Domain Name System (DNS) servers to find the IP address of a domain?", options: ["nslookup", "ipconfig", "netsh", "ping"], ans: 0 },
+                { q: "संगणकाच्या Network Interface Card चा प्रत्यक्ष MAC Address कमांड प्रॉम्प्टवर पाहण्यासाठी कोणती कमांड वापरतात? / Which Windows command displays the physical MAC address of network adapters?", options: ["getmac", "hostname", "ping", "route"], ans: 0 },
+                { q: "नेटवर्कमधील IP पत्त्यांचे आणि त्यांच्याशी संबंधित MAC पत्त्यांचे कोष्टक (Table) पाहण्यासाठी कोणती कमांड वापरतात? / Which command displays and modifies the IP-to-Physical (MAC) address translation tables?", options: ["arp -a", "dns -a", "net -a", "tcp -a"], ans: 0 },
+                { q: "वाय-फाय नेटवर्कचे सिग्नल व जवळपास उपलब्ध असलेले वाय-फाय चॅनेल्स तपासण्यासाठी कोणते ओपन-सोर्स/मोफत टूल वापरतात? / Which free/open-source tool is used to analyze Wi-Fi signal strength, channels, and wireless network packets?", options: ["वाय-फाय ॲनालायझर / वायरशार्क (Wi-Fi Analyzer / Wireshark)", "एमएस पेंट / MS Paint", "नोटपॅड / Notepad", "कॅल्क्युलेटर / Calculator"], ans: 0 },
+                { q: "कॉम्प्युटर स्क्रीनवर कोणतीही वेबसाईट उघडत नसेल आणि नेटवर्क आयकॉनवर पिवळा त्रिकोण दिसत असेल, तर सर्वात आधी काय तपासावे? / What is the first basic step when troubleshooting a 'No Internet Access' issue on a PC?", options: ["लॅन केबल, राऊटरचे दिवे आणि IP/DHCP सेटिंग्ज तपासणे / Check LAN cable connection, router lights, and IP/DHCP settings", "मॉनिटर बदलणे / Replace the monitor", "प्रिंटर बंद करणे / Turn off the printer", "कीबोर्ड साफ करणे / Clean the keyboard"], ans: 0 },
+                { q: "Windows मधील नेटवर्क समस्या आपोआप शोधून दुरुस्त करण्यासाठी कोणते बिल्ट-इन टूल वापरतात? / Which built-in Windows utility automatically diagnoses and repairs common network connection problems?", options: ["विंडोज नेटवर्क डायग्नोस्टिक्स (Troubleshoot problems) / Windows Network Diagnostics", "डिस्क डिफ्रॅगमेंट / Disk Defragmenter", "टास्क मॅनेजर / Task Manager", "कॅरेक्टर मॅप / Character Map"], ans: 0 }
+            ],
+               "Set 7: Internet, WWW, Web Browsers & Search Engines (61-70)": [
+                { q: "WWW चा पूर्ण विस्तार (Full Form) काय आहे आणि याचा शोध कोणी लावला? / What does WWW stand for and who invented it?", options: ["World Wide Web — टिम बर्नर्स-ली (Tim Berners-Lee)", "World Web Window — बिल गेट्स (Bill Gates)", "Wide World Web — स्टीव्ह जॉब्स (Steve Jobs)", "Web World Wide — चार्ल्स बॅबेज (Charles Babbage)"], ans: 0 },
+                { q: "इंटरनेटवरील कोणत्याही वेबपेजचा अद्वितीय पत्ता (उदा. https://iti.gov.in) काय म्हणून ओळखला जातो? / What is the unique web address used to locate a specific resource on the Internet called?", options: ["यूआरएल / URL (Uniform Resource Locator)", "मॅक / MAC", "एसक्यूएल / SQL", "सीपीयू / CPU"], ans: 0 },
+                { q: "वेबपेजेस उघडण्यासाठी व पाहण्यासाठी वापरल्या जाणाऱ्या सॉफ्टवेअरला (उदा. Chrome, Edge, Firefox) काय म्हणतात? / What is an application software used to access and view websites on the World Wide Web called?", options: ["वेब ब्राउझर / Web Browser", "सर्च इंजिन / Search Engine", "ऑपरेटिंग सिस्टीम / Operating System", "डेटाबेस / Database"], ans: 0 },
+                { q: "इंटरनेटवर कीवर्ड्स टाकून माहिती शोधण्यासाठी वापरल्या जाणाऱ्या वेबसाईटला (उदा. Google, Bing, DuckDuckGo) काय म्हणतात? / What is a web-based tool that helps users locate information on the World Wide Web using keywords called?", options: ["सर्च इंजिन / Search Engine", "वेब सर्व्हर / Web Server", "फायरवॉल / Firewall", "राऊटर / Router"], ans: 0 },
+                { q: "ग्राहकाला इंटरनेट सेवा पुरवणाऱ्या कंपनीला (उदा. Jio, Airtel, BSNL) काय म्हणतात? / What is an organization that provides individuals and businesses access to the Internet called?", options: ["आयएसपी / ISP (Internet Service Provider)", "डीएनएस / DNS (Domain Name System)", "आयपी / IP (Internet Protocol)", "एफटीपी / FTP (File Transfer Protocol)"], ans: 0 },
+                { q: "वेब ब्राउझरमध्ये ब्राउझिंग हिस्ट्री व कुकीज सेव्ह न करता खाजगीरीत्या इंटरनेट वापरण्याच्या मोडला काय म्हणतात? / Which browser mode allows private browsing without saving browsing history, cookies, or site data locally?", options: ["इनकॉग्निटो मोड / प्रायव्हेट ब्राउझिंग (Incognito / Private Mode)", "फुल स्क्रीन मोड / Full Screen Mode", "रीडिंग मोड / Reading Mode", "ऑफलाईन मोड / Offline Mode"], ans: 0 },
+                { q: "वेब ब्राउझरमध्ये कोणतेही वेबपेज पुन्हा लोड (Refresh/Reload) करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which function key reloads or refreshes the current webpage in a web browser?", options: ["F5 (किंवा Ctrl + R)", "F1", "F3", "F12"], ans: 0 },
+                { q: "वेबसाईट वापरकर्त्याच्या संगणकावर लहान टेक्स्ट फाईल्सच्या स्वरूपात साठवत असलेल्या माहितीला काय म्हणतात? / What are small text files stored on a user's computer by websites to remember login status and preferences called?", options: ["कुकीज / Cookies", "व्हायरस / Viruses", "स्पायवेअर / Spyware", "प्लगइन्स / Plugins"], ans: 0 },
+                { q: "आवडत्या वेबसाईटचा पत्ता भविष्यात सहज उघडण्यासाठी ब्राउझरमध्ये सेव्ह करून ठेवण्याला काय म्हणतात? / What feature in a web browser saves a webpage's URL for quick access later?", options: ["बुकमार्क / फेव्हरेट (Bookmark / Favorite)", "हिस्ट्री / History", "डाऊनलोड / Download", "कॅशे / Cache"], ans: 0 },
+                { q: "वेब ब्राउझरमध्ये नवीन टॅब (New Tab) उघडण्यासाठी कोणती शॉर्टकट की वापरतात? / Which keyboard shortcut opens a new tab in most modern web browsers?", options: ["Ctrl + T", "Ctrl + W", "Ctrl + H", "Ctrl + J"], ans: 0 }
+            ],
+               "Set 8: Domain Naming System (DNS) & Email Communication (71-80)": [
+                { q: "www.dvet.gov.in या डोमेन नावातील .gov आणि .in हे अनुक्रमे काय दर्शवतात? / In the domain name www.dvet.gov.in, what do .gov and .in represent?", options: ["सरकारी संस्था आणि भारत देश / Government organization and India (Country Code)", "व्यापारी संस्था आणि इंडोनेशिया / Commercial and Indonesia", "शैक्षणिक संस्था आणि इटली / Educational and Italy", "ना-नफा संस्था आणि इराण / Non-profit and Iran"], ans: 0 },
+                { q: "व्यापारी किंवा व्यावसायिक वेबसाईटसाठी वापरले जाणारे सर्वात सामान्य टॉप-लेव्हल डोमेन (TLD) कोणते? / Which Top-Level Domain (TLD) is primarily used for commercial websites?", options: [".com", ".edu", ".mil", ".org"], ans: 0 },
+                { q: "ईमेल पाठवण्यासाठी (Sending Email) कोणता मुख्य इंटरनेट प्रोटोकॉल वापरला जातो? / Which standard protocol is used for sending outgoing emails across the Internet?", options: ["एसएमटीपी / SMTP (Simple Mail Transfer Protocol)", "पीओपी३ / POP3 (Post Office Protocol 3)", "आयएमएपी / IMAP (Internet Message Access Protocol)", "एफटीपी / FTP (File Transfer Protocol)"], ans: 0 },
+                { q: "मेल सर्व्हरवरून ईमेल प्राप्त करण्यासाठी (Receiving Email) कोणते दोन प्रोटोकॉल वापरले जातात? / Which two protocols are used to retrieve or receive emails from a mail server?", options: ["POP3 आणि IMAP / POP3 and IMAP", "SMTP आणि HTTP / SMTP and HTTP", "FTP आणि DNS / FTP and DNS", "TCP आणि UDP / TCP and UDP"], ans: 0 },
+                { q: "ईमेल पाठवताना CC आणि BCC यांचे पूर्ण विस्तार अनुक्रमे काय आहेत? / What do CC and BCC stand for in Email communication?", options: ["Carbon Copy आणि Blind Carbon Copy", "Central Copy आणि Backup Carbon Copy", "Computer Copy आणि Basic Carbon Copy", "Current Copy आणि Blind Computer Copy"], ans: 0 },
+                { q: "ईमेलमधील इतर प्राप्तकर्त्यांना कोणाकोणाला ईमेल पाठवला आहे हे दिसू नये म्हणून प्राप्तकर्त्याचा पत्ता कुठे लिहितात? / Which field in an email hides recipients' email addresses from other recipients?", options: ["बीसीसी / BCC (Blind Carbon Copy)", "सीसी / CC (Carbon Copy)", "टू / To", "सब्जेक्ट / Subject"], ans: 0 },
+                { q: "ईमेलसोबत जोडलेल्या फोटो, PDF किंवा डॉक्युमेंट फाईलला काय म्हणतात? / What is a file (such as a PDF, image, or document) sent along with an email message called?", options: ["अटॅचमेंट / Attachment", "स्पॅम / Spam", "सिग्नेचर / Signature", "ड्राफ्ट / Draft"], ans: 0 },
+                { q: "नको असलेले किंवा जाहिरातींचे अनावश्यक ईमेल्स ज्या फोल्डरमध्ये आपोआप जमा होतात, त्याला काय म्हणतात? / Which email folder automatically stores unsolicited bulk or junk emails?", options: ["स्पॅम / जंक मेल (Spam / Junk Mail)", "इनबॉक्स / Inbox", "सेंट / Sent", "ड्राफ्ट्स / Drafts"], ans: 0 },
+                { q: "अर्धवट लिहिलेला ईमेल जो अद्याप पाठवलेला नाही, तो कोणत्या फोल्डरमध्ये सेव्ह राहतो? / Where are unfinished emails saved automatically before they are sent?", options: ["ड्राफ्ट्स / Drafts", "ट्रॅश / Trash", "इनबॉक्स / Inbox", "आउटबॉक्स / Outbox"], ans: 0 },
+                { q: "वैध ईमेल पत्त्यामध्ये युजरनेम आणि डोमेन नेम यांना वेगळे करण्यासाठी कोणते चिन्ह वापरतात? / Which symbol separates the username from the domain name in a valid email address?", options: ["@ (At the rate)", "# (Hash)", "& (Ampersand)", "$ (Dollar)"], ans: 0 }
+            ],
+              "Set 9: Video Conferencing, Screen Sharing & Digital Communication (81-90)": [
+                { q: "वेगवेगळ्या ठिकाणी असलेल्या व्यक्तींना इंटरनेटद्वारे थेट ऑडिओ आणि व्हिडिओ संवादाने जोडणाऱ्या तंत्रज्ञानाला काय म्हणतात? / Which technology allows people in different locations to hold face-to-face meetings with live audio and video over the Internet?", options: ["व्हिडिओ कॉन्फरन्सिंग / Video Conferencing", "टेलिप्रिंटिंग / Teleprinting", "फॅक्स / Fax", "पेजर / Pager"], ans: 0 },
+                { q: "खालीलपैकी कोणते ओपन-सोर्स (Open-Source) व्हिडिओ कॉन्फरन्सिंग आणि स्क्रीन शेअरिंग सॉफ्टवेअर आहे? / Which of the following is a popular open-source video conferencing and screen-sharing platform?", options: ["जित्सी मीट / बिगब्लूबटन (Jitsi Meet / BigBlueButton)", "एमएस वर्ड / MS Word", "कोरलड्रॉ / CorelDRAW", "टॅली / Tally"], ans: 0 },
+                { q: "ऑनलाइन मीटिंगमध्ये आपल्या कॉम्प्युटरच्या पडद्यावरील सादरीकरण इतर सहभागींना दाखवण्याच्या सुविधेला काय म्हणतात? / What is the feature in video conferencing tools that lets participants view your live computer screen called?", options: ["स्क्रीन शेअरिंग / Screen Sharing", "डिस्क क्लीनअप / Disk Cleanup", "स्प्लिट स्क्रीन / Split Screen", "स्क्रीन सेव्हर / Screen Saver"], ans: 0 },
+                { q: "व्हिडिओ कॉन्फरन्सिंग करण्यासाठी संगणकाला जोडलेली कोणती दोन मुख्य हार्डवेअर उपकरणे आवश्यक असतात? / Which two input hardware devices are essential for two-way audio-video conferencing on a desktop PC?", options: ["वेबकॅम आणि मायक्रोफोन / Webcam and Microphone", "प्रिंटर आणि स्कॅनर / Printer and Scanner", "प्लॉटर आणि जॉयस्टिक / Plotter and Joystick", "बारकोड रीडर आणि ओएमआर / Barcode Reader and OMR"], ans: 0 },
+                { q: "इंटरनेटद्वारे व्हॉइस कॉल आणि व्हिडिओ कॉल करण्यासाठी वापरल्या जाणाऱ्या मुख्य तंत्रज्ञानाला काय म्हणतात? / What does VoIP stand for in internet voice and video calling?", options: ["Voice over Internet Protocol", "Video over Internal Path", "Virtual Online Internet Phone", "Voice on Interface Port"], ans: 0 },
+                { q: "व्हिडिओ मीटिंगमध्ये आपण बोलत नसताना आजूबाजूचा आवाज इतरांना ऐकू जाऊ नये म्हणून कोणते बटण दाबतात? / Which control in a video call turns off your microphone so others cannot hear background noise?", options: ["म्यूट / Mute", "शेअर / Share", "रेकॉर्ड / Record", "लिव्ह / Leave"], ans: 0 },
+                { q: "दूरस्थ कॉम्प्युटरला (Remote PC) इंटरनेटद्वारे नियंत्रित करण्यासाठी व स्क्रीन शेअरिंगसाठी कोणते फ्री/ओपन-सोर्स टूल वापरतात? / Which tool allows remote desktop access and screen sharing for troubleshooting across the Internet?", options: ["एनीडेस्क / अल्ट्राव्हीएनसी / रस्टडेस्क (AnyDesk / UltraVNC / RustDesk)", "एमएस एक्सेल / MS Excel", "व्हीएलसी प्लेअर / VLC Media Player", "विनझिप / WinZip"], ans: 0 },
+                { q: "इंटरनेटवर तात्काळ मजकूर संदेश (Instant Messaging) पाठवण्यासाठी वापरल्या जाणाऱ्या साधनाला काय म्हणतात? / What is real-time text-based communication between two or more users over the Internet called?", options: ["इन्स्टंट मेसेजिंग / चॅटिंग (Instant Messaging / Chatting)", "ऑफलाईन मेल / Offline Mail", "बॅच प्रोसेसिंग / Batch Processing", "पॉडकास्टिंग / Podcasting"], ans: 0 },
+                { q: "ऑनलाइन क्लास किंवा सेमिनार वेबसाईटवर थेट आयोजित करण्याच्या प्रकाराला काय म्हणतात? / What is a live seminar, lecture, or workshop conducted over the Internet called?", options: ["वेबिनार / Webinar (Web-based Seminar)", "पॉडकास्ट / Podcast", "ब्लॉग / Blog", "विकी / Wiki"], ans: 0 },
+                { q: "स्पष्ट व्हिडिओ कॉन्फरन्सिंगसाठी इंटरनेट कनेक्शनचा कोणता घटक सर्वात महत्त्वाचा असतो? / Which internet connection metric determines how smoothly high-definition video streams without buffering?", options: ["बँडविड्थ / इंटरनेट स्पीड (Bandwidth / Internet Speed)", "हार्ड डिस्क आकार / Hard Disk Size", "प्रिंटर डीपीआय / Printer DPI", "कीबोर्ड लेआऊट / Keyboard Layout"], ans: 0 }
+            ],
+              "Set 10: Social Networking, Netiquette & Digital Communication (91-100)": [
+                { q: "लोकांना ऑनलाईन जोडण्यासाठी, विचार व फोटो शेअर करण्यासाठी वापरल्या जाणाऱ्या प्लॅटफॉर्म्सना (उदा. LinkedIn, Facebook, X) काय म्हणतात? / What are online platforms that enable users to build social networks, share content, and connect with others called?", options: ["सोशल नेटवर्किंग साईट्स / Social Networking Sites", "सर्च इंजिन / Search Engines", "ऑपरेटिंग सिस्टीम्स / Operating Systems", "अँटीव्हायरस / Antivirus"], ans: 0 },
+                { q: "व्यावसायिक नेटवर्क वाढवण्यासाठी आणि नोकरी शोधण्यासाठी वापरले जाणारे प्रमुख सोशल नेटवर्किंग प्लॅटफॉर्म कोणते? / Which social networking platform is specifically designed for professional networking, resumes, and job searching?", options: ["लिंक्डइन / LinkedIn", "पिंटरेस्ट / Pinterest", "स्नॅपचॅट / Snapchat", "टिकटॉक / TikTok"], ans: 0 },
+                { q: "इंटरनेट आणि सोशल मीडियावर संवाद साधताना पाळावयाच्या शिष्टाचार व सभ्यतेच्या नियमांना काय म्हणतात? / What are the rules of polite, respectful, and ethical behavior while communicating online called?", options: ["नेटिकेट्स / Netiquette (Internet Etiquette)", "हॅकिंग / Hacking", "स्पॅमिंग / Spamming", "फिशिंग / Phishing"], ans: 0 },
+                { q: "सोशल मीडिया अकाउंट हॅकिंगपासून वाचवण्यासाठी पासवर्डसोबत मोबाईलवर OTP येणाऱ्या सुरक्षा प्रणालीला काय म्हणतात? / Which security feature requires both a password and a temporary OTP code to log into an account?", options: ["टू-फॅक्टर ऑथेंटिकेशन / Two-Factor Authentication (2FA)", "ऑटो-लॉगिन / Auto-Login", "सिंगल साइन-ऑन / Single Sign-On", "कुकी सेव्हिंग / Cookie Saving"], ans: 0 },
+                { q: "ईमेल किंवा चॅटमध्ये संपूर्ण संदेश मोठ्या अक्षरांत (ALL CAPITAL LETTERS) लिहिणे नेटिकेट्सनुसार काय मानले जाते? / According to Netiquette, typing an entire message in ALL CAPITAL LETTERS is considered as what?", options: ["ओरडणे किंवा राग व्यक्त करणे / Shouting or yelling", "अत्यंत नम्रता / Extreme politeness", "पासवर्ड सुरक्षा / Password security", "अधिकृत सही / Official signature"], ans: 0 },
+                { q: "इंटरनेटवर एखाद्या व्यक्तीला जाणीवपूर्वक त्रास देणे, अपमान करणे किंवा धमकावणे या सायबर गुन्ह्याला काय म्हणतात? / What is the act of harassing, threatening, or humiliating someone using digital devices and social media called?", options: ["सायबर बुलिंग / Cyberbullying", "नेटवर्किंग / Networking", "ब्लॉगिंग / Blogging", "ई-कॉमर्स / E-Commerce"], ans: 0 },
+                { q: "इंटरनेटवर नियमितपणे माहितीपूर्ण लेख किंवा वैयक्तिक अनुभव प्रसिद्ध करण्याच्या वेबसाईटला काय म्हणतात? / What is an informational website or online journal displaying entries in reverse chronological order called?", options: ["ब्लॉग / Blog (Web Log)", "राऊटर / Router", "मोडेम / Modem", "कंपायलर / Compiler"], ans: 0 },
+                { q: "कोणीही सदस्य माहिती जोडू किंवा संपादित करू शकतो अशा सामूहिक ज्ञानकोश वेबसाईटला (उदा. Wikipedia) काय म्हणतात? / What is a collaborative website that allows users to add, modify, or delete content via a web browser called?", options: ["विकी / Wiki", "फायरवॉल / Firewall", "स्विच / Switch", "प्रॉक्सी / Proxy"], ans: 0 },
+                { q: "सोशल मीडियावर आपली खाजगी माहिती (फोन नंबर, घरचा पत्ता, जन्मदिनांक) सुरक्षित ठेवण्यासाठी काय करावे? / How should users protect their personal details on social networking platforms?", options: ["प्रायव्हसी सेटिंग्ज तपासून मर्यादित ठेवणे / Configure strict Privacy Settings and avoid oversharing personal info", "पासवर्ड सर्वांना सांगणे / Share passwords publicly", "प्रोफाईल नेहमी पब्लिक ठेवणे / Keep all private info public", "अनोळखी लिंक्सवर क्लिक करणे / Click unknown links"], ans: 0 },
+                { q: "आपण इंटरनेटवर जे काही सर्च करतो, पोस्ट करतो किंवा लाईक करतो त्याचा मागे राहणारा डिजिटल ठसा काय म्हणून ओळखला जातो? / What is the trail of data and online activity you leave behind while using the Internet called?", options: ["डिजिटल फूटप्रिंट / Digital Footprint", "डिजिटल सिग्नेचर / Digital Signature", "डिजिटल वॉटरमार्क / Digital Watermark", "डिजिटल सर्टिफिकेट / Digital Certificate"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch7Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch7Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                                                                      

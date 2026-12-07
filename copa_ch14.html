@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 14 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COPA - Chapter 14</h1>
+        <p>Python Programming Language</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const ch14Sets = {
+            "Set 1: Introduction to Python, History, Features & Setup (1-10)": [
+                { q: "पायथन (Python) प्रोग्रॅमिंग भाषेचा शोध कोणी आणि कोणत्या वर्षी लावला? / Who developed the Python programming language and when was it first released?", options: ["गुइडो व्हॅन रोसम / Guido van Rossum (1991)", "डेनिस रिची / Dennis Ritchie (1972)", "जेम्स गोस्लिंग / James Gosling (1995)", "ब्योर्न स्ट्राउस्ट्रप / Bjarne Stroustrup (1985)"], ans: 0 },
+                { q: "Python ही कोणत्या प्रकारची प्रोग्रॅमिंग भाषा आहे? / Which of the following best describes the Python programming language?", options: ["हाय-लेव्हल, इंटरप्रिटेड आणि ऑब्जेक्ट-ओरिएंटेड भाषा / High-level, interpreted, general-purpose language", "लो-लेव्हल मशीन कोड भाषा / Low-level machine code language", "फक्त असेंब्ली भाषा / Only an assembly language", "हार्डवेअर सर्किट भाषा / Hardware circuit language"], ans: 0 },
+                { q: "पायथन प्रोग्रॅम फाईलचे अधिकृत फाईल एक्स्टेंशन कोणते असते? / What is the standard file extension for saving Python source code files?", options: [".py", ".pt", ".pyt", ".python"], ans: 0 },
+                { q: "Windows मध्ये Command Prompt वरून कोठूनही Python चालवण्यासाठी इन्स्टॉलेशन करताना कोणता पर्याय निवडणे आवश्यक असते? / Which checkbox should be selected during Python installation on Windows to run Python from any directory?", options: ["Add Python to PATH", "Disable Python Shell", "Remove PIP", "Lock System Folder"], ans: 0 },
+                { q: "Python च्या अधिकृत डिफॉल्ट डेव्हलपमेंट एन्व्हायर्नमेंटचे (IDE) नाव काय आहे? / What is the name of Python default built-in Integrated Development and Learning Environment?", options: ["IDLE", "MS Paint", "Notepad++", "Turbo C"], ans: 0 },
+                { q: "Python मध्ये कोडचे ब्लॉक्स (उदा. if, for, function) वेगळे दाखवण्यासाठी कशाचा वापर केला जातो? / How does Python define code blocks instead of curly braces { }?", options: ["इंडेंटेशन / Indentation (Whitespace at the beginning of a line)", "सेमीकोलन / Semicolons (;)", "हॅशटॅग / Hashtags (#)", "चौकोनी कंस / Square brackets [ ]"], ans: 0 },
+                { q: "Python मध्ये एक-ओळीची टिप्पणी (Single-line Comment) लिहिण्यासाठी कोणते चिन्ह वापरतात? / Which symbol is used to write a single-line comment in Python?", options: ["# (Hash symbol)", "// (Double slash)", "/* ... */", "-- (Double dash)"], ans: 0 },
+                { q: "Python मध्ये मल्टी-लाईन डॉक्युमेंटेशन स्ट्रिंग (Docstring) कशात लिहितात? / How are multi-line documentation strings (Docstrings) enclosed in Python?", options: ["तीन एकेरी अवतरण चिन्हांमध्ये / Triple single quotes (''' ... ''')", "फक्त गोल कंसात / Only parentheses ( )", "फक्त सेमीकोलनमध्ये / Only semicolons ; ;", "फक्त हॅश चिन्हात / Only single #"], ans: 0 },
+                { q: "Python पॅकेजेस आणि लायब्ररी इन्स्टॉल करण्यासाठी कोणते मानक टूल वापरले जाते? / Which standard package manager is used to install external libraries in Python?", options: ["PIP (Pip Installs Packages)", "ZIP", "BMP", "BIOS"], ans: 0 },
+                { q: "Command Line वर सध्या इन्स्टॉल केलेली Python आवृत्ती (Version) तपासण्यासाठी कोणती कमांड वापरतात? / Which command checks the installed Python version in the terminal or command prompt?", options: ["python --version", "python --delete", "python --format", "python --close"], ans: 0 }
+            ],
+                        "Set 2: Variables, Data Types, Casting & Input/Output (11-20)": [
+                { q: "Python मध्ये व्हेरिएबल (Variable) तयार करण्यासाठी त्याचा डेटा टाईप आधी जाहीर करावा लागतो का? / Does Python require explicit variable type declaration before assigning a value?", options: ["नाही, मूल्य दिल्यावर Python आपोआप डेटा टाईप ओळखते / No, Python is dynamically typed", "होय, प्रत्येक वेळी int किंवा char लिहावे लागते / Yes, explicit declaration is mandatory", "फक्त संख्यांसाठी लिहावे लागते / Only for numbers", "Python मध्ये व्हेरिएबल्स नसतात / Python has no variables"], ans: 0 },
+                { q: "खालीलपैकी कोणते व्हेरिएबलचे नाव Python मध्ये अवैध (Invalid) आहे? / Which of the following variable names is invalid in Python?", options: ["2student_name", "student_name", "_student_name", "studentName2"], ans: 0 },
+                { q: "Python मधील व्हेरिएबल्सची नावे Case-Sensitive असतात याचा अर्थ काय? / What does it mean that Python variable names are case-sensitive?", options: ["age, Age आणि AGE हे तीन वेगवेगळे व्हेरिएबल्स मानले जातात / age, Age, and AGE are three distinct variables", "फक्त कॅपिटल अक्षरेच चालतात / Only uppercase letters are allowed", "सर्व नावे आपोआप लहान अक्षरात बदलतात / All names convert to lowercase", "नावात फक्त अंकच वापरता येतात / Only numbers can be used"], ans: 0 },
+                { q: "एखाद्या व्हेरिएबलचा डेटा टाईप तपासण्यासाठी Python मध्ये कोणते इन-बिल्ट फंक्शन वापरतात? / Which built-in Python function returns the data type of a variable or object?", options: ["type()", "datatype()", "typeof()", "check()"], ans: 0 },
+                { q: "एका डेटा टाईपचे दुसऱ्या डेटा टाईपमध्ये रूपांतर करण्याच्या प्रक्रियेला (उदा. int('25')) काय म्हणतात? / What is converting a value from one data type to another called in Python?", options: ["टाईप कास्टिंग / Type Casting", "टाईप प्रिंटिंग / Type Printing", "डेटा डिलीशन / Data Deletion", "कोड सॉर्टिंग / Code Sorting"], ans: 0 },
+                { q: "Python मध्ये bool (Boolean) डेटा टाईपची कोणती दोन मूल्ये असतात? / What are the only two possible values of the Boolean (bool) data type in Python?", options: ["True आणि False", "Yes आणि No", "On आणि Off", "Right आणि Wrong"], ans: 0 },
+                { q: "वापरकर्त्याकडून कीबोर्डद्वारे माहिती घेण्यासाठी कोणते फंक्शन वापरतात? / Which built-in function reads user input from the keyboard in Python?", options: ["input() (नेहमी String स्वरूपात मूल्य परत करते)", "scanf()", "read()", "getkey()"], ans: 0 },
+                { q: "स्क्रीनवर मजकूर किंवा व्हेरिएबलचे मूल्य दाखवण्यासाठी कोणते फंक्शन वापरतात? / Which built-in function displays output on the console in Python?", options: ["print()", "echo()", "show()", "display()"], ans: 0 },
+                { q: "Python मध्ये print(10, 20, 30, sep='-') या कोडचे आउटपुट काय येईल? / What will be the output of print(10, 20, 30, sep='-') in Python?", options: ["10-20-30", "10 20 30", "10,20,30", "60"], ans: 0 },
+                { q: "Python मध्ये एकाच ओळीत अनेक व्हेरिएबल्सना मूल्ये देण्याची योग्य पद्धत कोणती? / Which statement correctly assigns values to multiple variables in a single line in Python?", options: ["x, y, z = 10, 20, 30", "x = 10; y = 20; z = 30", "x, y, z == 10, 20, 30", "10, 20, 30 = x, y, z"], ans: 0 }
+            ],
+                        "Set 3: Python Operators & Operator Precedence (21-30)": [
+                { q: "दोन संख्यांचा भागाकार करून फक्त पूर्णांक भाग (Floor Division) मिळवण्यासाठी कोणता ऑपरेटर वापरतात? / Which arithmetic operator performs floor division in Python?", options: ["//", "/", "%", "**"], ans: 0 },
+                { q: "Python मध्ये घातांक (Exponentiation / Power — उदा. 2 चा घन) काढण्यासाठी कोणता ऑपरेटर वापरतात? / Which operator calculates the power (exponentiation) of a number in Python?", options: ["**", "^", "//", "%%"], ans: 0 },
+                { q: "भागाकार केल्यानंतर उरणारी बाकी (Remainder) मिळवण्यासाठी कोणता ऑपरेटर वापरतात? / Which operator returns the remainder of a division in Python?", options: ["% (Modulus)", "/", "//", "&"], ans: 0 },
+                { q: "दोन मूल्ये समान आहेत की नाहीत हे तपासण्यासाठी कोणता तुलनात्मक ऑपरेटर वापरतात? / Which operator checks whether two values are equal in Python?", options: ["==", "=", "!=", "==="], ans: 0 },
+                { q: "Python मधील तीन मुख्य लॉजिकल ऑपरेटर्स (Logical Operators) कोणते आहेत? / What are the three logical operators in Python?", options: ["and, or, not", "&&, ||, !", "if, else, elif", "in, is, as"], ans: 0 },
+                { q: "एखादा घटक लिस्ट किंवा स्ट्रिंगमध्ये आहे की नाही हे तपासण्यासाठी कोणता Membership Operator वापरतात? / Which membership operator checks if a value exists inside a sequence?", options: ["in", "is", "has", "contains"], ans: 0 },
+                { q: "दोन व्हेरिएबल्स मेमरीमधील एकाच ऑब्जेक्टकडे निर्देश करतात की नाही हे तपासण्यासाठी कोणता Identity Operator वापरतात? / Which identity operator checks whether two variables refer to the exact same object in memory?", options: ["is", "in", "==", "equals"], ans: 0 },
+                { q: "Operator Precedence नुसार print(10 + 5 * 2) याचे अचूक उत्तर काय येईल? / Based on Python operator precedence, what is the output of print(10 + 5 * 2)?", options: ["20", "30", "17", "25"], ans: 0 },
+                { q: "Python च्या ऑपरेटर प्राधान्यक्रमामध्ये (Operator Precedence) सर्वात जास्त प्राधान्य कशाला असते? / Which element has the highest precedence in Python expressions?", options: ["कंस / Parentheses ( )", "बेरीज / Addition +", "गुणाकार / Multiplication *", "भागाकार / Division /"], ans: 0 },
+                { q: "x += 5 या Assignment Operator चा अर्थ काय आहे? / What is x += 5 equivalent to in Python?", options: ["x = x + 5", "x = 5", "x == 5", "x = x - 5"], ans: 0 }
+            ],
+                        "Set 4: Conditional Statements & Loops (Control Flow) (31-40)": [
+                { q: "Python मध्ये एकापेक्षा जास्त अटी तपासण्यासाठी else if ऐवजी कोणता कीवर्ड वापरतात? / Which keyword does Python use instead of else if to check multiple conditions?", options: ["elif", "elseif", "else if", "if else"], ans: 0 },
+                { q: "Sequence (उदा. List, Tuple, String किंवा range()) मधील प्रत्येक घटकावर पुनरावृत्ती करण्यासाठी कोणता लूप वापरतात? / Which loop iterates over a sequence in Python?", options: ["for loop", "do-while loop", "repeat-until loop", "switch loop"], ans: 0 },
+                { q: "जोवर दिलेली अट सत्य (True) आहे तोवर कोड ब्लॉक पुन्हा-पुन्हा चालवण्यासाठी कोणता लूप वापरतात? / Which loop repeatedly executes a block of code while a condition remains True?", options: ["while loop", "if statement", "def block", "try block"], ans: 0 },
+                { q: "Python मधील range(1, 6) या फंक्शनमधून कोणते अंक तयार होतात? / Which sequence of numbers is generated by range(1, 6) in Python?", options: ["1, 2, 3, 4, 5", "1, 2, 3, 4, 5, 6", "0, 1, 2, 3, 4, 5", "2, 3, 4, 5, 6"], ans: 0 },
+                { q: "लूप पूर्ण होण्याआधीच तात्काळ थांबवून लूपच्या बाहेर पडण्यासाठी कोणते कंट्रोल स्टेटमेंट वापरतात? / Which control statement immediately terminates the current loop?", options: ["break", "continue", "pass", "stop"], ans: 0 },
+                { q: "लूपमधील सध्याची फेरी (Current Iteration) मध्येच सोडून पुढच्या फेरीवर जाण्यासाठी कोणते स्टेटमेंट वापरतात? / Which control statement skips the rest of the current iteration and moves to the next one?", options: ["continue", "break", "exit", "return"], ans: 0 },
+                { q: "Python मध्ये रिकामा कोड ब्लॉक लिहिताना सिंटॅक्स एरर येऊ नये म्हणून कोणते प्लेसहोल्डर स्टेटमेंट वापरतात? / Which null statement acts as a placeholder in empty code blocks?", options: ["pass", "skip", "empty", "void"], ans: 0 },
+                { q: "खालील कोडचे आउटपुट काय येईल: for i in range(3): print(i)? / What will be the output of for i in range(3): print(i)?", options: ["0, 1, 2 (प्रत्येक अंक नवीन ओळीवर)", "1, 2, 3", "0, 1, 2, 3", "3"], ans: 0 },
+                { q: "जर while लूपमधील अट कधीच False झाली नाही, तर काय घडते? / What happens if the condition in a while loop never becomes False?", options: ["अनंत लूप / Infinite Loop तयार होतो", "प्रोग्रॅम १ सेकंदात बंद होतो / Program stops in 1 second", "संगणक रीस्टार्ट होतो / Computer restarts", "काहीच आउटपुट येत नाही / No output is produced"], ans: 0 },
+                { q: "Python मध्ये एका ओळीत शॉर्टहँड if-else कसा लिहितात? / How is a single-line conditional expression written in Python?", options: ["result = 'Pass' if marks >= 35 else 'Fail'", "if marks >= 35 ? 'Pass' : 'Fail'", "result = marks >= 35 then 'Pass' else 'Fail'", "switch(marks) case 35"], ans: 0 }
+            ],
+                        "Set 5: String Manipulation & Formatting (41-50)": [
+                { q: "Python मध्ये स्ट्रिंगची लांबी (एकूण अक्षरांची संख्या) मोजण्यासाठी कोणते फंक्शन वापरतात? / Which built-in function returns the total number of characters in a string?", options: ["len()", "length()", "count()", "size()"], ans: 0 },
+                { q: "Python मध्ये स्ट्रिंग मधील पहिल्या अक्षराचा इंडेक्स (Index) कोणता असतो? / What is the index number of the first character in a Python string?", options: ["0", "1", "-1", "2"], ans: 0 },
+                { q: "s = 'COPA' असल्यास s[1:3] या String Slicing चे आउटपुट काय येईल? / If s = 'COPA', what will be the output of s[1:3]?", options: ["'OP'", "'CO'", "'OPA'", "'COP'"], ans: 0 },
+                { q: "स्ट्रिंगच्या सुरुवातीचे आणि शेवटचे अनावश्यक रिकामे स्पेसेस काढून टाकण्यासाठी कोणती मेथड वापरतात? / Which string method removes leading and trailing whitespace characters?", options: ["strip()", "trim()", "clean()", "cut()"], ans: 0 },
+                { q: "स्ट्रिंगमधील सर्व अक्षरे मोठ्या लिपीत (Capital Letters) करण्यासाठी कोणती मेथड वापरतात? / Which method converts all characters in a string to uppercase?", options: ["upper()", "capitalize()", "toupper()", "caps()"], ans: 0 },
+                { q: "स्ट्रिंगमधील एखादा शब्द बदलून दुसरा शब्द टाकण्यासाठी कोणती मेथड वापरतात? / Which string method replaces a specified phrase with another phrase?", options: ["replace()", "change()", "swap()", "edit()"], ans: 0 },
+                { q: "स्ट्रिंगचे ठराविक चिन्हावरून तुकडे करून त्याची List तयार करण्यासाठी कोणती मेथड वापरतात? / Which string method splits a string into a list based on a separator?", options: ["split()", "join()", "break()", "divide()"], ans: 0 },
+                { q: "Python Strings या 'Immutable' असतात याचा अर्थ काय? / What does it mean that Python strings are immutable?", options: ["एकदा स्ट्रिंग तयार झाल्यावर तिच्यातील थेट एखादे अक्षर बदलता येत नाही / Strings cannot be modified in place after creation", "स्ट्रिंग प्रिंट करता येत नाही / Strings cannot be printed", "स्ट्रिंगमध्ये फक्त अंकच चालतात / Strings hold only numbers", "स्ट्रिंग डिलीट करता येत नाही / Strings cannot be deleted"], ans: 0 },
+                { q: "Python 3.6+ मध्ये स्ट्रिंगच्या आत व्हेरिएबल्सची मूल्ये थेट जोडण्यासाठी कोणती आधुनिक पद्धत वापरतात? / Which modern string formatting syntax prefixes a string with f to embed expressions inside { }?", options: ["f-strings (उदा. f'Hello {name}')", "p-strings", "c-strings", "x-strings"], ans: 0 },
+                { q: "स्ट्रिंगच्या आत नवीन ओळ (New Line) आणि टॅब स्पेस (Tab) देण्यासाठी कोणते Escape Characters वापरतात? / Which escape sequences represent a newline and a horizontal tab in Python?", options: ["\\n आणि \\t", "/n आणि /t", "#n आणि #t", "@n आणि @t"], ans: 0 }
+            ],
+                     "Set 6: Lists, Tuples, Sets, Dictionaries & Arrays (51-60)": [
+                { q: "Python मध्ये कोणता डेटा प्रकार क्रमबद्ध (Ordered), बदलता येणारा (Mutable) आणि चौकोनी कंसात [ ] लिहिला जातो? / Which Python data structure is ordered, mutable, allows duplicates, and is written using square brackets [ ]?", options: ["List (लिस्ट)", "Tuple (ट्युपल)", "Set (सेट)", "Dictionary (डिक्शनरी)"], ans: 0 },
+                { q: "Python मध्ये कोणता डेटा प्रकार अपरिवर्तनीय (Immutable — एकदा तयार केल्यावर बदलता न येणारा) आणि गोल कंसात ( ) लिहिला जातो? / Which Python collection is ordered, immutable, and written using parentheses ( )?", options: ["Tuple (ट्युपल)", "List (लिस्ट)", "Dictionary (डिक्शनरी)", "Set (सेट)"], ans: 0 },
+                { q: "ज्या डेटा स्ट्रक्चरमध्ये डुप्लिकेट (पुनरावृत्ती झालेले) घटक साठवले जात नाहीत आणि जे महिरपी कंसात { } लिहिले जाते, त्याला काय म्हणतात? / Which Python collection stores unique elements without duplicates and is unordered?", options: ["Set (सेट)", "List (लिस्ट)", "Tuple (ट्युपल)", "String (स्ट्रिंग)"], ans: 0 },
+                { q: "Key-Value जोड्यांच्या (उदा. {'name': 'Amit', 'age': 20}) स्वरूपात डेटा साठवण्यासाठी कोणता डेटा प्रकार वापरतात? / Which Python data structure stores data in key: value pairs?", options: ["Dictionary (डिक्शनरी)", "Tuple (ट्युपल)", "List (लिस्ट)", "Array (ॲरे)"], ans: 0 },
+                { q: "List च्या अगदी शेवटी नवीन घटक जोडण्यासाठी कोणती मेथड वापरतात? / Which list method adds a single element to the end of an existing list?", options: ["append()", "add()", "push()", "attach()"], ans: 0 },
+                { q: "List मधील ठराविक इंडेक्सवरील घटक काढून टाकण्यासाठी आणि तो परत मिळवण्यासाठी कोणती मेथड वापरतात? / Which list method removes and returns the element at a given index (or the last element if no index is specified)?", options: ["pop()", "cut()", "erase()", "drop()"], ans: 0 },
+                { q: "रिकामा Set तयार करण्यासाठी Python मध्ये कोणती पद्धत वापरावी? (कारण {} ने रिकामा Dictionary तयार होतो) / How do you create an empty set in Python?", options: ["set()", "{}", "[]", "()"], ans: 0 },
+                { q: "Dictionary मधील सर्व Keys मिळवण्यासाठी कोणती मेथड वापरतात? / Which dictionary method returns a view object containing all the keys?", options: ["keys()", "values()", "items()", "get()"], ans: 0 },
+                { q: "Python मध्ये एकाच डेटा टाईपचे घटक कार्यक्षमतेने साठवण्यासाठी कोणते इन-बिल्ट मॉड्यूल Array तयार करते? / Which built-in Python module is used to create type-restricted arrays?", options: ["array मॉड्यूल (किंवा वैज्ञानिक गणनेसाठी NumPy)", "math मॉड्यूल", "random मॉड्यूल", "os मॉड्यूल"], ans: 0 },
+                { q: "nums = [10, 20, 30, 40] असल्यास nums[-1] चे आउटपुट काय येईल? / If nums =, what is the output of nums[-1]?", options: ["40", "10", "30", "Error"], ans: 0 }
+            ],
+                        "Set 7: Comprehensions & Iterators (61-70)": [
+                { q: "एका ओळीत संक्षिप्त पद्धतीने नवीन List तयार करण्याच्या Python तंत्राला काय म्हणतात? / What is the concise, single-line syntax for creating a new list from an existing iterable in Python called?", options: ["List Comprehension", "List Compression", "List Deletion", "List Encryption"], ans: 0 },
+                { q: "[x*2 for x in range(1, 4)] या List Comprehension चे अचूक आउटपुट काय येईल? / What will be the output of [x*2 for x in range(1, 4)]?", options: ["[2, 4, 6]", "[1, 2, 3]", "[2, 4, 6, 8]", "[1, 4, 9]"], ans: 0 },
+                { q: "Dictionary Comprehension साठी कोणते कंस वापरले जातात? / Which brackets are used to write a Dictionary Comprehension in Python?", options: ["{ } (महिरपी कंस — उदा. {x: x**2 for x in range(3)})", "[ ]", "( )", "< >"], ans: 0 },
+                { q: "Set Comprehension आणि Dictionary Comprehension यांमध्ये कोणता मुख्य फरक आहे? / What is the main syntax difference between Set Comprehension and Dictionary Comprehension?", options: ["Dictionary Comprehension मध्ये key: value असा कोलन (:) असतो, तर Set Comprehension मध्ये फक्त एकच मूल्य असते", "Set Comprehension चौकोनी कंसात लिहितात", "Dictionary Comprehension गोल कंसात लिहितात", "दोन्हीमध्ये काहीच फरक नाही"], ans: 0 },
+                { q: "Python मध्ये (x for x in range(5)) असे गोल कंसात लिहिल्यास काय तयार होते? / What does (x for x in range(5)) create in Python?", options: ["Generator Expression (जनरेटर एक्स्प्रेशन)", "Tuple Comprehension", "List", "Set"], ans: 0 },
+                { q: "Python मधील Iterator ऑब्जेक्ट तयार करण्यासाठी कोणते इन-बिल्ट फंक्शन वापरतात? / Which built-in function returns an iterator from an iterable object?", options: ["iter()", "next()", "loop()", "step()"], ans: 0 },
+                { q: "Iterator मधील पुढील घटक क्रमाने मिळवण्यासाठी कोणते इन-बिल्ट फंक्शन वापरतात? / Which built-in function retrieves the next item from an iterator?", options: ["next()", "iter()", "forward()", "move()"], ans: 0 },
+                { q: "जेव्हा Iterator मधील सर्व घटक संपतात तेव्हा Python कोणता Exception (एरर) देते? / Which exception is raised by next() when there are no more items left in an iterator?", options: ["StopIteration", "ValueError", "IndexError", "KeyError"], ans: 0 },
+                { q: "खालीलपैकी कोणते घटक Python मध्ये 'Iterable' आहेत? / Which of the following objects are iterable in Python?", options: ["List, Tuple, String, Set आणि Dictionary (सर्व)", "फक्त Integer (int)", "फक्त Float (float)", "फक्त Boolean (bool)"], ans: 0 },
+                { q: "फक्त सम संख्या (Even Numbers) निवडण्यासाठी कोणते List Comprehension बरोबर आहे? / Which List Comprehension correctly filters only even numbers from nums?", options: ["[x for x in nums if x % 2 == 0]", "[x if x % 2 == 0 for x in nums]", "[for x in nums: x % 2 == 0]", "{x for x in nums if x % 2 == 0}"], ans: 0 }
+            ],
+                        "Set 8: Built-in Modules — math, datetime, random, os (71-80)": [
+                { q: "बाहेरील किंवा इन-बिल्ट मॉड्यूल प्रोग्रॅममध्ये समाविष्ट करण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword is used to include a module in a Python program?", options: ["import", "include", "using", "require"], ans: 0 },
+                { q: "वर्गमूळ (Square Root) काढण्यासाठी math मॉड्यूलमधील कोणते फंक्शन वापरतात? / Which function from the math module returns the square root of a number?", options: ["math.sqrt()", "math.root()", "math.sq()", "math.pow2()"], ans: 0 },
+                { q: "दशांश अपूर्णांक संख्या वरच्या पूर्णांकात (Round Up) करण्यासाठी math मॉड्यूलमधील कोणते फंक्शन वापरतात? / Which math function rounds a number upward to its nearest integer?", options: ["math.ceil() (आणि खालच्या पूर्णांकासाठी math.floor())", "math.down()", "math.cut()", "math.trim()"], ans: 0 },
+                { q: "math.pi या कॉन्स्टंटचे अंदाजे मूल्य किती असते? / What is the approximate value returned by math.pi?", options: ["3.141592...", "2.71828", "1.41421", "9.8"], ans: 0 },
+                { q: "सध्याची तारीख आणि अचूक वेळ (Current Date and Time) मिळवण्यासाठी datetime मॉड्यूलमधील कोणती मेथड वापरतात? / Which method in the datetime module returns the current local date and time?", options: ["datetime.datetime.now()", "datetime.today_time()", "datetime.clock()", "datetime.current()"], ans: 0 },
+                { q: "datetime ऑब्जेक्टचे ठराविक फॉरमॅटमध्ये (उदा. 'DD-MM-YYYY' किंवा दिवसाचे नाव) रूपांतर करण्यासाठी कोणती मेथड वापरतात? / Which method formats a datetime object into a readable string?", options: ["strftime()", "strptime()", "strdate()", "formatdate()"], ans: 0 },
+                { q: "दिलेल्या रेंजमधून यादृच्छिक पूर्णांक (Random Integer) निवडण्यासाठी random मॉड्यूलमधील कोणते फंक्शन वापरतात? / Which function in the random module returns a random integer between two specified numbers (inclusive)?", options: ["random.randint(a, b)", "random.choose(a, b)", "random.pick(a, b)", "random.number(a, b)"], ans: 0 },
+                { q: "सध्या कार्यरत असलेली डिरेक्टरी (Current Working Directory) तपासण्यासाठी os मॉड्यूलमधील कोणते फंक्शन वापरतात? / Which function from the os module returns the current working directory path?", options: ["os.getcwd()", "os.pwd()", "os.dir()", "os.path()"], ans: 0 },
+                { q: "मॉड्यूलला लहान टोपणनाव (Alias) देण्यासाठी कोणता कीवर्ड वापरतात? (उदा. import math as m) / Which keyword creates an alias when importing a module?", options: ["as", "is", "for", "in"], ans: 0 },
+                { q: "मॉड्यूलमधील फक्त एकच विशिष्ट फंक्शन इम्पोर्ट करण्यासाठी कोणती रचना वापरतात? / Which syntax imports only a specific function from a module?", options: ["from math import sqrt", "import sqrt from math", "get math.sqrt", "using math.sqrt"], ans: 0 }
+            ],
+                        "Set 9: File Handling & Exception Handling (81-90)": [
+                { q: "Python मध्ये फाईल उघडण्यासाठी कोणते इन-बिल्ट फंक्शन वापरतात? / Which built-in function is used to open a file in Python?", options: ["open()", "file()", "readfile()", "load()"], ans: 0 },
+                { q: "open('data.txt', 'r') मधील 'r' या मोडचा अर्थ काय आहे? / What does the 'r' mode specify in open('data.txt', 'r')?", options: ["Read mode (फाईल फक्त वाचण्यासाठी उघडणे — हा डिफॉल्ट मोड आहे)", "Rename mode", "Remove mode", "Run mode"], ans: 0 },
+                { q: "जुना मजकूर न पुसता फाईलच्या शेवटी नवीन मजकूर जोडण्यासाठी कोणता फाईल मोड वापरतात? / Which file mode opens a file to add new content at the end without erasing existing data?", options: ["'a' (Append mode)", "'w' (Write mode — जुना डेटा पुसून टाकते)", "'x' (Exclusive creation mode)", "'r' (Read mode)"], ans: 0 },
+                { q: "नवीन फाईल तयार करण्यासाठी आणि जर ती फाईल आधीच अस्तित्वात असेल तर एरर देण्यासाठी कोणता मोड वापरतात? / Which file mode creates a new file and raises an error if the file already exists?", options: ["'x'", "'w'", "'a'", "'r'"], ans: 0 },
+                { q: "फाईलमधील सर्व ओळी वाचून त्यांची एक List तयार करण्यासाठी कोणती मेथड वापरतात? / Which file method reads all lines of a file and returns them as a list of strings?", options: ["readlines()", "readline()", "read()", "getlines()"], ans: 0 },
+                { q: "फाईल उघडल्यानंतर काम झाल्यावर ती आपोआप सुरक्षितपणे बंद (Auto-close) व्हावी यासाठी कोणता कीवर्ड वापरणे सर्वोत्तम मानले जाते? / Which statement ensures a file is automatically closed after its block finishes executing?", options: ["with statement (उदा. with open('file.txt') as f:)", "for statement", "while statement", "def statement"], ans: 0 },
+                { q: "उघडलेली फाईल बंद करण्यासाठी कोणती मेथड वापरतात? / Which method explicitly closes an opened file object?", options: ["close()", "end()", "stop()", "exit()"], ans: 0 },
+                { q: "Python मध्ये Run-time Errors (Exceptions) हाताळण्यासाठी कोणते कीवर्ड ब्लॉक्स वापरतात? / Which blocks are used in Python to catch and handle runtime exceptions?", options: ["try आणि except", "if आणि else", "do आणि catch", "check आणि error"], ans: 0 },
+                { q: "try-except ब्लॉकमध्ये एरर येवो किंवा न येवो, शेवटी नेहमीच कार्यान्वित होणारा ब्लॉक कोणता? / Which optional block in exception handling executes regardless of whether an exception occurred?", options: ["finally", "always", "last", "after"], ans: 0 },
+                { q: "फाईल डिस्कवरून कायमची डिलीट करण्यासाठी os मॉड्यूलमधील कोणते फंक्शन वापरतात? / Which function in the os module deletes a file from the disk?", options: ["os.remove()", "os.delete()", "os.erase()", "os.clear()"], ans: 0 }
+            ],
+                        "Set 10: Functions & Practical Skills — Snapshot, Word & Dashboard (91-100)": [
+                { q: "Python मध्ये स्वतःचे फंक्शन (User-defined Function) तयार करण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword is used to define a function in Python?", options: ["def", "function", "func", "define"], ans: 0 },
+                { q: "फंक्शनमधून कॉल करणाऱ्या ठिकाणी उत्तर परत पाठवण्यासाठी कोणता कीवर्ड वापरतात? / Which statement exits a function and sends a value back to the caller?", options: ["return", "back", "send", "output"], ans: 0 },
+                { q: "एका ओळीचे छोटे अनामिक फंक्शन (Anonymous Function) तयार करण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword creates a small, single-expression anonymous function in Python?", options: ["lambda", "anon", "inline", "short"], ans: 0 },
+                { q: "वेबपेजचा स्क्रीनशॉट (Snapshot) स्वयंचलितपणे घेण्यासाठी Python मध्ये कोणते ब्राउझर ऑटोमेशन टूल वापरले जाते? (Skill 173) / Which Python library is commonly used to automate a web browser and capture a webpage screenshot?", options: ["Selenium (किंवा Playwright)", "math", "calendar", "statistics"], ans: 0 },
+                { q: "वेबपेजचा घेतलेला स्क्रीनशॉट (Image) MS Word (.docx) फाईलमध्ये अपलोड/समाविष्ट करण्यासाठी कोणती Python लायब्ररी वापरली जाते? (Skill 173) / Which Python library is used to create and insert images into Microsoft Word (.docx) documents?", options: ["python-docx (docx module)", "pyaudio", "turtle", "random"], ans: 0 },
+                { q: "Python वापरून वेब डॅशबोर्ड (Dashboard Webpage) तयार करण्यासाठी कोणते लोकप्रिय वेब फ्रेमवर्क वापरले जातात? (Skill 174) / Which Python frameworks are widely used to build interactive web dashboards?", options: ["Streamlit, Dash (Plotly) किंवा Flask", "Notepad आणि Paint", "WinZip आणि VLC", "BIOS आणि CMOS"], ans: 0 },
+                { q: "डेटा सायन्स आणि डॅशबोर्डमध्ये बार चार्ट, लाईन चार्ट आणि पाय चार्ट काढण्यासाठी कोणती Python लायब्ररी सर्वाधिक प्रसिद्ध आहे? / Which Python library is most widely used for plotting graphs and charts?", options: ["Matplotlib (आणि Plotly / Seaborn)", "os", "sys", "time"], ans: 0 },
+                { q: "वेबपेजवरून डेटा काढण्याच्या (Web Scraping) प्रक्रियेसाठी कोणती Python लायब्ररी वापरली जाते? / Which Python library is commonly used for parsing HTML and extracting data from web pages?", options: ["BeautifulSoup (bs4)", "math", "datetime", "shutil"], ans: 0 },
+                { q: "एखाद्या ऑब्जेक्टचे सर्व उपलब्ध गुणधर्म आणि मेथड्स पाहण्यासाठी कोणते इन-बिल्ट फंक्शन वापरतात? / Which built-in function lists all attributes and methods of a Python module or object?", options: ["dir()", "list()", "help()", "info()"], ans: 0 },
+                { q: "print(type([1, 2, 3])) या Python कोडचे आउटपुट काय येईल? / What will be the output of print(type([1, 2, 3]))?", options: ["<class 'list'>", "<class 'tuple'>", "<class 'set'>", "<class 'dict'>"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch14Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch14Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+   

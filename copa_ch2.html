@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 2 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COPA - Chapter 2</h1>
+        <p>Word Processing Software (MS Word)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 12):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch2Sets = {
+            "Set 1: Word Basics & Navigation (1-10)": [
+                { q: "MS Word मध्ये डॉक्युमेंटमधील विशिष्ट शब्द शोधण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key is used to search for specific text in a document?", options: ["Ctrl + F", "Ctrl + H", "Ctrl + G", "Ctrl + S"], ans: 0 },
+                { q: "डॉक्युमेंटमध्ये ठराविक पेज नंबर किंवा ओळीवर थेट जाण्यासाठी कोणता पर्याय वापरतात? / Which option is used to move directly to a specific page number or line?", options: ["गो टू / Go To (Ctrl + G)", "फाईंड / Find", "सेव्ह / Save", "प्रिंट / Print"], ans: 0 },
+                { q: "पॅराग्राफ चिन्हे (¶) आणि लपलेले फॉर्मॅटिंग चिन्ह दाखवण्यासाठी किंवा लपवण्यासाठी कोणते बटण वापरतात? / Which button shows or hides paragraph marks (¶) and hidden formatting symbols?", options: ["शो/हाईड / Show/Hide (¶)", "फॉरमॅट पेंटर / Format Painter", "बुलेट्स / Bullets", "झूम / Zoom"], ans: 0 },
+                { q: "डॉक्युमेंटमधील एखाद्या शब्दाला दुसऱ्या वेबपेजशी किंवा त्याच डॉक्युमेंटमधील ठिकाणाशी जोडण्यासाठी काय वापरतात? / What is used to link text to a webpage or another location within the same document?", options: ["हायपरलिंक / Hyperlink (Ctrl + K)", "बुकमार्क / Bookmark", "फुट्नोट / Footnote", "वॉटरमार्क / Watermark"], ans: 0 },
+                { q: "डॉक्युमेंटमधील विशिष्ट जागेला नाव देऊन नंतर तिथे लगेच पोहोचण्यासाठी कोणती सुविधा वापरतात? / Which feature assigns a name to a specific point in a document for quick navigation later?", options: ["बुकमार्क / Bookmark", "कमेंट / Comment", "हायपरलिंक / Hyperlink", "हेडर / Header"], ans: 0 },
+                { q: "MS Word फाईलचे डिफॉल्ट फाईल एक्स्टेंशन काय असते? / What is the default file extension of an MS Word document?", options: [".docx", ".xlsx", ".pptx", ".txt"], ans: 0 },
+                { q: "नेव्हिगेशन पेन (Navigation Pane) उघडल्यावर स्क्रीनच्या कोणत्या बाजूला दिसतो? / On which side of the screen does the Navigation Pane appear when opened?", options: ["डाव्या बाजूला / Left side", "उजव्या बाजूला / Right side", "तळाशी / Bottom", "मध्यभागी / Center"], ans: 0 },
+                { q: "डॉक्युमेंटच्या अगदी सुरुवातीला जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key moves the cursor to the very beginning of a document?", options: ["Ctrl + Home", "Ctrl + End", "Alt + Home", "Shift + Home"], ans: 0 },
+                { q: "डॉक्युमेंटच्या अगदी शेवटी जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key moves the cursor to the very end of a document?", options: ["Ctrl + End", "Ctrl + Home", "Alt + End", "Shift + End"], ans: 0 },
+                { q: "Word विंडोमध्ये सर्वात वरच्या पट्टीला जिथे डॉक्युमेंटचे नाव दिसते तिला काय म्हणतात? / What is the topmost bar in the Word window showing the document name called?", options: ["टायटल बार / Title Bar", "स्टेटस बार / Status Bar", "टास्कबार / Taskbar", "रूलर / Ruler"], ans: 0 }
+            ],
+            "Set 2: Page Setup, Headers, Footers & Watermark (11-20)": [
+                { q: "प्रत्येक पानाच्या सर्वात वरच्या समासात (Top Margin) दिसणाऱ्या मजकुराला काय म्हणतात? / What is the text appearing in the top margin of every page called?", options: ["हेडर / Header", "फुटर / Footer", "फुट्नोट / Footnote", "टायटल / Title"], ans: 0 },
+                { q: "प्रत्येक पानाच्या सर्वात खालच्या समासात (Bottom Margin) पेज नंबर टाकण्यासाठी काय वापरतात? / What is used to insert page numbers in the bottom margin of every page?", options: ["फुटर / Footer", "हेडर / Header", "वॉटरमार्क / Watermark", "कॅप्शन / Caption"], ans: 0 },
+                { q: "पानाच्या मुख्य मजकुराच्या मागे फिकट रंगात दिसणारा मजकूर किंवा लोगो म्हणजे काय? / Faint text or logo appearing behind the main text of a page is called?", options: ["वॉटरमार्क / Watermark", "पेज बॉर्डर / Page Border", "हेडर / Header", "शेडिंग / Shading"], ans: 0 },
+                { q: "पानाची उभी (Portrait) किंवा आडवी (Landscape) मांडणी बदलण्याच्या पर्यायाला काय म्हणतात? / Changing the page layout between Portrait and Landscape is called?", options: ["पेज ओरिएंटेशन / Page Orientation", "पेज मार्जिन / Page Margin", "पेज साईज / Page Size", "कॉलम / Column"], ans: 0 },
+                { q: "बाईंडिंगसाठी पानाच्या कडेला सोडलेल्या अतिरिक्त जागेला काय म्हणतात? / Extra space left on the side of a page for binding is called?", options: ["गटर मार्जिन / Gutter Margin", "टॉप मार्जिन / Top Margin", "बॉटम मार्जिन / Bottom Margin", "राईट मार्जिन / Right Margin"], ans: 0 },
+                { q: "MS Word मधील डिफॉल्ट पेज ओरिएंटेशन कोणते असते? / What is the default page orientation in MS Word?", options: ["पोर्ट्रेट / Portrait", "लँडस्केप / Landscape", "स्क्वेअर / Square", "वाईड / Wide"], ans: 0 },
+                { q: "पानाला चारही बाजूंनी आकर्षक चौकट देण्यासाठी कोणता पर्याय वापरतात? / Which option is used to add a decorative frame around the entire page?", options: ["पेज बॉर्डर्स / Page Borders", "टेक्स्ट बॉर्डर / Text Border", "वॉटरमार्क / Watermark", "पेज कलर / Page Color"], ans: 0 },
+                { q: "वॉटरमार्क, पेज कलर आणि पेज बॉर्डर्स हे पर्याय कोणत्या टॅबमध्ये असतात? / Under which tab are Watermark, Page Color, and Page Borders located?", options: ["डिझाईन टॅब / Design Tab", "इन्सर्ट टॅब / Insert Tab", "व्ह्यू टॅब / View Tab", "रिव्ह्यू टॅब / Review Tab"], ans: 0 },
+                { q: "पहिल्या पानावर हेडर आणि फुटर वेगळे ठेवण्यासाठी कोणता पर्याय निवडतात? / Which option is checked to have a different header and footer on the first page?", options: ["डिफरंट फर्स्ट पेज / Different First Page", "डिफरंट ऑड अँड इव्हन / Different Odd & Even", "शो डॉक्युमेंट टेक्स्ट / Show Document Text", "लिंक टू प्रिव्हियस / Link to Previous"], ans: 0 },
+                { q: "पेज मार्जिन (Margins) आणि पेज साईज (Size) हे पर्याय कोणत्या टॅबमध्ये असतात? / Under which tab are Page Margins and Page Size options found?", options: ["लेआऊट टॅब / Layout Tab", "होम टॅब / Home Tab", "मेलिंग्ज टॅब / Mailings Tab", "रेफरन्सेस टॅब / References Tab"], ans: 0 }
+            ],
+              "Set 3: Save, Share, Print & Inspect Documents (21-30)": [
+                { q: "डॉक्युमेंट नवीन नावाने किंवा दुसऱ्या फॉरमॅटमध्ये (उदा. PDF) सेव्ह करण्यासाठी कोणती की वापरतात? / Which function key is used for 'Save As' to save a document with a new name or format (like PDF)?", options: ["F12", "F2", "F5", "F7"], ans: 0 },
+                { q: "डॉक्युमेंटमधील वैयक्तिक माहिती आणि लपलेले गुणधर्म तपासण्यासाठी कोणते टूल वापरतात? / Which tool is used to locate and remove hidden properties and personal information?", options: ["डॉक्युमेंट इन्स्पेक्टर / Document Inspector", "स्पेल चेक / Spell Check", "थिसॉरस / Thesaurus", "वर्ड काउंट / Word Count"], ans: 0 },
+                { q: "स्पेलिंग आणि ग्रामर तपासण्यासाठी कोणती फंक्शन की वापरतात? / Which function key is used to check spelling and grammar?", options: ["F7", "F1", "F4", "F9"], ans: 0 },
+                { q: "Word च्या जुन्या आवृत्त्यांमध्ये (उदा. Word 97-2003) न चालणारे फीचर्स तपासण्यासाठी काय वापरतात? / What is used to check features not supported by earlier versions of Word?", options: ["चेक कॉम्पॅटिबिलिटी / Check Compatibility", "चेक ॲक्सेसिबिलिटी / Check Accessibility", "इन्स्पेक्ट डॉक्युमेंट / Inspect Document", "प्रोटेक्ट डॉक्युमेंट / Protect Document"], ans: 0 },
+                { q: "दिव्यांग व्यक्तींना डॉक्युमेंट वाचण्यास सोपे जावे म्हणून त्रुटी तपासण्यासाठी कोणता पर्याय वापरतात? / Which option checks the document for issues that make it difficult for people with disabilities to read?", options: ["चेक ॲक्सेसिबिलिटी / Check Accessibility", "चेक कॉम्पॅटिबिलिटी / Check Compatibility", "ट्रॅक चेंजेस / Track Changes", "वर्ड काउंट / Word Count"], ans: 0 },
+                { q: "प्रिंट काढण्यापूर्वी कागदावर डॉक्युमेंट कसे दिसेल हे पाहण्यासाठी काय वापरतात? / What is used to see how a document will look on paper before printing?", options: ["प्रिंट प्रिव्ह्यू / Print Preview (Ctrl + P)", "वेब लेआऊट / Web Layout", "ड्राफ्ट व्ह्यू / Draft View", "आऊटलाईन व्ह्यू / Outline View"], ans: 0 },
+                { q: "डॉक्युमेंटमधील समानार्थी शब्द (Synonyms) शोधण्यासाठी कोणते टूल वापरतात? / Which tool is used to find synonyms in MS Word?", options: ["थिसॉरस / Thesaurus (Shift + F7)", "स्पेलिंग / Spelling", "ट्रान्सलेट / Translate", "स्मार्ट लुकअप / Smart Lookup"], ans: 0 },
+                { q: "डॉक्युमेंटमधील एकूण शब्द, पाने आणि ओळी मोजण्यासाठी कोणते टूल वापरतात? / Which tool counts the total words, pages, and lines in a document?", options: ["वर्ड काउंट / Word Count", "पेज नंबर / Page Number", "लाइन नंबर / Line Number", "बुकमार्क / Bookmark"], ans: 0 },
+                { q: "फक्त ठराविक पाने (उदा. पान २ ते ५) प्रिंट करण्यासाठी प्रिंट सेटिंगमध्ये कोणता पर्याय वापरतात? / Which print setting option is used to print only specific pages (e.g., pages 2 to 5)?", options: ["कस्टम प्रिंट / Custom Print", "प्रिंट ऑल पेजेस / Print All Pages", "प्रिंट करंट पेज / Print Current Page", "प्रिंट सिलेक्शन / Print Selection"], ans: 0 },
+                { q: "जुन्या Word (2003) फाईलचे एक्स्टेंशन काय होते? / What was the file extension of older Word (2003) documents?", options: [".doc", ".docx", ".dotx", ".rtf"], ans: 0 }
+            ],
+            "Set 4: Insert Text, Find/Replace & Symbols (31-40)": [
+                { q: "डॉक्युमेंटमधील एक शब्द शोधून त्याच्या जागी दुसरा शब्द बदलण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key opens 'Find and Replace' to replace text?", options: ["Ctrl + H", "Ctrl + F", "Ctrl + R", "Ctrl + E"], ans: 0 },
+                { q: "भारतीय रुपयाचे चिन्ह (₹) किंवा कॉपीराईट चिन्ह (©) टाकण्यासाठी कोणत्या टॅबमध्ये जातात? / Under which tab do we go to insert the Rupee symbol (₹) or Copyright symbol (©)?", options: ["इन्सर्ट > सिम्बॉल / Insert > Symbol", "होम > फॉन्ट / Home > Font", "डिझाईन > थीम / Design > Theme", "लेआऊट > साईज / Layout > Size"], ans: 0 },
+                { q: "कॉपीराईट चिन्ह (©) टाईप करण्यासाठी कोणता शॉर्टकट वापरतात? / Which shortcut inserts the Copyright symbol (©)?", options: ["Alt + Ctrl + C", "Alt + Ctrl + R", "Alt + Ctrl + T", "Ctrl + C"], ans: 0 },
+                { q: "ट्रेडमार्क चिन्ह (™) टाकण्यासाठी कोणता शॉर्टकट वापरतात? / Which shortcut inserts the Trademark symbol (™)?", options: ["Alt + Ctrl + T", "Alt + Ctrl + C", "Alt + Ctrl + R", "Ctrl + T"], ans: 0 },
+                { q: "एखाद्या शब्दाच्या वरच्या बाजूला लहान अक्षरात लिहिण्यासाठी (उदा. X²) कोणता पर्याय वापरतात? / Which option types small letters above the line of text (e.g., X²)?", options: ["सुपरस्क्रिप्ट / Superscript (Ctrl + Shift + +)", "सबस्क्रिप्ट / Subscript (Ctrl + =)", "स्ट्राईकथ्रू / Strikethrough", "ड्रॉप कॅप / Drop Cap"], ans: 0 },
+                { q: "रासायनिक सूत्र लिहिताना (उदा. H₂O) अक्षर खाली आणण्यासाठी कोणता पर्याय वापरतात? / Which option types small letters below the text baseline (e.g., H₂O)?", options: ["सबस्क्रिप्ट / Subscript (Ctrl + =)", "सुपरस्क्रिप्ट / Superscript", "स्मॉल कॅप्स / Small Caps", "चेंज केस / Change Case"], ans: 0 },
+                { q: "निवडलेल्या मजकुराची कॅपिटल किंवा स्मॉल अक्षरे (UPPERCASE / lowercase) बदलण्यासाठी कोणता पर्याय वापरतात? / Which option changes selected text to UPPERCASE or lowercase?", options: ["चेंज केस / Change Case (Shift + F3)", "फॉन्ट कलर / Font Color", "क्लिअर फॉर्मॅटिंग / Clear Formatting", "टेक्स्ट इफेक्ट्स / Text Effects"], ans: 0 },
+                { q: "डॉक्युमेंटमध्ये गणितीय समीकरणे (Equations) टाकण्यासाठी कोणता शॉर्टकट वापरतात? / Which shortcut key inserts a mathematical equation in Word?", options: ["Alt + =", "Ctrl + =", "Shift + =", "Alt + E"], ans: 0 },
+                { q: "पॅराग्राफच्या सुरुवातीचे पहिले अक्षर मोठे आणि आकर्षक दाखवण्यासाठी कोणते फीचर वापरतात? / Which feature creates a large capital letter at the beginning of a paragraph?", options: ["ड्रॉप कॅप / Drop Cap", "वर्डआर्ट / WordArt", "टेक्स्ट बॉक्स / Text Box", "कॅप्शन / Caption"], ans: 0 },
+                { q: "वाक्याच्या मध्यातून आडवी रेषा ओढण्यासाठी (उदा. ~~ABC~~) कोणता पर्याय वापरतात? / Which option draws a line through the middle of the selected text?", options: ["स्ट्राईकथ्रू / Strikethrough", "अंडरलाईन / Underline", "सबस्क्रिप्ट / Subscript", "हायलाईट / Highlight"], ans: 0 }
+            ],
+            "Set 5: Text & Paragraph Formatting, Format Painter (41-50)": [
+                { q: "एका मजकुराचे फॉर्मॅटिंग (रंग, फॉन्ट, साईज) दुसऱ्या मजकूराला जसेच्या तसे लावण्यासाठी कोणते टूल वापरतात? / Which tool copies formatting from one place and applies it to another?", options: ["फॉरमॅट पेंटर / Format Painter (Ctrl + Shift + C)", "क्लिअर फॉर्मॅटिंग / Clear Formatting", "पेस्ट स्पेशल / Paste Special", "स्टाईल सेट / Style Set"], ans: 0 },
+                { q: "निवडलेल्या मजकुरावरील सर्व डिझाइन आणि रंग काढून त्याला पुन्हा साध्या स्वरूपात आणण्यासाठी कोणता पर्याय वापरतात? / Which option removes all formatting from selected text, leaving only plain text?", options: ["क्लिअर ऑल फॉर्मॅटिंग / Clear All Formatting (Ctrl + Spacebar)", "फॉरमॅट पेंटर / Format Painter", "अंडू / Undo", "डिलीट / Delete"], ans: 0 },
+                { q: "पॅराग्राफच्या दोन्ही बाजूंच्या (डाव्या आणि उजव्या) कडा सरळ रेषेत आणण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key aligns text evenly between both left and right margins (Justify)?", options: ["Ctrl + J", "Ctrl + E", "Ctrl + L", "Ctrl + R"], ans: 0 },
+                { q: "मजकूर पानाच्या बरोबर मध्यभागी (Center Align) आणण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key centers the selected text on the page?", options: ["Ctrl + E", "Ctrl + C", "Ctrl + M", "Ctrl + J"], ans: 0 },
+                { q: "पॅराग्राफमधील दोन ओळींमधील अंतर (Line Spacing) १.५ पटीने वाढवण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key sets 1.5 line spacing in a paragraph?", options: ["Ctrl + 5", "Ctrl + 1", "Ctrl + 2", "Ctrl + 1.5"], ans: 0 },
+                { q: "पूर्ण पॅराग्राफ डाव्या बाजूने पुढे सरकवण्यासाठी (Increase Indent) कोणती शॉर्टकट की वापरतात? / Which shortcut key indents a paragraph from the left margin?", options: ["Ctrl + M", "Ctrl + T", "Ctrl + I", "Tab"], ans: 0 },
+                { q: "पॅराग्राफची पहिली ओळ जाग्यावर ठेवून खालच्या सर्व ओळी पुढे सरकवण्याच्या पद्धतीला काय म्हणतात? / Indenting all lines of a paragraph except the first line is called?", options: ["हँगिंग इंडेंट / Hanging Indent (Ctrl + T)", "फर्स्ट लाईन इंडेंट / First Line Indent", "लेफ्ट इंडेंट / Left Indent", "राईट इंडेंट / Right Indent"], ans: 0 },
+                { q: "MS Word मधील डिफॉल्ट लाईन स्पेसिंग (Line Spacing) किती असते? / What is the default line spacing in modern MS Word versions?", options: ["१.०८ किंवा १.१५ / 1.08 or 1.15", "१.० / 1.0", "२.० / 2.0", "३.० / 3.0"], ans: 0 },
+                { q: "मजकुराचा आकार १ पॉईंटने वाढवण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key increases font size by 1 point?", options: ["Ctrl + ]", "Ctrl + [", "Ctrl + >", "Ctrl + +"], ans: 0 },
+                { q: "मजकूर उजव्या बाजूला (Right Align) सरकवण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key aligns text to the right margin?", options: ["Ctrl + R", "Ctrl + L", "Ctrl + E", "Ctrl + J"], ans: 0 }
+            ],
+            "Set 6: Columns, Page Breaks & Section Breaks (51-60)": [
+                { q: "वर्तमानपत्राप्रमाणे एकाच पानावर मजकूर दोन किंवा तीन उभ्या भागांत विभागण्यासाठी कोणता पर्याय वापरतात? / Which option splits text into two or more vertical sections like a newspaper?", options: ["कॉलम्स / Columns", "टेबल्स / Tables", "मार्जिन्स / Margins", "ओरिएंटेशन / Orientation"], ans: 0 },
+                { q: "चालू पान तिथेच थांबवून नवीन पानावर जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a Page Break to start a new page?", options: ["Ctrl + Enter", "Shift + Enter", "Alt + Enter", "Enter"], ans: 0 },
+                { q: "एकाच डॉक्युमेंटमध्ये वेगवेगळ्या पानांवर वेगळे पेज ओरिएंटेशन (उदा. एक पान Portrait आणि पुढचे Landscape) ठेवण्यासाठी काय वापरतात? / What is used to apply different page orientations (Portrait & Landscape) within the same document?", options: ["सेक्शन ब्रेक / Section Break", "पेज ब्रेक / Page Break", "कॉलम ब्रेक / Column Break", "लाईन ब्रेक / Line Break"], ans: 0 },
+                { q: "एका कॉलममधील मजकूर संपवून पुढच्या कॉलमच्या सुरुवातीला जाण्यासाठी काय वापरतात? / What is used to end text in one column and move to the top of the next column?", options: ["कॉलम ब्रेक / Column Break (Ctrl + Shift + Enter)", "पेज ब्रेक / Page Break", "सेक्शन ब्रेक / Section Break", "टेक्स्ट रॅपिंग / Text Wrapping"], ans: 0 },
+                { q: "नवीन पॅराग्राफ सुरू न करता फक्त पुढच्या ओळीवर जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key inserts a line break without starting a new paragraph?", options: ["Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Tab"], ans: 0 },
+                { q: "Columns आणि Breaks हे पर्याय MS Word मधील कोणत्या टॅबमध्ये असतात? / Under which tab are Columns and Breaks located in MS Word?", options: ["लेआऊट टॅब / Layout Tab", "इन्सर्ट टॅब / Insert Tab", "डिझाईन टॅब / Design Tab", "रिव्ह्यू टॅब / Review Tab"], ans: 0 },
+                { q: "कोणत्या सेक्शन ब्रेकमुळे नवीन सेक्शन त्याच पानावर लगेच सुरू होतो? / Which section break starts the new section on the same page?", options: ["कंटीन्युअस / Continuous", "नेक्स्ट पेज / Next Page", "इव्हन पेज / Even Page", "ऑड पेज / Odd Page"], ans: 0 },
+                { q: "ओळींच्या शेवटी मोठे शब्द तुटून डॅश (-) चिन्हाने जोडण्याच्या प्रक्रियेला काय म्हणतात? / Breaking long words at the end of lines with a dash (-) is called?", options: ["हायफनेशन / Hyphenation", "जस्टिफिकेशन / Justification", "इंडेंटेशन / Indentation", "स्पेसिंग / Spacing"], ans: 0 },
+                { q: "पानाच्या डाव्या कडेला प्रत्येक ओळीचा क्रमांक दाखवण्यासाठी कोणता पर्याय वापरतात? / Which option displays numbers next to each line in the left margin?", options: ["लाईन नंबर्स / Line Numbers", "पेज नंबर्स / Page Numbers", "बुलेट्स / Bullets", "नंबरिंग / Numbering"], ans: 0 },
+                { q: "MS Word मध्ये एका पानावर जास्तीत जास्त किती कॉलम्स बनवता येतात? / What is the maximum number of columns you can create on a page in MS Word?", options: ["४५ / 45", "१० / 10", "१२ / 12", "३२ / 32"], ans: 0 }
+            ],
+              "Set 7: Creating & Modifying Tables (61-70)": [
+                { q: "टेबलमधील एका रकान्याला (चौकोनाला) काय म्हणतात? / What is a single box formed by the intersection of a row and column in a table called?", options: ["सेल / Cell", "रो / Row", "कॉलम / Column", "ग्रिड / Grid"], ans: 0 },
+                { q: "टेबलमध्ये एका सेलमधून पुढच्या सेलमध्ये जाण्यासाठी कोणती की वापरतात? / Which key moves the cursor to the next cell in a table?", options: ["Tab", "Enter", "Spacebar", "Ctrl"], ans: 0 },
+                { q: "टेबलमधील मागील सेलमध्ये परत जाण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key moves the cursor to the previous cell in a table?", options: ["Shift + Tab", "Ctrl + Tab", "Alt + Tab", "Backspace"], ans: 0 },
+                { q: "दोन किंवा अधिक सेल्स एकत्र जोडून एकच मोठा सेल बनवण्याच्या प्रक्रियेला काय म्हणतात? / Combining two or more cells into a single larger cell is called?", options: ["मर्ज सेल्स / Merge Cells", "स्प्लिट सेल्स / Split Cells", "स्प्लिट टेबल / Split Table", "इन्सर्ट सेल्स / Insert Cells"], ans: 0 },
+                { q: "एका सेलचे अनेक लहान भागांत विभाजन करण्याला काय म्हणतात? / Dividing a single cell into multiple smaller cells is called?", options: ["स्प्लिट सेल्स / Split Cells", "मर्ज सेल्स / Merge Cells", "डिलीट सेल्स / Delete Cells", "सॉर्ट सेल्स / Sort Cells"], ans: 0 },
+                { q: "मोठा टेबल अनेक पानांवर गेल्यास प्रत्येक पानाच्या वरती टेबलची पहिली ओळ (Header) आपोआप दिसण्यासाठी कोणता पर्याय वापरतात? / Which option automatically repeats the top header row of a table across multiple pages?", options: ["रिपीट हेडर रोज / Repeat Header Rows", "ऑटोफिट / AutoFit", "स्प्लिट टेबल / Split Table", "डिस्ट्रिब्यूट रोज / Distribute Rows"], ans: 0 },
+                { q: "एकच टेबल दोन वेगळ्या टेबल्समध्ये विभागण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key splits a table into two separate tables?", options: ["Ctrl + Shift + Enter", "Ctrl + Enter", "Alt + Shift + Enter", "Shift + Enter"], ans: 0 },
+                { q: "टेबलमधील नावे किंवा संख्या चढत्या (A-Z) किंवा उतरत्या (Z-A) क्रमाने लावण्यासाठी कोणता पर्याय वापरतात? / Which option arranges table data in ascending (A-Z) or descending (Z-A) order?", options: ["सॉर्ट / Sort", "फिल्टर / Filter", "फॉर्म्युला / Formula", "अलाइनमेंट / Alignment"], ans: 0 },
+                { q: "साध्या मजकुराला टेबलमध्ये रूपांतरित करण्यासाठी कोणता पर्याय वापरतात? / Which option converts plain separated text into a table?", options: ["कन्व्हर्ट टेक्स्ट टू टेबल / Convert Text to Table", "कन्व्हर्ट टेबल टू टेक्स्ट / Convert Table to Text", "क्विक टेबल्स / Quick Tables", "ड्रॉ टेबल / Draw Table"], ans: 0 },
+                { q: "टेबलमधील संख्यांची बेरीज करण्यासाठी Layout टॅबमधील कोणते बटण वापरतात? / Which button in the Table Layout tab is used to calculate the sum of numbers in a table?", options: ["फॉर्म्युला / Formula (=SUM(ABOVE))", "ऑटोसम / AutoSum", "फंक्शन / Function", "कॅल्क्युलेट / Calculate"], ans: 0 }
+            ],
+            "Set 8: Bulleted & Numbered Lists (71-80)": [
+                { q: "क्रमांक नसलेल्या मुद्द्यांची यादी (उदा. •, ▪, ✔) तयार करण्यासाठी कोणता पर्याय वापरतात? / Which feature creates an unordered list using symbols like •, ▪, or ✔?", options: ["बुलेट्स / Bullets", "नंबरिंग / Numbering", "मल्टिलेव्हल लिस्ट / Multilevel List", "इंडेंट / Indent"], ans: 0 },
+                { q: "क्रमवार यादी (उदा. 1, 2, 3 किंवा A, B, C) तयार करण्यासाठी कोणता पर्याय वापरतात? / Which feature creates an ordered list using 1, 2, 3 or A, B, C?", options: ["नंबरिंग / Numbering", "बुलेट्स / Bullets", "सॉर्टिंग / Sorting", "बॉर्डर्स / Borders"], ans: 0 },
+                { q: "यादीमध्ये मुख्य मुद्द्याच्या आत उप-मुद्दा (Sub-item / List Level वाढवणे) तयार करण्यासाठी कोणती की वापरतात? / Which key increases the list level to create a sub-item inside a list?", options: ["Tab", "Enter", "Spacebar", "Shift"], ans: 0 },
+                { q: "उप-मुद्द्यावरून पुन्हा मुख्य मुद्द्याच्या पातळीवर (Decrease List Level) परत येण्यासाठी कोणती की वापरतात? / Which shortcut decreases the list level back to the main item?", options: ["Shift + Tab", "Ctrl + Tab", "Alt + Tab", "Backspace"], ans: 0 },
+                { q: "नवीन यादी सुरू करताना क्रमांक १ ऐवजी १० पासून सुरू करण्यासाठी कोणता पर्याय वापरतात? / Which option lets a numbered list start from 10 instead of 1?", options: ["सेट नंबरिंग व्हॅल्यू / Set Numbering Value", "रिस्टार्ट ॲट १ / Restart at 1", "कंटीन्यू नंबरिंग / Continue Numbering", "डिफाईन न्यू नंबर / Define New Number"], ans: 0 },
+                { q: "जुन्या यादीचा क्रमांक पुढे तसाच चालू ठेवण्यासाठी कोणता पर्याय निवडतात? / Which option continues numbering from a previous list?", options: ["कंटीन्यू नंबरिंग / Continue Numbering", "रिस्टार्ट ॲट १ / Restart at 1", "सेट व्हॅल्यू / Set Value", "क्लिअर लिस्ट / Clear List"], ans: 0 },
+                { q: "स्वतःच्या आवडीचे चिन्ह किंवा फोटो बुलेट म्हणून वापरण्यासाठी कोणता पर्याय निवडतात? / Which option allows choosing a custom symbol or picture as a bullet?", options: ["डिफाईन न्यू बुलेट / Define New Bullet", "चेंज लिस्ट लेव्हल / Change List Level", "बुलेट लायब्ररी / Bullet Library", "मल्टिलेव्हल लिस्ट / Multilevel List"], ans: 0 },
+                { q: "बुलेट्स आणि नंबरिंग हे पर्याय MS Word मधील कोणत्या टॅबमध्ये असतात? / Under which tab and group are Bullets and Numbering located?", options: ["होम टॅब > पॅराग्राफ ग्रुप / Home Tab > Paragraph Group", "इन्सर्ट टॅब > टेक्स्ट ग्रुप / Insert Tab > Text Group", "लेआऊट टॅब > पेज सेटअप / Layout Tab > Page Setup", "डिझाईन टॅब / Design Tab"], ans: 0 },
+                { q: "बुलेटेड लिस्ट त्वरित सुरू करण्यासाठी कोणती शॉर्टकट की वापरतात? / Which shortcut key quickly starts a bulleted list?", options: ["Ctrl + Shift + L", "Ctrl + Alt + L", "Alt + Shift + L", "Ctrl + L"], ans: 0 },
+                { q: "मुख्य मुद्दे आणि त्यांचे उप-मुद्दे (उदा. 1., 1.1, 1.1.1) दर्शवण्यासाठी कोणती यादी वापरतात? / Which list type is used to show outlines like 1., 1.1, 1.1.1?", options: ["मल्टिलेव्हल लिस्ट / Multilevel List", "बुलेटेड लिस्ट / Bulleted List", "सिंपल नंबरिंग / Simple Numbering", "ड्रॉपडाऊन लिस्ट / Dropdown List"], ans: 0 }
+            ],
+               "Set 9: References, Footnotes & Table of Contents (81-90)": [
+                { q: "पानाच्या अगदी तळाशी एखाद्या शब्दाचे स्पष्टीकरण देण्यासाठी जी टीप टाकली जाते तिला काय म्हणतात? / What is a note placed at the bottom of a page to explain a term called?", options: ["फुट्नोट / Footnote (Alt + Ctrl + F)", "एंडनोट / Endnote", "फुटर / Footer", "कॅप्शन / Caption"], ans: 0 },
+                { q: "संपूर्ण डॉक्युमेंटच्या शेवटी संदर्भ देण्यासाठी जी टीप टाकली जाते तिला काय म्हणतात? / What is a note placed at the very end of a document for reference called?", options: ["एंडनोट / Endnote (Alt + Ctrl + D)", "फुट्नोट / Footnote", "हेडर / Header", "वॉटरमार्क / Watermark"], ans: 0 },
+                { q: "पुस्तकाच्या सुरुवातीला धड्यांची नावे आणि त्यांचे पान क्रमांक दाखवणारी अनुक्रमणिका तयार करण्यासाठी कोणते फीचर वापरतात? / Which feature creates an automated list of chapters and their page numbers at the beginning of a document?", options: ["टेबल ऑफ कंटेंट्स / Table of Contents (TOC)", "बिब्लिओग्राफी / Bibliography", "इंडेक्स / Index", "क्रॉस-रेफरन्स / Cross-reference"], ans: 0 },
+                { q: "टेबल ऑफ कंटेंट्स (TOC) तयार करण्यासाठी मुख्य शीर्षकांना (Headings) कोणती स्टाईल लावणे आवश्यक असते? / Which style must be applied to titles before generating an automatic Table of Contents?", options: ["हेडिंग स्टाईल्स (Heading 1, Heading 2) / Heading Styles", "नॉर्मल स्टाईल / Normal Style", "कोट स्टाईल / Quote Style", "सबटायटल स्टाईल / Subtitle Style"], ans: 0 },
+                { q: "डॉक्युमेंटमध्ये नवीन माहिती जोडल्यानंतर अनुक्रमणिकेचे पान क्रमांक अपडेट करण्यासाठी कोणता पर्याय वापरतात? / Which option updates page numbers in a Table of Contents after adding new content?", options: ["अपडेट टेबल / Update Table", "रिफ्रेश पेज / Refresh Page", "रीसेट कंटेंट्स / Reset Contents", "एडिट इंडेक्स / Edit Index"], ans: 0 },
+                { q: "पुस्तके, लेख किंवा वेबसाइट्सच्या संदर्भ स्त्रोतांची यादी (References List) डॉक्युमेंटमध्ये टाकण्यासाठी काय वापरतात? / What is used to insert a list of reference sources (books, articles, websites) in a document?", options: ["बिब्लिओग्राफी / Bibliography", "फुट्नोट / Footnote", "बुकमार्क / Bookmark", "हायपरलिंक / Hyperlink"], ans: 0 },
+                { q: "डॉक्युमेंटमधील एखाद्या वाक्याला संदर्भ स्रोत जोडण्यासाठी (उदा. लेखकाचे नाव व वर्ष) कोणता पर्याय वापरतात? / Which option inserts a source reference (like author name and year) next to a quote?", options: ["इन्सर्ट सायटेशन / Insert Citation", "इन्सर्ट कॅप्शन / Insert Caption", "इन्सर्ट फुट्नोट / Insert Footnote", "इन्सर्ट सिम्बॉल / Insert Symbol"], ans: 0 },
+                { q: "डॉक्युमेंटमधील फोटो, आकृती किंवा टेबलच्या खाली त्यांचे नाव व क्रमांक (उदा. Figure 1) देण्यासाठी काय वापरतात? / What is used to add a numbered label (e.g., Figure 1) below a picture or table?", options: ["इन्सर्ट कॅप्शन / Insert Caption", "इन्सर्ट हेडर / Insert Header", "इन्सर्ट वॉटरमार्क / Insert Watermark", "इन्सर्ट वर्डआर्ट / Insert WordArt"], ans: 0 },
+                { q: "Footnotes, Table of Contents आणि Citations हे सर्व पर्याय MS Word मधील कोणत्या टॅबमध्ये असतात? / Under which tab are Footnotes, Table of Contents, and Citations located?", options: ["रेफरन्सेस टॅब / References Tab", "इन्सर्ट टॅब / Insert Tab", "मेलिंग्ज टॅब / Mailings Tab", "रिव्ह्यू टॅब / Review Tab"], ans: 0 },
+                { q: "वाचकांना यादीतून निवडण्यासाठी पूर्वनिर्धारित पर्यायांची चौकट (Form Control) डॉक्युमेंटमध्ये टाकण्यासाठी कोणता टॅब वापरतात? / Which tab is used to add interactive form controls like drop-down lists in Word?", options: ["डेव्हलपर टॅब / Developer Tab", "व्ह्यू टॅब / View Tab", "डिझाईन टॅब / Design Tab", "लेआऊट टॅब / Layout Tab"], ans: 0 }
+            ],
+            "Set 10: Graphic Elements, Pictures, SmartArt & Text Boxes (91-100)": [
+                { q: "माहिती आकृतीच्या किंवा फ्लोचार्टच्या (Flowchart / Hierarchy) स्वरूपात आकर्षक दाखवण्यासाठी कोणते टूल वापरतात? / Which tool is used to visually represent information like flowcharts or organization charts?", options: ["स्मार्टआर्ट / SmartArt", "वर्डआर्ट / WordArt", "क्लिपआर्ट / ClipArt", "ड्रॉप कॅप / Drop Cap"], ans: 0 },
+                { q: "फोटोभोवती मजकूर कसा दिसावा (उदा. फोटोच्या मागे, पुढे किंवा चारही बाजूंनी) हे ठरवण्यासाठी कोणता पर्याय वापरतात? / Which option controls how text flows around a picture or shape (e.g., Square, Tight, Behind Text)?", options: ["रॅप टेक्स्ट / Wrap Text", "क्रॉप / Crop", "अलाइन / Align", "रोटेट / Rotate"], ans: 0 },
+                { q: "फोटोचा नको असलेला बाहेरील भाग कापून काढण्यासाठी कोणते टूल वापरतात? / Which tool is used to trim unwanted outer areas of a picture?", options: ["क्रॉप / Crop", "रिसाईज / Resize", "कॉम्प्रेस / Compress", "स्प्लिट / Split"], ans: 0 },
+                { q: "पानावर कुठेही स्वतंत्रपणे हलवता येईल असा मजकुराचा चौकोन टाकण्यासाठी काय वापरतात? / What is used to insert a movable container for text anywhere on a page?", options: ["टेक्स्ट बॉक्स / Text Box", "फुट्नोट / Footnote", "कॉलम / Column", "हेडर / Header"], ans: 0 },
+                { q: "दृष्टीहीन किंवा दिव्यांग वाचकांना स्क्रीन रीडरद्वारे फोटोचे वर्णन ऐकता यावे म्हणून फोटोला कोणते वर्णन जोडतात? / What description is added to pictures so screen readers can describe them to visually impaired users?", options: ["अल्टरनेटिव्ह टेक्स्ट / Alternative Text (Alt Text)", "कॅप्शन / Caption", "बुकमार्क / Bookmark", "हायपरलिंक / Hyperlink"], ans: 0 },
+                { q: "फोटोमधील मागील पार्श्वभूमी (Background) काढून टाकण्यासाठी Picture Format टॅबमधील कोणता पर्याय वापरतात? / Which option in the Picture Format tab removes the background from an image?", options: ["रिमूव्ह बॅकग्राऊंड / Remove Background", "करेक्शन्स / Corrections", "आर्टिस्टिक इफेक्ट्स / Artistic Effects", "रीसेट पिक्चर / Reset Picture"], ans: 0 },
+                { q: "सध्या उघडलेल्या दुसऱ्या विंडोचा स्क्रीनशॉट थेट Word डॉक्युमेंटमध्ये टाकण्यासाठी कोणता पर्याय वापरतात? / Which option inserts a snapshot of any open window directly into a Word document?", options: ["इन्सर्ट > स्क्रीनशॉट / Insert > Screenshot", "इन्सर्ट > शेप्स / Insert > Shapes", "इन्सर्ट > ३डी मॉडेल्स / Insert > 3D Models", "इन्सर्ट > आयकॉन्स / Insert > Icons"], ans: 0 },
+                { q: "अनेक लहान आकार (Shapes) एकत्र जोडून एकच मोठी आकृती बनवण्यासाठी कोणता पर्याय वापरतात? / Which option combines multiple shapes into a single object so they can be moved together?", options: ["ग्रुप / Group", "मर्ज / Merge", "रॅप / Wrap", "क्रॉप / Crop"], ans: 0 },
+                { q: "कलात्मक आणि सावलीयुक्त सजावटीचा मजकूर (Decorative Text) लिहिण्यासाठी कोणते फीचर वापरतात? / Which feature is used to insert stylized, decorative text with shadows and outlines?", options: ["वर्डआर्ट / WordArt", "स्मार्टआर्ट / SmartArt", "बुलेट्स / Bullets", "थिसॉरस / Thesaurus"], ans: 0 },
+                { q: "Word मध्ये ३६० अंश फिरवता येणारे त्रिमितीय चित्र टाकण्यासाठी कोणता पर्याय वापरतात? / Which option inserts a three-dimensional object that can be rotated 360 degrees in Word?", options: ["३डी मॉडेल्स / 3D Models", "चार्ट / Chart", "स्क्रीन क्लिपिंग / Screen Clipping", "सिम्बॉल / Symbol"], ans: 0 }
+            ],
+              "Set 11: Comments & Track Changes (101-110)": [
+                { q: "डॉक्युमेंटमधील एखाद्या वाक्यावर शेरा किंवा सूचना लिहिण्यासाठी कोणते टूल वापरतात? / Which feature is used to attach a note or feedback to a specific part of a document?", options: ["न्यू कमेंट / New Comment", "फुट्नोट / Footnote", "वॉटरमार्क / Watermark", "बुकमार्क / Bookmark"], ans: 0 },
+                { q: "दुसऱ्या व्यक्तीने डॉक्युमेंटमध्ये केलेले सर्व बदल (काढलेला किंवा जोडलेला मजकूर) लाल रंगात स्पष्ट दिसण्यासाठी कोणते फीचर चालू करतात? / Which feature records and highlights every edit made to a document so it can be reviewed later?", options: ["ट्रॅक चेंजेस / Track Changes (Ctrl + Shift + E)", "वर्ड काउंट / Word Count", "स्पेल चेक / Spell Check", "डॉक्युमेंट इन्स्पेक्टर / Document Inspector"], ans: 0 },
+                { q: "Track Changes आणि Comments हे पर्याय MS Word मधील कोणत्या टॅबमध्ये असतात? / Under which tab are Track Changes and Comments located?", options: ["रिव्ह्यू टॅब / Review Tab", "व्ह्यू टॅब / View Tab", "रेफरन्सेस टॅब / References Tab", "डिझाईन टॅब / Design Tab"], ans: 0 },
+                { q: "ट्रॅक केलेले बदल डॉक्युमेंटमध्ये कायम ठेवण्यासाठी किंवा काढून टाकण्यासाठी कोणते पर्याय वापरतात? / Which options are used to permanently keep or remove tracked edits in a document?", options: ["ॲक्सेप्ट आणि रिजेक्ट / Accept and Reject", "सेव्ह आणि डिलीट / Save and Delete", "कॉपी आणि पेस्ट / Copy and Paste", "लॉक आणि अनलॉक / Lock and Unlock"], ans: 0 },
+                { q: "कोणीही चुकून किंवा जाणूनबुजून Track Changes बंद करू नये म्हणून कोणता पर्याय वापरतात? / Which option prevents other users from turning off Track Changes without a password?", options: ["लॉक ट्रॅकिंग / Lock Tracking", "प्रोटेक्ट शीट / Protect Sheet", "हाईड मार्कअप / Hide Markup", "रिझॉल्व्ह कमेंट / Resolve Comment"], ans: 0 },
+                { q: "कमेंटवरील चर्चा पूर्ण झाल्यावर ती कमेंट बंद किंवा पूर्ण झाल्याचे दर्शवण्यासाठी कोणता पर्याय वापरतात? / Which option marks a comment thread as completed without deleting it?", options: ["रिझॉल्व्ह / Resolve", "रिप्लाय / Reply", "डिलीट / Delete", "प्रिव्हियस / Previous"], ans: 0 },
+                { q: "दोन वेगवेगळ्या डॉक्युमेंट्समधील फरक तपासण्यासाठी Review टॅबमधील कोणते टूल वापरतात? / Which tool in the Review tab compares two versions of a document to show differences?", options: ["कम्पेअर / Compare", "ट्रान्सलेट / Translate", "थिसॉरस / Thesaurus", "रीड अलाऊड / Read Aloud"], ans: 0 },
+                { q: "Track Changes मध्ये सर्व बदल आणि कमेंट्स लपवून डॉक्युमेंटचे अंतिम स्वच्छ स्वरूप पाहण्यासाठी कोणता पर्याय निवडतात? / Which markup view hides all tracked changes and comments to show the clean final document?", options: ["नो मार्कअप / No Markup", "ऑल मार्कअप / All Markup", "सिम्पल मार्कअप / Simple Markup", "ओरिजिनल / Original"], ans: 0 },
+                { q: "डॉक्युमेंटमधील सर्व कमेंट्स एकाच वेळी काढून टाकण्यासाठी कोणता पर्याय वापरतात? / Which option removes every comment from the document at once?", options: ["डिलीट ऑल कमेंट्स इन डॉक्युमेंट / Delete All Comments in Document", "क्लिअर फॉर्मॅटिंग / Clear Formatting", "रिजेक्ट ऑल चेंजेस / Reject All Changes", "अंडू ऑल / Undo All"], ans: 0 },
+                { q: "निवडलेला मजकूर दुसऱ्या भाषेत भाषांतरित करण्यासाठी Review टॅबमधील कोणता पर्याय वापरतात? / Which option in the Review tab translates selected text into another language?", options: ["ट्रान्सलेट / Translate", "स्पेलिंग / Spelling", "वर्ड काउंट / Word Count", "स्मार्ट लुकअप / Smart Lookup"], ans: 0 }
+            ],
+            "Set 12: Mail Merge, Macros, Templates & Digital Signature (111-120)": [
+                { q: "एकच पत्र किंवा निमंत्रण शेकडो लोकांना त्यांच्या वेगवेगळ्या नावाने आणि पत्त्याने पाठवण्यासाठी कोणते फीचर वापरतात? / Which feature sends a single letter to hundreds of recipients with personalized names and addresses?", options: ["मेल मर्ज / Mail Merge", "ट्रॅक चेंजेस / Track Changes", "हायपरलिंक / Hyperlink", "वॉटरमार्क / Watermark"], ans: 0 },
+                { q: "Mail Merge प्रक्रियेत पत्राचा मुख्य मजकूर असलेल्या फाईलला काय म्हणतात? / In Mail Merge, what is the document containing the main body of the letter called?", options: ["मेन डॉक्युमेंट / Main Document", "डेटा सोर्स / Data Source", "मर्ज्ड डॉक्युमेंट / Merged Document", "टेम्प्लेट / Template"], ans: 0 },
+                { q: "Mail Merge मध्ये ग्राहकांची नावे, पत्ते आणि मोबाईल नंबर साठवलेल्या यादीला काय म्हणतात? / In Mail Merge, what is the file containing recipients' names and addresses called?", options: ["डेटा सोर्स / Data Source", "मेन डॉक्युमेंट / Main Document", "फुटर / Footer", "इंडेक्स / Index"], ans: 0 },
+                { q: "Mail Merge द्वारे पत्रासोबतच पोस्टाचे लिफाफे आणि पत्त्यांच्या चिकटपट्ट्या तयार करण्यासाठी कोणते पर्याय वापरतात? / Which options create postal envelopes and address stickers in the Mailings tab?", options: ["एन्व्हलप्स आणि लेबल्स / Envelopes and Labels", "हेडर आणि फुटर / Header and Footer", "फुट्नोट आणि एंडनोट / Footnote and Endnote", "बुलेट्स आणि नंबरिंग / Bullets and Numbering"], ans: 0 },
+                { q: "वारंवार कराव्या लागणाऱ्या कृती रेकॉर्ड करून एका क्लिकवर पुन्हा चालवण्यासाठी कोणते टूल वापरतात? / Which tool records a series of repetitive actions to run them automatically later?", options: ["मॅक्रो / Macro", "टेम्प्लेट / Template", "विजार्ड / Wizard", "बुकमार्क / Bookmark"], ans: 0 },
+                { q: "पूर्वनिर्मित डिझाइन आणि फॉरमॅटिंग असलेल्या तयार नमुना फाईलला काय म्हणतात (उदा. रेझ्युमे किंवा लेटरहेड)? / What is a pre-designed document format (like a resume or letterhead) called?", options: ["टेम्प्लेट / Template (.dotx)", "मॅक्रो / Macro", "डेटाबेस / Database", "क्लिपबोर्ड / Clipboard"], ans: 0 },
+                { q: "इलेक्ट्रॉनिक डॉक्युमेंटची सत्यता आणि सुरक्षितता प्रमाणित करण्यासाठी कोणती सुविधा वापरतात? / Which feature authenticates the identity of the signer and ensures a document has not been altered?", options: ["डिजिटल सिग्नेचर / Digital Signature", "वॉटरमार्क / Watermark", "बुकमार्क / Bookmark", "कमेंट / Comment"], ans: 0 },
+                { q: "Word डॉक्युमेंटला पासवर्ड लावून सुरक्षित करण्यासाठी कोणत्या मेनूमध्ये जातात? / Where do we go to encrypt a Word document with a password?", options: ["File > Info > Protect Document > Encrypt with Password", "Home > Font > Password", "Insert > Symbol > Lock", "View > Zoom > Secure"], ans: 0 },
+                { q: "MS Word मधील कोणत्याही कामासाठी मदत (Help) मिळवण्यासाठी कोणती फंक्शन की वापरतात? / Which function key opens the Help window in MS Word?", options: ["F1", "F2", "F5", "F12"], ans: 0 },
+                { q: "Word विंडोच्या तळाशी जिथे एकूण पाने, शब्द संख्या आणि झूम स्लायडर दिसतो त्या पट्टीला काय म्हणतात? / What is the bar at the bottom of the Word window showing page count, word count, and zoom slider called?", options: ["स्टेटस बार / Status Bar", "टायटल बार / Title Bar", "मेन्यू बार / Menu Bar", "स्क्रोल बार / Scroll Bar"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch2Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch2Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                                   

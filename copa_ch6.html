@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPA Chapter 6 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COPA - Chapter 6</h1>
+        <p>Database Management System (MySQL)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="COPA.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="COPA.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch6Sets = {
+            "Set 1: Database Concepts, DBMS, RDBMS & MySQL Installation (1-10)": [
+                { q: "डेटाबेस तयार करण्यासाठी, साठवण्यासाठी आणि व्यवस्थापित करण्यासाठी वापरल्या जाणाऱ्या सॉफ्टवेअरला काय म्हणतात? / What is the software used to create, store, and manage databases called?", options: ["डीबीएमएस / DBMS (Database Management System)", "ऑपरेटिंग सिस्टीम / Operating System", "कंपायलर / Compiler", "स्प्रेडशीट / Spreadsheet"], ans: 0 },
+                { q: "RDBMS चा पूर्ण विस्तार (Full Form) काय आहे? / What is the full form of RDBMS?", options: ["Relational Database Management System", "Rapid Database Management Software", "Regional Data Backup Management System", "Random Database Memory System"], ans: 0 },
+                { q: "RDBMS मध्ये सर्व माहिती कोणत्या स्वरूपात साठवली जाते? / In which structure is all data stored inside an RDBMS like MySQL?", options: ["तक्त्यांच्या (Tables — Rows आणि Columns) स्वरूपात / In the form of Tables (Rows and Columns)", "केवळ ऑडिओ फाईल्समध्ये / Only in audio files", "केवळ इमेजेसमध्ये / Only in images", "स्लाईड्समध्ये / In slides"], ans: 0 },
+                { q: "संपूर्ण डेटाबेस सिस्टीमचे व्यवस्थापन, सुरक्षा आणि नियंत्रण पाहणाऱ्या मुख्य व्यक्तीला काय म्हणतात? / Who is the person responsible for overall control, security, and management of a database system?", options: ["डीबीए / DBA (Database Administrator)", "एंड यूजर / End User", "हार्डवेअर इंजिनिअर / Hardware Engineer", "वेब डिझायनर / Web Designer"], ans: 0 },
+                { q: "डेटाबेसच्या संपूर्ण तार्किक रचनेला किंवा आराखड्याला (Blueprint) काय म्हणतात? / What is the overall logical structure or blueprint of a database called?", options: ["डेटाबेस स्कीमा / Database Schema", "डेटाबेस टपल / Database Tuple", "डेटाबेस क्वेरी / Database Query", "डेटाबेस बॅकअप / Database Backup"], ans: 0 },
+                { q: "रिलेशनल डेटाबेस मॉडेल (Relational Model) कोणी विकसित केले? / Who proposed the Relational Database Model?", options: ["ई. एफ. कॉड / E. F. Codd", "चार्ल्स बॅबेज / Charles Babbage", "बिल गेट्स / Bill Gates", "डेनिस रिची / Dennis Ritchie"], ans: 0 },
+                { q: "MySQL सर्व्हर संगणकावर डिफॉल्ट कोणत्या पोर्ट नंबरवर (Port Number) काम करतो? / Which default TCP/IP port number does MySQL Server use?", options: ["3306", "80", "21", "443"], ans: 0 },
+                { q: "MySQL इंस्टॉल करताना डिफॉल्ट सुपरयुजर (प्रशासक) अकाउंटचे नाव काय असते? / What is the default superuser (administrator) account name created during MySQL installation?", options: ["root", "admin", "guest", "system"], ans: 0 },
+                { q: "डेटाबेस टेबलमधील एका आडव्या ओळीला (Row / Record) तांत्रिक भाषेत काय म्हणतात? / What is a single horizontal row (record) in a relational table technically called?", options: ["टपल / Tuple", "ॲट्रिब्यूट / Attribute", "डोमेन / Domain", "स्कीमा / Schema"], ans: 0 },
+                { q: "डेटाबेस टेबलमधील एका उभ्या स्तंभाला (Column / Field) तांत्रिक भाषेत काय म्हणतात? / What is a single vertical column (field) in a relational table technically called?", options: ["ॲट्रिब्यूट / Attribute", "टपल / Tuple", "की / Key", "इंडेक्स / Index"], ans: 0 }
+            ],
+            "Set 2: Normalization Rules & Data Types (11-20)": [
+                { q: "डेटाबेसमधील माहितीची पुनरावृत्ती (Data Redundancy) कमी करण्यासाठी व डेटा अचूक ठेवण्यासाठी टेबल्सची विभागणी करण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of organizing tables to minimize data redundancy and dependency called?", options: ["नॉर्मलायझेशन / Normalization", "डिनॉर्मलायझेशन / Denormalization", "इंडेक्सिंग / Indexing", "कम्प्रेशन / Compression"], ans: 0 },
+                { q: "पहिल्या नॉर्मल फॉर्म (1NF) नुसार टेबलच्या प्रत्येक सेलमध्ये कशी किंमत असावी? / According to First Normal Form (1NF), each cell in a table must contain what type of value?", options: ["अविभाज्य एकच किंमत / Atomic (single, indivisible) value", "एकापेक्षा जास्त स्वल्पविराम दिलेली नावे / Multiple comma-separated values", "रिकामी जागा / Only NULL values", "चित्रे आणि व्हिडिओ / Images and videos"], ans: 0 },
+                { q: "दुसऱ्या नॉर्मल फॉर्म (2NF) साठी टेबल आधी 1NF मध्ये असणे आणि कोणती अट पूर्ण करणे आवश्यक असते? / For a table to be in Second Normal Form (2NF), it must be in 1NF and have no what?", options: ["आंशिक अवलंबित्व नसावे / No Partial Dependency", "ट्रान्झिटिव्ह अवलंबित्व नसावे / No Transitive Dependency", "प्रायमरी की नसावी / No Primary Key", "फॉरेन की नसावी / No Foreign Key"], ans: 0 },
+                { q: "तिसऱ्या नॉर्मल फॉर्म (3NF) मध्ये कोणते अवलंबित्व (Dependency) काढून टाकले जाते? / Which type of dependency is removed to achieve Third Normal Form (3NF)?", options: ["ट्रान्झिटिव्ह अवलंबित्व / Transitive Dependency", "फंक्शनल अवलंबित्व / Functional Dependency", "मल्टी-व्हॅल्यूड अवलंबित्व / Multi-valued Dependency", "डायरेक्ट अवलंबित्व / Direct Dependency"], ans: 0 },
+                { q: "MySQL मध्ये बदलत्या लांबीचा मजकूर (उदा. नाव, पत्ता) साठवण्यासाठी कोणता डेटा टाईप सर्वात जास्त वापरतात? / Which MySQL data type stores variable-length character strings efficiently?", options: ["VARCHAR", "INT", "FLOAT", "DATE"], ans: 0 },
+                { q: "MySQL मध्ये पूर्णांक संख्या (उदा. रोल नंबर, वय) साठवण्यासाठी कोणता डेटा टाईप वापरतात? / Which MySQL data type is used to store whole numbers without decimals?", options: ["INT (Integer)", "CHAR", "TEXT", "BLOB"], ans: 0 },
+                { q: "MySQL मध्ये तारीख 'YYYY-MM-DD' या स्वरूपात साठवण्यासाठी कोणता डेटा टाईप वापरतात? / Which MySQL data type stores a date in 'YYYY-MM-DD' format?", options: ["DATE", "TIME", "YEAR", "VARCHAR"], ans: 0 },
+                { q: "पैशांचे व्यवहार किंवा अचूक दशांश संख्या साठवण्यासाठी कोणता डेटा टाईप सर्वात योग्य असतो? / Which MySQL data type is best for storing exact fixed-point decimal numbers like currency?", options: ["DECIMAL(M, D)", "INT", "CHAR", "BOOLEAN"], ans: 0 },
+                { q: "व्हिडिओ, ऑडिओ किंवा इमेज यांसारखा मोठा बायनरी डेटा साठवण्यासाठी MySQL मध्ये कोणता डेटा टाईप वापरतात? / Which MySQL data type stores large binary objects like images or multimedia files?", options: ["BLOB (Binary Large Object)", "VARCHAR", "TINYINT", "ENUM"], ans: 0 },
+                { q: "ठराविक लांबीचा मजकूर (उदा. पिनकोड 6 अक्षरे किंवा लिंग 'M'/'F') साठवण्यासाठी कोणता डेटा टाईप वापरतात? / Which fixed-length string data type pads remaining spaces up to the defined length?", options: ["CHAR", "VARCHAR", "TEXT", "DOUBLE"], ans: 0 }
+            ],
+               "Set 3: SQL Commands — DDL, DML, DCL & TCL (21-30)": [
+                { q: "SQL चा पूर्ण विस्तार (Full Form) काय आहे? / What is the full form of SQL?", options: ["Structured Query Language", "Simple Question Language", "Standard Query List", "Sequential Query Logic"], ans: 0 },
+                { q: "नवीन डेटाबेस किंवा टेबल तयार करण्यासाठी, बदलण्यासाठी व डिलीट करण्यासाठी कोणत्या प्रकारच्या SQL कमांड्स वापरतात? / Which category of SQL commands defines and modifies database structures like tables?", options: ["डीडीएल / DDL (Data Definition Language)", "डीएमएल / DML (Data Manipulation Language)", "डीसीएल / DCL (Data Control Language)", "टीसीएल / TCL (Transaction Control Language)"], ans: 0 },
+                { q: "खालीलपैकी कोणती कमांड DDL (Data Definition Language) अंतर्गत येते? / Which of the following is a DDL command?", options: ["CREATE, ALTER, DROP, TRUNCATE", "INSERT, UPDATE, DELETE", "GRANT, REVOKE", "COMMIT, ROLLBACK"], ans: 0 },
+                { q: "टेबलमधील डेटा भरण्यासाठी (Insert), बदलण्यासाठी (Update) आणि काढून टाकण्यासाठी (Delete) कोणत्या प्रकारच्या कमांड्स वापरतात? / Which category of SQL commands is used to insert, update, and delete data inside tables?", options: ["डीएमएल / DML (Data Manipulation Language)", "डीडीएल / DDL (Data Definition Language)", "डीसीएल / DCL (Data Control Language)", "टीसीएल / TCL (Transaction Control Language)"], ans: 0 },
+                { q: "वापरकर्त्यांना डेटाबेस वापरण्याची परवानगी देण्यासाठी (GRANT) व परत घेण्यासाठी (REVOKE) कोणत्या प्रकारच्या कमांड्स वापरतात? / Which SQL category includes GRANT and REVOKE commands for managing user permissions?", options: ["डीसीएल / DCL (Data Control Language)", "डीडीएल / DDL (Data Definition Language)", "डीएमएल / DML (Data Manipulation Language)", "डीक्यूएल / DQL (Data Query Language)"], ans: 0 },
+                { q: "अस्तित्वात असलेल्या टेबलमध्ये नवीन कॉलम जोडण्यासाठी किंवा कॉलमचा डेटा टाईप बदलण्यासाठी कोणती DDL कमांड वापरतात? / Which DDL command modifies an existing table structure, such as adding or dropping a column?", options: ["ALTER TABLE", "UPDATE TABLE", "MODIFY TABLE", "CHANGE TABLE"], ans: 0 },
+                { q: "टेबलची रचना आणि त्यातील सर्व डेटा कायमचा डेटाबेसमधून नष्ट करण्यासाठी कोणती कमांड वापरतात? / Which DDL command completely deletes a table structure along with all its data?", options: ["DROP TABLE", "DELETE TABLE", "TRUNCATE TABLE", "REMOVE TABLE"], ans: 0 },
+                { q: "टेबलची रचना तशीच ठेवून आतील सर्व रेकॉर्ड्स एकाच वेळी जलद रिकामे करण्यासाठी कोणती DDL कमांड वापरतात? / Which DDL command removes all rows from a table quickly while keeping the table structure intact?", options: ["TRUNCATE TABLE", "DROP TABLE", "ALTER TABLE", "CREATE TABLE"], ans: 0 },
+                { q: "MySQL मधील सर्व डेटाबेसची यादी स्क्रीनवर पाहण्यासाठी कोणती कमांड वापरतात? / Which MySQL command displays a list of all available databases on the server?", options: ["SHOW DATABASES;", "LIST DATABASES;", "VIEW DATABASES;", "OPEN DATABASES;"], ans: 0 },
+                { q: "एखादा विशिष्ट डेटाबेस काम करण्यासाठी निवडण्यासाठी (Activate) कोणती कमांड वापरतात? / Which MySQL command selects a specific database to work with?", options: ["USE database_name;", "SELECT database_name;", "OPEN database_name;", "START database_name;"], ans: 0 }
+            ],
+            "Set 4: Keys, Data Integrity Constraints & Indexes (31-40)": [
+                { q: "टेबलमधील प्रत्येक रेकॉर्डची स्वतंत्र व अद्वितीय (Unique) ओळख पटवणाऱ्या कॉलमला काय म्हणतात? / Which key uniquely identifies each record (row) in a database table and cannot contain NULL values?", options: ["प्रायमरी की / Primary Key", "फॉरेन की / Foreign Key", "अल्टरनेट की / Alternate Key", "सुपर की / Super Key"], ans: 0 },
+                { q: "एका टेबलला दुसऱ्या टेबलशी जोडण्यासाठी वापरल्या जाणाऱ्या संदर्भ की-ला काय म्हणतात? / Which key creates a link between two tables by referencing the Primary Key of another table?", options: ["फॉरेन की / Foreign Key", "प्रायमरी की / Primary Key", "कॅन्डिडेट की / Candidate Key", "कॉम्पोझिट की / Composite Key"], ans: 0 },
+                { q: "दोन किंवा अधिक कॉलम्स एकत्र करून तयार केलेल्या प्रायमरी की-ला काय म्हणतात? / What is a Primary Key made up of two or more columns called?", options: ["कॉम्पोझिट की / Composite Key", "फॉरेन की / Foreign Key", "सिंगल की / Single Key", "सेकंडरी की / Secondary Key"], ans: 0 },
+                { q: "एखाद्या कॉलममध्ये रिकामी किंमत (NULL) भरली जाऊ नये म्हणून कोणता Constraint वापरतात? / Which SQL constraint ensures that a column cannot have a NULL value?", options: ["NOT NULL", "UNIQUE", "CHECK", "DEFAULT"], ans: 0 },
+                { q: "कॉलममध्ये टाकलेली संख्या ठराविक अटीनुसारच असावी (उदा. वय १८ पेक्षा जास्त: AGE >= 18) यासाठी कोणता Constraint वापरतात? / Which constraint validates that values in a column satisfy a specific condition (e.g., Age >= 18)?", options: ["CHECK", "DEFAULT", "UNIQUE", "PRIMARY KEY"], ans: 0 },
+                { q: "वापरकर्त्याने कॉलममध्ये कोणतीही किंमत न दिल्यास आपोआप ठरवलेली किंमत भरली जावी म्हणून कोणता Constraint वापरतात? / Which constraint automatically assigns a pre-defined value to a column when no value is specified?", options: ["DEFAULT", "CHECK", "UNIQUE", "NOT NULL"], ans: 0 },
+                { q: "नवीन रेकॉर्ड टाकताना क्रमवार संख्या (१, २, ३...) आपोआप वाढत जाण्यासाठी MySQL मध्ये कोणता गुणधर्म वापरतात? / Which MySQL attribute automatically generates a unique sequential number when a new record is inserted?", options: ["AUTO_INCREMENT", "AUTO_NUMBER", "SEQUENCE", "IDENTITY"], ans: 0 },
+                { q: "टेबलमधून डेटा शोधण्याचा वेग (Search Speed) वाढवण्यासाठी कोणत्या डेटाबेस ऑब्जेक्टचा वापर करतात? / Which database object is created on table columns to speed up data retrieval queries?", options: ["इंडेक्स / Index (CREATE INDEX)", "ट्रिगर / Trigger", "व्ह्यू / View", "कर्सर / Cursor"], ans: 0 },
+                { q: "फॉरेन की (Foreign Key) द्वारे जोडलेल्या दोन टेबल्समधील अचूकता व सुसंगतता टिकवून ठेवणाऱ्या नियमाला काय म्हणतात? / What is the integrity rule that ensures Foreign Key values always match an existing Primary Key value in the parent table?", options: ["रेफरन्शियल इंटिग्रिटी / Referential Integrity", "डोमेन इंटिग्रिटी / Domain Integrity", "एंटिटी इंटिग्रिटी / Entity Integrity", "यूजर इंटिग्रिटी / User Integrity"], ans: 0 },
+                { q: "टेबलची रचना (सर्व कॉलम्स, डेटा टाईप आणि कीज) पाहण्यासाठी MySQL मध्ये कोणती कमांड वापरतात? / Which MySQL command displays the structure (columns, data types, keys) of a table?", options: ["DESCRIBE table_name; (किंवा DESC table_name;)", "SHOW TABLES;", "SELECT * FROM table_name;", "CHECK table_name;"], ans: 0 }
+            ],
+              "Set 5: SELECT, INSERT, UPDATE, DELETE & Operators (41-50)": [
+                { q: "टेबलमधून माहिती शोधण्यासाठी व पाहण्यासाठी कोणती मुख्य SQL कमांड वापरतात? / Which SQL statement is used to retrieve data from one or more database tables?", options: ["SELECT", "INSERT", "UPDATE", "ALTER"], ans: 0 },
+                { q: "टेबलमधील सर्व कॉलम्स आणि सर्व रेकॉर्ड्स एकाच वेळी पाहण्यासाठी कोणते चिन्ह वापरतात? / Which wildcard symbol in a SELECT query retrieves all columns from a table?", options: ["* (तारा चिन्ह / Asterisk)", "% (टक्केवारी चिन्ह / Percent)", "? (प्रश्नचिन्ह / Question mark)", "# (हॅश चिन्ह / Hash)"], ans: 0 },
+                { q: "टेबलमध्ये नवीन रेकॉर्ड (Row) भरण्यासाठी कोणती SQL कमांड वापरतात? / Which SQL statement adds new rows of data into a table?", options: ["INSERT INTO", "ADD INTO", "UPDATE", "CREATE"], ans: 0 },
+                { q: "टेबलमधील जुन्या रेकॉर्डमध्ये बदल (दुरुस्ती) करण्यासाठी कोणती SQL कमांड वापरतात? / Which SQL statement modifies existing records in a table?", options: ["UPDATE ... SET", "MODIFY ... SET", "ALTER ... SET", "CHANGE ... SET"], ans: 0 },
+                { q: "टेबलमधून ठराविक अटीनुसार रेकॉर्ड्स काढून टाकण्यासाठी कोणती DML कमांड वापरतात? / Which DML statement removes specific rows from a table based on a WHERE condition?", options: ["DELETE FROM", "DROP FROM", "TRUNCATE FROM", "ERASE FROM"], ans: 0 },
+                { q: "क्वेरीमध्ये ठराविक अट (Condition) देऊन डेटा फिल्टर करण्यासाठी कोणता क्लॉज वापरतात? / Which SQL clause filters records that fulfill a specified condition?", options: ["WHERE", "ORDER BY", "GROUP BY", "DISTINCT"], ans: 0 },
+                { q: "क्वेरीचा निकाल चढत्या (ASC) किंवा उतरत्या (DESC) क्रमाने लावण्यासाठी कोणता क्लॉज वापरतात? / Which SQL clause sorts the result set in ascending or descending order?", options: ["ORDER BY", "SORT BY", "GROUP BY", "ALIGN BY"], ans: 0 },
+                { q: "कॉलममधील पुनरावृत्ती झालेली मूल्ये (Duplicate Values) वगळून फक्त अद्वितीय (Unique) मूल्ये दाखवण्यासाठी कोणता कीवर्ड वापरतात? / Which keyword in a SELECT statement eliminates duplicate rows from the output?", options: ["DISTINCT", "UNIQUE", "DIFFERENT", "SINGLE"], ans: 0 },
+                { q: "मजकुरातील नमुन्यानुसार (Pattern Matching) माहिती शोधण्यासाठी LIKE ऑपरेटरसोबत कोणते दोन वाईल्डकार्ड चिन्हे वापरतात? / Which two wildcard characters are used with the SQL LIKE operator for pattern matching?", options: ["% आणि _ / % and _", "* आणि ? / * and ?", "@ आणि # / @ and #", "$ आणि & / $ and &"], ans: 0 },
+                { q: "दोन मर्यादांमधील (उदा. १००० ते ५००० दरम्यान) मूल्ये शोधण्यासाठी कोणता SQL ऑपरेटर वापरतात? / Which SQL operator selects values within a given inclusive range (e.g., BETWEEN 1000 AND 5000)?", options: ["BETWEEN", "IN", "LIKE", "EXISTS"], ans: 0 }
+            ],
+            "Set 6: Transactions & ACID Properties (51-60)": [
+                { q: "डेटाबेसमधील कामाच्या एका संपूर्ण तार्किक एककाला (Logical Unit of Work — उदा. एका खात्यातून पैसे काढून दुसऱ्या खात्यात जमा करणे) काय म्हणतात? / What is a single logical unit of work in a database (such as transferring money between accounts) called?", options: ["ट्रान्झॅक्शन / Transaction", "इंडेक्स / Index", "स्कीमा / Schema", "व्ह्यू / View"], ans: 0 },
+                { q: "डेटाबेस ट्रान्झॅक्शनच्या विश्वासार्हतेसाठी वापरल्या जाणाऱ्या ACID गुणधर्मांचा पूर्ण विस्तार काय आहे? / What does ACID stand for in database transaction management?", options: ["Atomicity, Consistency, Isolation, Durability", "Accuracy, Control, Integrity, Data", "Automatic, Centralized, Indexed, Distributed", "Access, Command, Input, Delete"], ans: 0 },
+                { q: "ट्रान्झॅक्शन एकतर पूर्णपणे यशस्वी होईल किंवा अजिबात होणार नाही (All or Nothing) या ACID गुणधर्माला काय म्हणतात? / Which ACID property guarantees that a transaction is treated as a single unit (All or Nothing)?", options: ["ॲटॉमिकिटी / Atomicity", "कन्सिस्टन्सी / Consistency", "आयसोलेशन / Isolation", "ड्युरॅबिलिटी / Durability"], ans: 0 },
+                { q: "ट्रान्झॅक्शन पूर्ण झाल्यानंतर (Commit केल्यावर) वीज गेली किंवा सिस्टीम बंद पडली तरी बदल कायमचे सुरक्षित राहतात, या गुणधर्माला काय म्हणतात? / Which ACID property ensures that once a transaction is committed, its changes remain permanent even after a power failure?", options: ["ड्युरॅबिलिटी / Durability", "ॲटॉमिकिटी / Atomicity", "आयसोलेशन / Isolation", "कन्सिस्टन्सी / Consistency"], ans: 0 },
+                { q: "ट्रान्झॅक्शनमध्ये केलेले सर्व बदल डेटाबेसमध्ये कायमस्वरूपी जतन (Save) करण्यासाठी कोणती TCL कमांड वापरतात? / Which TCL command permanently saves all changes made during the current transaction?", options: ["COMMIT", "ROLLBACK", "SAVEPOINT", "GRANT"], ans: 0 },
+                { q: "ट्रान्झॅक्शनमध्ये चूक झाल्यास केलेले सर्व बदल रद्द करून डेटाबेसला पूर्वीच्या स्थितीत परत नेण्यासाठी कोणती कमांड वापरतात? / Which TCL command undoes all uncommitted changes in the current transaction?", options: ["ROLLBACK", "COMMIT", "DROP", "TRUNCATE"], ans: 0 },
+                { q: "एका मोठ्या ट्रान्झॅक्शनमध्ये ठराविक टप्प्यावर तात्पुरती खूण (Checkpoint) ठेवण्यासाठी कोणती कमांड वापरतात? / Which TCL command sets a named marker inside a transaction to which you can later roll back?", options: ["SAVEPOINT", "CHECKPOINT", "BOOKMARK", "MARKER"], ans: 0 },
+                { q: "एकाच वेळी अनेक ट्रान्झॅक्शन्स चालू असताना त्यांचा एकमेकांवर परिणाम होऊ नये या ACID गुणधर्माला काय म्हणतात? / Which ACID property ensures that concurrent transactions execute independently without interfering with each other?", options: ["आयसोलेशन / Isolation", "ड्युरॅबिलिटी / Durability", "ॲटॉमिकिटी / Atomicity", "कन्सिस्टन्सी / Consistency"], ans: 0 },
+                { q: "ट्रान्झॅक्शनच्या आधी आणि नंतर डेटाबेस सर्व नियमांनुसार (Constraints) वैध स्थितीतच राहतो, याला काय म्हणतात? / Which ACID property ensures that a transaction brings the database from one valid state to another valid state?", options: ["कन्सिस्टन्सी / Consistency", "आयसोलेशन / Isolation", "ड्युरॅबिलिटी / Durability", "ॲटॉमिकिटी / Atomicity"], ans: 0 },
+                { q: "MySQL मध्ये नवीन ट्रान्झॅक्शन सुरू करण्यासाठी कोणती कमांड वापरतात? / Which SQL statement explicitly begins a new transaction block in MySQL?", options: ["START TRANSACTION (किंवा BEGIN)", "OPEN TRANSACTION", "RUN TRANSACTION", "CREATE TRANSACTION"], ans: 0 }
+            ],
+               "Set 7: Number, Date & Character Functions in MySQL (61-70)": [
+                { q: "MySQL मध्ये मजकुरातील एकूण अक्षरांची संख्या (Characters) मोजण्यासाठी कोणता स्ट्रिंग फंक्शन वापरतात? / Which MySQL string function returns the number of characters in a text string?", options: ["CHAR_LENGTH() (किंवा LENGTH())", "COUNT()", "SIZE()", "TOTAL()"], ans: 0 },
+                { q: "दोन किंवा अधिक कॉलम्सचा मजकूर एकत्र जोडण्यासाठी MySQL मध्ये कोणता फंक्शन वापरतात? / Which MySQL function joins two or more strings together?", options: ["CONCAT()", "MERGE()", "JOIN()", "APPEND()"], ans: 0 },
+                { q: "लहान अक्षरांचे मोठ्या अक्षरांमध्ये (CAPITAL LETTERS) रूपांतर करण्यासाठी MySQL मध्ये कोणता फंक्शन वापरतात? / Which MySQL string function converts all letters in a string to uppercase?", options: ["UPPER() किंवा UCASE()", "LOWER() किंवा LCASE()", "PROPER()", "CAPITAL()"], ans: 0 },
+                { q: "मजकुराच्या सुरुवातीच्या आणि शेवटच्या अनावश्यक रिकाम्या जागा (Spaces) काढून टाकण्यासाठी कोणता फंक्शन वापरतात? / Which MySQL function removes leading and trailing spaces from a string?", options: ["TRIM()", "CUT()", "CLEAN()", "STRIP()"], ans: 0 },
+                { q: "मजकुराचा ठराविक मधला भाग काढून घेण्यासाठी MySQL मध्ये कोणता फंक्शन वापरतात? / Which MySQL function extracts a portion of characters from a string starting at a given position?", options: ["SUBSTRING() (किंवा MID())", "PART()", "SLICE()", "CUTSTR()"], ans: 0 },
+                { q: "दशांश संख्येला जवळच्या पूर्णांकात (Round off) रूपांतरित करण्यासाठी कोणता नंबर फंक्शन वापरतात? / Which MySQL numeric function rounds a number to a specified number of decimal places?", options: ["ROUND()", "MOD()", "ABS()", "SQRT()"], ans: 0 },
+                { q: "भागाकारातील बाकी (Remainder) मिळवण्यासाठी MySQL मध्ये कोणता गणिती फंक्शन वापरतात? / Which MySQL numeric function returns the remainder of one number divided by another?", options: ["MOD(x, y)", "DIV(x, y)", "REM(x, y)", "ROUND(x, y)"], ans: 0 },
+                { q: "ऋण संख्येचे धन संख्येत (Absolute Positive Value) रूपांतर करण्यासाठी कोणता फंक्शन वापरतात? / Which MySQL function returns the absolute (positive) value of a number?", options: ["ABS()", "POS()", "PLUS()", "SIGN()"], ans: 0 },
+                { q: "सर्व्हरची सध्याची तारीख आणि अचूक वेळ (Date & Time) एकत्र मिळवण्यासाठी MySQL मध्ये कोणता फंक्शन वापरतात? / Which MySQL date function returns the current system date and time?", options: ["NOW()", "CURDATE()", "CURTIME()", "DAY()"], ans: 0 },
+                { q: "दोन तारखांमधील दिवसांचा फरक काढण्यासाठी MySQL मध्ये कोणता फंक्शन वापरतात? / Which MySQL function returns the number of days between two date values?", options: ["DATEDIFF(date1, date2)", "DAYDIFF()", "TIMEDIFF()", "DATEADD()"], ans: 0 }
+            ],
+            "Set 8: Aggregate Functions, GROUP BY & HAVING (71-80)": [
+                { q: "अनेक ओळींमधील (Rows) मूल्यांची गणना करून एकच सारांश उत्तर देणाऱ्या फंक्शन्सना काय म्हणतात? / What are SQL functions that perform a calculation on a set of values and return a single summary value called?", options: ["ॲग्रिगेट फंक्शन्स / Aggregate Functions", "स्ट्रिंग फंक्शन्स / String Functions", "डेट फंक्शन्स / Date Functions", "विंडो फंक्शन्स / Window Functions"], ans: 0 },
+                { q: "टेबलमधील एकूण ओळींची (Rows/Records) संख्या मोजण्यासाठी कोणता Aggregate Function वापरतात? / Which SQL aggregate function counts the total number of rows in a table or result set?", options: ["COUNT(*)", "SUM(*)", "TOTAL(*)", "NUM(*)"], ans: 0 },
+                { q: "संख्यात्मक कॉलमची एकूण बेरीज काढण्यासाठी कोणता फंक्शन वापरतात? / Which SQL function calculates the total sum of a numeric column?", options: ["SUM()", "ADD()", "COUNT()", "AVG()"], ans: 0 },
+                { q: "संख्यात्मक कॉलमची सरासरी (Average) काढण्यासाठी कोणता फंक्शन वापरतात? / Which SQL function returns the average value of a numeric column?", options: ["AVG()", "AVERAGE()", "MEAN()", "MEDIAN()"], ans: 0 },
+                { q: "कॉलममधील सर्वात मोठी आणि सर्वात लहान किंमत शोधण्यासाठी अनुक्रमे कोणते दोन फंक्शन्स वापरतात? / Which two SQL functions return the highest and lowest values in a column respectively?", options: ["MAX() आणि MIN()", "HIGH() आणि LOW()", "TOP() आणि BOTTOM()", "UPPER() आणि LOWER()"], ans: 0 },
+                { q: "समान मूल्ये असलेल्या ओळींचे गट पाडून (उदा. विभागानुसार एकूण पगार) Aggregate Functions वापरण्यासाठी कोणता क्लॉज वापरतात? / Which SQL clause groups rows that have the same values into summary rows (e.g., total salary per department)?", options: ["GROUP BY", "ORDER BY", "SORT BY", "ARRANGE BY"], ans: 0 },
+                { q: "GROUP BY ने तयार केलेल्या गटांवर अट (Condition) लावण्यासाठी कोणता क्लॉज वापरतात? / Which SQL clause filters grouped records created by GROUP BY (because WHERE cannot be used with aggregate functions)?", options: ["HAVING", "WHERE", "FILTER", "CHECK"], ans: 0 },
+                { q: "SELECT क्वेरीमध्ये WHERE, GROUP BY, HAVING आणि ORDER BY यांचा योग्य क्रम कोणता असतो? / What is the correct execution order of clauses in an SQL SELECT statement?", options: ["WHERE -> GROUP BY -> HAVING -> ORDER BY", "ORDER BY -> HAVING -> GROUP BY -> WHERE", "GROUP BY -> WHERE -> ORDER BY -> HAVING", "HAVING -> WHERE -> GROUP BY -> ORDER BY"], ans: 0 },
+                { q: "COUNT(column_name) हा फंक्शन मोजणी करताना कोणत्या मूल्यांना वगळतो (मोजत नाही)? / Which values are ignored by COUNT(column_name), SUM(), and AVG() functions?", options: ["रिकाम्या किमती / NULL values", "शून्य / Zero (0)", "ऋण संख्या / Negative numbers", "दशांश संख्या / Decimal numbers"], ans: 0 },
+                { q: "क्वेरीमधून फक्त पहिले ५ रेकॉर्ड्स दाखवण्यासाठी MySQL मध्ये कोणता क्लॉज वापरतात? / Which MySQL clause restricts the number of rows returned by a query (e.g., top 5 records)?", options: ["LIMIT 5", "TOP 5", "FIRST 5", "MAX 5"], ans: 0 }
+            ],
+                 "Set 9: Joining Tables — INNER, LEFT, RIGHT & CROSS JOIN (81-90)": [
+                { q: "दोन किंवा अधिक टेबल्समधील संबंधित कॉलमच्या आधारे माहिती एकत्र जोडण्यासाठी SQL मध्ये काय वापरतात? / Which SQL clause combines rows from two or more tables based on a related column between them?", options: ["जॉईन / JOIN", "मर्ज / MERGE", "लिंक / LINK", "ॲपेंड / APPEND"], ans: 0 },
+                { q: "दोन्ही टेबल्समधील फक्त जुळणाऱ्या (Matching) नोंदीच दाखवण्यासाठी कोणता जॉईन वापरतात? / Which join returns only the rows where there is a match in both tables?", options: ["इनर जॉईन / INNER JOIN", "लेफ्ट जॉईन / LEFT JOIN", "राईट जॉईन / RIGHT JOIN", "क्रॉस जॉईन / CROSS JOIN"], ans: 0 },
+                { q: "डाव्या (पहिल्या) टेबलमधील सर्व रेकॉर्ड्स आणि उजव्या टेबलमधील फक्त जुळणारे रेकॉर्ड्स दाखवण्यासाठी कोणता जॉईन वापरतात? / Which join returns all records from the left table, and the matched records from the right table?", options: ["लेफ्ट जॉईन / LEFT JOIN (LEFT OUTER JOIN)", "इनर जॉईन / INNER JOIN", "राईट जॉईन / RIGHT JOIN", "सेल्फ जॉईन / SELF JOIN"], ans: 0 },
+                { q: "उजव्या (दुसऱ्या) टेबलमधील सर्व रेकॉर्ड्स आणि डाव्या टेबलमधील फक्त जुळणारे रेकॉर्ड्स दाखवण्यासाठी कोणता जॉईन वापरतात? / Which join returns all records from the right table, and the matched records from the left table?", options: ["राईट जॉईन / RIGHT JOIN (RIGHT OUTER JOIN)", "लेफ्ट जॉईन / LEFT JOIN", "इनर जॉईन / INNER JOIN", "नॅचरल जॉईन / NATURAL JOIN"], ans: 0 },
+                { q: "एकाच टेबलला स्वतःशीच जोडण्याच्या प्रक्रियेला (उदा. कर्मचारी आणि त्यांचा मॅनेजर एकाच टेबलमध्ये असल्यास) काय म्हणतात? / What is a join in which a table is joined with itself called?", options: ["सेल्फ जॉईन / SELF JOIN", "क्रॉस जॉईन / CROSS JOIN", "इनर जॉईन / INNER JOIN", "फुल जॉईन / FULL JOIN"], ans: 0 },
+                { q: "पहिल्या टेबलमधील प्रत्येक ओळ दुसऱ्या टेबलमधील प्रत्येक ओळीशी जोडून (Cartesian Product) दाखवणाऱ्या जॉईनला काय म्हणतात? / Which join produces a Cartesian product of all rows from the first and second tables?", options: ["क्रॉस जॉईन / CROSS JOIN", "इनर जॉईन / INNER JOIN", "लेफ्ट जॉईन / LEFT JOIN", "सेल्फ जॉईन / SELF JOIN"], ans: 0 },
+                { q: "दोन टेबल्सना जोडताना कोणते कॉलम्स जुळवायचे आहेत हे सांगण्यासाठी JOIN सोबत कोणता कीवर्ड वापरतात? / Which keyword specifies the join condition (matching columns) in a JOIN statement?", options: ["ON", "WHERE", "BY", "WITH"], ans: 0 },
+                { q: "दोन स्वतंत्र SELECT क्वेरीजचे निकाल एकाखाली एक जोडून (Duplicates काढून) दाखवण्यासाठी कोणता ऑपरेटर वापरतात? / Which SQL operator combines the result sets of two or more SELECT statements and removes duplicates?", options: ["UNION", "JOIN", "INTERSECT", "MERGE"], ans: 0 },
+                { q: "दोन SELECT क्वेरीजचे निकाल जोडताना पुनरावृत्ती झालेल्या (Duplicate) नोंदीसुद्धा ठेवण्यासाठी कोणता ऑपरेटर वापरतात? / Which SQL operator combines result sets of two SELECT queries including all duplicate rows?", options: ["UNION ALL", "UNION", "JOIN ALL", "CONCAT"], ans: 0 },
+                { q: "क्वेरीमध्ये टेबल किंवा कॉलमला तात्पुरते छोटे नाव (Alias) देण्यासाठी कोणता कीवर्ड वापरतात? / Which SQL keyword gives a temporary readable alias name to a table or column?", options: ["AS", "ALIAS", "NAME", "RENAME"], ans: 0 }
+            ],
+            "Set 10: Sub-queries, Views & Naming Conventions (91-100)": [
+                { q: "एका मुख्य SQL क्वेरीच्या आत लिहिलेल्या दुसऱ्या क्वेरीला काय म्हणतात? / What is a query nested inside another SQL query (such as inside WHERE or FROM) called?", options: ["सब-क्वेरी / Sub-query (Nested Query)", "मॅक्रो क्वेरी / Macro Query", "ट्रिगर / Trigger", "प्रोसिजर / Procedure"], ans: 0 },
+                { q: "सब-क्वेरी (Sub-query) नेहमी कोणत्या कंसामध्ये लिहिली जाते? / Sub-queries in SQL must always be enclosed within what symbols?", options: ["गोल कंस / Parentheses ()", "चौकोनी कंस / Square brackets []", "महिरपी कंस / Curly braces {}", "कोन कंस / Angle brackets <>"], ans: 0 },
+                { q: "मुख्य क्वेरी आणि सब-क्वेरी यांपैकी कोणती क्वेरी आधी कार्यान्वित (Execute) होते? / Which query executes first in a standard non-correlated subquery?", options: ["आतील सब-क्वेरी / Inner Sub-query", "बाहेरील मुख्य क्वेरी / Outer Main Query", "दोन्ही एकाच वेळी / Both simultaneously", "कोणतीही नाही / Neither"], ans: 0 },
+                { q: "सब-क्वेरीने परत केलेल्या मूल्यांच्या यादीत एखादी किंमत आहे का हे तपासण्यासाठी कोणता ऑपरेटर वापरतात? / Which operator checks whether a value matches any value in a list returned by a subquery?", options: ["IN", "BETWEEN", "LIKE", "IS NULL"], ans: 0 },
+                { q: "सब-क्वेरीने किमान एक तरी रेकॉर्ड परत केला आहे का हे तपासण्यासाठी कोणता ऑपरेटर वापरतात? / Which boolean operator tests for the existence of any record in a subquery?", options: ["EXISTS", "HAVING", "CONTAINS", "HAS"], ans: 0 },
+                { q: "SQL क्वेरीच्या निकालावर आधारित तयार केलेल्या आभासी टेबलला (Virtual Table) काय म्हणतात? / What is a virtual table based on the result-set of a stored SQL statement called?", options: ["व्ह्यू / View (CREATE VIEW)", "इंडेक्स / Index", "स्कीमा / Schema", "टपल / Tuple"], ans: 0 },
+                { q: "डेटाबेसमध्ये टेबल किंवा कॉलमचे नाव देताना (Naming Conventions) खालीलपैकी कोणता नियम पाळावा? / Which is a standard SQL naming convention when naming tables and columns?", options: ["रिकामी जागा (Space) न वापरता अंडरस्कोर (_) वापरावे (उदा. student_name) / Avoid spaces and use underscores (_) like student_name", "नावाची सुरुवात संख्येने करावी / Start names with a number", "SQL कीवर्ड्स (उदा. SELECT, TABLE) वापरावेत / Use reserved SQL keywords", "विशेष चिन्हे (@, #, $) वापरावीत / Use special symbols like @, #"], ans: 0 },
+                { q: "प्रत्येक SQL स्टेटमेंटच्या शेवटी कमांड पूर्ण झाल्याचे दर्शवण्यासाठी कोणते चिन्ह वापरतात? / Which character is used at the end of an SQL statement to terminate the command in MySQL?", options: ["; (सेमीकोलन / Semicolon)", ": (कोलन / Colon)", ". (पूर्णविराम / Period)", ", (स्वल्पविराम / Comma)"], ans: 0 },
+                { q: "रिकामे मूल्य (NULL) तपासण्यासाठी WHERE क्लॉजमध्ये कोणता ऑपरेटर वापरतात? / Which operator must be used to check for NULL values in a WHERE clause (since = NULL does not work)?", options: ["IS NULL (किंवा IS NOT NULL)", "= NULL", "== NULL", "EQUALS NULL"], ans: 0 },
+                { q: "कॉम्प्युटरवरून संपूर्ण डेटाबेसचा बॅकअप (SQL फाईल) घेण्यासाठी MySQL मधील कोणते कमांड-लाईन टूल वापरतात? / Which command-line utility is used to back up a MySQL database into a .sql file?", options: ["mysqldump", "mysqlimport", "mysqladmin", "mysqlshow"], ans: 0 }
+            ],
+            };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in ch6Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch6Sets[setName];
+            currentIndex = 0; score = 0; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                           
