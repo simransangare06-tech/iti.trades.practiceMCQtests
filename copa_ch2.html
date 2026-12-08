@@ -45,6 +45,7 @@
         <div id="result-screen" class="hidden">
             <h2>Test Completed!</h2>
             <h3 id="score-text"></h3>
+                        <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
             <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
             <a href="COPA.html" class="back-btn">Back to Chapters</a>
         </div>
@@ -197,8 +198,7 @@
                 { q: "Word विंडोच्या तळाशी जिथे एकूण पाने, शब्द संख्या आणि झूम स्लायडर दिसतो त्या पट्टीला काय म्हणतात? / What is the bar at the bottom of the Word window showing page count, word count, and zoom slider called?", options: ["स्टेटस बार / Status Bar", "टायटल बार / Title Bar", "मेन्यू बार / Menu Bar", "स्क्रोल बार / Scroll Bar"], ans: 0 }
             ]
         };
-
-        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, timerInterval, timeLeft = 300;
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
         const setList = document.getElementById("set-list");
         for (let s in ch2Sets) {
             let btn = document.createElement("button");
@@ -210,7 +210,7 @@
 
         function startQuiz(setName) {
             currentQuestions = ch2Sets[setName];
-            currentIndex = 0; score = 0; timeLeft = 300;
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
             showScreen("quiz-screen");
             startTimer();
             loadQuestion();
@@ -248,6 +248,7 @@
 
         function nextQuestion() {
             if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
             if (selectedOption === currentQuestions[currentIndex].ans) score++;
             currentIndex++;
             if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
@@ -257,6 +258,20 @@
             clearInterval(timerInterval);
             showScreen("result-screen");
             document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
         }
 
         function showScreen(id) {
@@ -267,4 +282,5 @@
     </script>
 </body>
 </html>
-                                                   
+
+        
